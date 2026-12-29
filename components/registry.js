@@ -725,11 +725,11 @@ Hoạt động
     Yêu cầu xuất trả NCC
 Xuất kho
   Giao hàng
-  Phiếu xuất kho bán hàng
+  Phiếu xuất kho bán hàng|MU-INV-055
   Cho mượn vỏ keg
   Xuất kho đặc biệt
 Nội bộ & sản xuất
-  Nội bộ
+  Nội bộ|MU-INV-051
   Lệnh sản xuất
   Phiếu chuyển mã CCDC
   Bổ sung hàng
@@ -1193,6 +1193,253 @@ customElements.define("o-title", class extends HTMLElement {
     this.innerHTML = `<h1>${OU.esc(v)}</h1>` + (sub ? `<div class="o-sub">${OU.esc(sub)}</div>` : "");
   }
 });
+/* o-xuat-kho — dữ liệu và thao tác dùng chung cho INV.05 Xuất kho bán hàng, INV.10 Điều chuyển hàng (nhớ trong tab trình duyệt).
+   Mỗi luồng một khóa: t05 xuất bán; t10h chuyển kho qua Kho đi đường; t10t chuyển thẳng; t10v đổi vị trí. Chưa thao tác gì thì trả về bộ dữ liệu mẫu.
+   XK.n(k) đọc luồng: phiếu lần này, hàng giữ, hàng đã lấy, phần còn lại; XK.tiep(k) mở phiếu cho phần còn lại; XK.tatCa() mọi pallet ở Kho Hưng Yên.
+   SoanHang({...}), NhanChuyen(), DoiViTri() dựng màn máy quét, cần có <o-may-quet>. */
+(function () {
+  const e = t => OU.esc(t), so = n => Number(n).toLocaleString("vi-VN"), doi = t => Number(String(t).trim().replace(/\./g, "").replace(",", ".") || NaN), cong = (a, f) => a.reduce((x, y) => x + f(y), 0);
+  const SP = {
+    K1: { ma: "11100000901", mv: "1113030901", ten: "Bia lager mẫu keg 30L", dv: "keg", pl: 8, keg: 1 }, T1: { ma: "11100000902", mv: "1113030902", ten: "Bia lager mẫu thùng 24 lon", dv: "thùng", pl: 80 },
+    K2: { ma: "11100000903", mv: "1113030903", ten: "Bia đen mẫu keg 30L", dv: "keg", pl: 8, keg: 1 }, T2: { ma: "11100000904", mv: "1113030904", ten: "Bia đen mẫu thùng 24 lon", dv: "thùng", pl: 80 },
+    MA: { ma: "33100000901", mv: "1101020901", ten: "Malt Pilsner bao 25 kg", dv: "kg", pl: 1000 } };
+  let v0 = 300; const P = (ma, vt, sp, lo, hsd, sl, khoa) => ({ ma, vt, sp, lo, hsd, sl, khoa: khoa || 0, vo: SP[sp].keg ? Array.from({ length: sl }, () => "KEG000" + ++v0) : [] });
+  // Xếp theo ngày nhập kho: thứ tự này là thứ tự FIFO
+  const GOC = {
+    t05: [P("P04101", "G05", "K1", "11100000901-151226-130627", "13/06/2027", 3), P("P04102", "G05", "K1", "11100000901-151226-130627", "13/06/2027", 8), P("P04103", "G06", "K1", "11100000901-221226-200627", "20/06/2027", 8), P("P04107", "A07-62-3", "T1", "11100000902-051226-051227", "05/12/2027", 40, 1),
+      P("P04104", "A07-61-1", "T1", "11100000902-101226-101227", "10/12/2027", 20), P("P04105", "A07-61-7", "T1", "11100000902-101226-101227", "10/12/2027", 80), P("P04106", "A07-62-7", "T1", "11100000902-181226-151127", "15/11/2027", 80)],
+    t10h: [P("P04111", "G05", "K2", "11100000903-121226-100627", "10/06/2027", 2), P("P04112", "G06", "K2", "11100000903-121226-100627", "10/06/2027", 8), P("P04113", "G06", "K2", "11100000903-201226-180627", "18/06/2027", 8),
+      P("P04114", "A07-63-2", "T2", "11100000904-111226-111227", "11/12/2027", 10), P("P04115", "A07-64-7", "T2", "11100000904-111226-111227", "11/12/2027", 80), P("P04116", "A07-64-5", "T2", "11100000904-191226-191227", "19/12/2027", 80)],
+    t10t: [P("P04121", "KSX-G01", "K1", "11100000901-261226-240627", "24/06/2027", 8), P("P04122", "KSX-G01", "K1", "11100000901-261226-240627", "24/06/2027", 8), P("P04123", "KSX-G02", "K1", "11100000901-261226-240627", "24/06/2027", 8), P("P04124", "KSX-H01", "T1", "11100000902-271226-271227", "27/12/2027", 80), P("P04125", "KSX-H01", "T1", "11100000902-271226-271227", "27/12/2027", 80)],
+    t10v: [P("P04131", "A07-65-7", "MA", "ML2610A", "31/10/2027", 600), P("P04132", "A07-65-3", "MA", "ML2610A", "31/10/2027", 300)] };
+  const YC = { t05: [["K1", 15], ["T1", 50]], t10h: [["K2", 14], ["T2", 40]], t10t: [["K1", 16], ["T1", 80]] };
+  const DAU = { t05: ["KHY/OUT/000", 41, 1], t10h: ["KHY/INT/000", 21, 1], t10t: ["KSX/INT/000", 31, 2], nhan: ["KHN/IN/000", 11, 2] };
+  // Barcode vị trí. Giá kệ: số cuối là tầng
+  const VT = { G05: 1, G06: 1, "A07-61-1": 0, "A07-61-2": 0, "A07-61-7": 0, "A07-62-1": 0, "A07-62-3": 0, "A07-62-7": 0, "A07-63-1": 0, "A07-63-2": 0, "A07-64-5": 0, "A07-64-7": 0, "A07-65-1": 0, "A07-65-3": 0, "A07-65-7": 0, KHY04: 2, "KSX-G01": 1, "KSX-G02": 1, "KSX-H01": 1 };
+  const DT = "KHN-TP", DCC = "KHN-CCDC", DD = "DD-HN";
+  const tru = (ton, ds) => { const t = ton.map(p => ({ ...p })); ds.forEach(d => t.forEach(p => { const l = (d.lay || []).find(x => x.ma === p.ma); if (l) { p.sl -= l.da; p.vo = p.vo.filter(v => !l.vo.includes(v)); p.moi = l.da > 0; } const v = (d.doi || {})[p.ma]; if (v) { if (v !== p.vt) p.moi = true; p.vt = v; } })); return t.filter(p => p.sl > 0); };
+  const gop = ds => Object.values(ds.filter(l => l.da > 0).reduce((g, l) => { const k = l.sp + l.lo, c = g[k] || { sp: l.sp, lo: l.lo, hsd: l.hsd, da: 0, vo: [] }; g[k] = { ...c, da: c.da + l.da, vo: [...c.vo, ...l.vo] }; return g; }, {}));
+  const XK = window.XK = {
+    SP, e, so, doi, cong, gop, tru, VT, DD, DT, ten: sp => `[${SP[sp].ma}] ${SP[sp].ten}`, dv: (sl, sp) => `${so(sl)} ${SP[sp].dv}`,
+    // "15 keg, 50 thùng"
+    chu: (ds, f = d => d.sl) => Object.entries(ds.reduce((g, d) => { const k = SP[d.sp].dv; g[k] = (g[k] || 0) + f(d); return g; }, {})).filter(x => x[1]).map(([k, v]) => `${so(v)} ${k}`).join(", ") || "0",
+    ma: (k, lan) => DAU[k][0] + (DAU[k][1] + (lan - 1) * DAU[k][2]), san: v => VT[v] === 1, tang: v => VT[v] === 1 ? "mặt sàn" : "tầng " + v.slice(-1),
+    cach: l => l.le ? l.tron ? "Pallet lẻ, lấy hết" : "Pallet lẻ, lấy một phần" : l.tron ? "Pallet tròn, lấy hết" : "Pallet tròn, mở lấy lẻ",
+    // Giữ hàng: FIFO theo lô, trong một lô pallet lẻ trước. uu: {sản phẩm: lô admin kho chọn xuất trước}
+    giu(ton, dong, uu = {}) {
+      return dong.flatMap(d => { let can = d.sl; const u = ton.filter(p => p.sp === d.sp && !p.khoa), lo = [...new Set(u.map(p => p.lo))].sort((a, b) => (b === uu[d.sp]) - (a === uu[d.sp]));
+        return lo.flatMap(l => u.filter(p => p.lo === l).sort((a, b) => a.sl - b.sl)).map(p => { const n = Math.min(can, p.sl); can -= n; return n > 0 ? { ma: p.ma, vt: p.vt, sp: p.sp, lo: p.lo, hsd: p.hsd, sl: n, co: p.sl, tron: n === p.sl, le: p.sl < SP[p.sp].pl } : null; }).filter(Boolean); });
+    },
+    n(k) {
+      const s = KT.s(k), lan = s.lan || 1, dong = s.dong || YC[k].map(([sp, sl]) => ({ sp, sl })), truoc = s.truoc || [], ton = tru(GOC[k], truoc), giu = XK.giu(ton, dong, s.uu);
+      const lay = s.lay || giu.map(l => ({ ...l, da: l.sl, vo: ton.find(p => p.ma === l.ma).vo.slice(0, l.sl) })), trong = ["A07-62-1", "A07-63-1"];
+      const dat = s.doi || Object.fromEntries(lay.filter(l => l.da < l.co).map(l => [l.ma, SP[l.sp].keg || k === "t10t" ? l.vt : trong[k === "t05" ? 0 : 1]]));
+      const con = dong.map(d => ({ sp: d.sp, sl: d.sl - cong(lay.filter(l => l.sp === d.sp), l => l.da) })).filter(d => d.sl > 0);
+      const gui = k === "t10h" ? gop(lay).map(g => ({ ...g, sl: g.da, ma: "", vt: DT })) : lay.filter(l => l.da > 0).map((l, i) => ({ sp: l.sp, lo: l.lo, hsd: l.hsd, sl: l.da, da: l.da, vo: l.vo, ma: l.da === l.co ? l.ma : "P0419" + (i + 1), vt: SP[l.sp].keg ? "G06" : ["A07-61-2", "A07-62-1", "A07-65-1"][lan - 1] || "G06" }));
+      const nhan = s.nhan || gui, thieu = nhan.map(x => ({ ...x, sl: x.sl - x.da })).filter(x => x.sl > 0);
+      return { ...s, k, lan, dong, truoc, ton, giu, lay, doi: dat, con, gui, nhan, thieu, so: XK.ma(k, lan), soMoi: XK.ma(k, lan + 1), soNhan: k === "t10h" ? XK.ma("nhan", lan) : XK.ma(k, lan), soThieu: (k === "t10h" ? DAU.nhan : DAU[k])[0] + ((k === "t10h" ? DAU.nhan : DAU[k])[1] + lan * 2 - 1) };
+    },
+    tiep(k) { const n = XK.n(k), t = [...n.truoc, { lay: n.lay, doi: n.doi, nhan: n.nhan }]; KT.xoa(k); KT.ghi(k, { lan: n.lan + 1, dong: n.con, truoc: t, gui: 1 }); },
+    // Tồn kho xuất của một luồng: xong = đã trừ hàng lần này
+    ton: (k, xong) => { const n = XK.n(k); return tru(n.ton, [xong ? { lay: n.lay, doi: n.doi } : { doi: n.sx || n.cx ? n.doi : {} }]); },
+    dtru: { t05: s => s.xong, t10h: s => s.dl, t10t: s => s.xong },
+    // Hàng đã nhận ở kho đến: các lần trước, và lần này nếu nay = 1
+    den(k, nay) { const n = XK.n(k); return [...n.truoc.flatMap(t => t.nhan || []), ...(nay ? n.nhan.map(x => ({ ...x, moi: true })) : [])].filter(x => x.da > 0).map(x => ({ ...x, sl: x.da })); },
+    v() { return KT.s("t10v").p || GOC.t10v.map(p => ({ ...p })); },
+    // Mọi pallet đang ở Kho Hưng Yên. live: {k, lay, doi} đang quét dở
+    tatCa(live) { return [...["t05", "t10h"].flatMap(k => live && live.k === k ? tru(XK.n(k).ton, [live]) : XK.ton(k, XK.dtru[k](KT.s(k)))), ...(live && live.k === "t10v" ? live.p : XK.v()), ...XK.den("t10t", !!KT.s("t10t").xong)]; },
+    co: ds => ds.reduce((g, p) => { if (p.vt && p.ma) (g[p.vt] = g[p.vt] || []).push(p.ma); return g; }, {}),
+    trong: co => Object.keys(VT).filter(v => VT[v] === 0 && !co[v]).sort((a, b) => a.slice(-1) - b.slice(-1)),
+    loiVt(ma, co, pl, keg) { const x = VT[ma], k = (co[ma] || []).filter(p => !pl.includes(p)); return x == null ? "Không có vị trí " + ma : x === 2 ? "KHY04 là khu hàng lỗi, không cất hàng đạt vào đây" : x === 1 ? "" : keg ? "Bia keg để ở mặt sàn, không lên giá kệ" : k.length ? `Vị trí ${ma} đã có pallet ${k[0]}. Giá kệ mỗi vị trí chỉ để một pallet` : pl.length > 1 ? "Giá kệ chỉ cất từng pallet" : ""; },
+    temVt: (ds, co, goi) => [...new Set(ds)].map(ma => ({ ma, ten: VT[ma] === 1 ? "Mặt sàn" : VT[ma] === 2 ? "Khu hàng lỗi" : "Giá kệ, " + XK.tang(ma), mo: VT[ma] === 2 ? "Chỉ để hàng lỗi" : co[ma] ? "Đang có " + co[ma].join(", ") : ma === goi ? "Hệ thống gợi ý" : "Trống", sai: VT[ma] === 2 })),
+    // Phiếu lần sau có số khác: đổi tiêu đề, đường dẫn; ghi phiếu trước, phiếu cho phần còn lại
+    dauPhieu(so, ten, truoc, con) { KT.lai(document.querySelector("o-title"), { value: so }); KT.lai(document.querySelector("o-control-panel"), { breadcrumb: ten + "," + so }); KT.dat("Phiếu trước", truoc || "Không có"); KT.dat("Phiếu cho phần còn lại", con || "Không có"); },
+    lamLai: (k, id) => ["Làm lại từ đầu", () => { KT.xoa(k); KT.go(id); }],
+    tuyen: () => KT.s("t10").tuyen === "t" ? "t10t" : "t10h",
+    TUYEN: { t10h: { ten: "Kho Hưng Yên → Kho Hà Nội", di: "Kho Hưng Yên", den: "Kho Hà Nội", loai: "Kho Hưng Yên: Chuyển đi Hà Nội" }, t10t: { ten: "Kho sản xuất → Kho Hưng Yên", di: "Kho sản xuất", den: "Kho Hưng Yên", loai: "Kho sản xuất: Chuyển đến Kho Hưng Yên" } },
+    /* ---- mẫu in ---- */
+    bang: (cot, dong) => `<table><thead><tr>${cot.map(c => `<th>${c.replace("|num", "")}</th>`).join("")}</tr></thead><tbody>${dong.map(d => `<tr>${d.map((v, i) => `<td class="${/num/.test(cot[i]) ? "n" : ""}">${e(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`,
+    dau: (t, ma, kho, mau = "") => `<div class="dau2"><div><b>CÔNG TY MẪU</b><br>${kho}</div><div>${maVach(ma, 42)}<small>${ma}${mau}</small></div></div><h1>${t}</h1><p style="text-align:center"><i>Ngày 30 tháng 12 năm 2026</i></p>`,
+    ky: a => `<div class="kyten" style="grid-template-columns:repeat(${a.length},1fr)">${a.map(t => `<div><b>${t}</b><i>(Ký, họ tên)</i></div>`).join("")}</div>`,
+    inSoan(n, kho, dong) { return XK.dau("PHIẾU SOẠN HÀNG", n.so, kho) + dong.map(d => `<p>${d}</p>`).join("") + XK.bang(["STT", "Vị trí", "Pallet", "Tên hàng", "Số lô", "Cách lấy", "Cần lấy|num", "Còn trên pallet|num", "Cất lại vào"], n.giu.map((l, i) => [i + 1, l.vt, l.ma, SP[l.sp].ten, l.lo, XK.cach(l), XK.dv(l.sl, l.sp), so(l.co - l.sl), l.tron ? "Hết pallet" : "................"])) + "<p>Pallet còn hàng: cất về vị trí cũ hoặc vị trí trống, quét mã vị trí trên máy.</p>" + XK.ky(["Admin kho", "Thủ kho", "Người kiểm tra"]); },
+    /* ---- bảng hàng trên phiếu ---- */
+    bangLay(x, n, da) { KT.bang(x, ["Vị trí", "Kiện", "Sản phẩm", "Số lô", "HSD", "Cách lấy", "Giữ|num", "Đã lấy|num", ...(da ? ["Cất lại ở"] : []), "Đơn vị"], (da ? n.lay : n.giu).map(l => [l.vt, l.ma, XK.ten(l.sp), l.lo, l.hsd, XK.cach(l), so(l.sl), so(da ? l.da : 0), ...(da ? [l.da === l.co ? "Hết pallet" : (n.doi[l.ma] || l.vt) === l.vt ? l.vt + " (vị trí cũ)" : n.doi[l.ma] + " (vị trí mới)"] : []), SP[l.sp].dv])); },
+    bangVo(ds) { const d = ds.filter(l => SP[l.sp].keg && l.da); document.querySelector(".xk-vo").innerHTML = d.length ? `<p class="kt-chu">Các tài sản mượn: vỏ keg đi theo phiếu</p><div class="xk-b"></div>` : ""; if (d.length) KT.bang(document.querySelector(".xk-b"), ["Kiện", "Sản phẩm", "Số vỏ|num", "Serial"], d.map(l => [l.ma || "Rời", XK.ten(l.sp), so(l.da), l.vo.length ? l.vo.join(", ") + (l.da > l.vo.length ? `, và ${l.da - l.vo.length} vỏ chưa có serial` : "") : "Vỏ chưa có serial, ghi số lượng"])); },
+    bangTon(ds, tt) { KT.bang(document.querySelector(".kt-so"), ["Kho", "Vị trí", "Kiện", "Sản phẩm", "Số lô", "HSD", "Số lượng|num", "Đơn vị"], ds.map(([kho, p]) => ({ c: p.moi ? "kt-moi" : "", o: [kho, p.vt, p.ma || "Không theo dõi pallet", XK.ten(p.sp), p.lo + (p.khoa ? " (chờ QC, bị khóa)" : ""), p.hsd, so(p.sl), SP[p.sp].dv] })), tt); }
+  };
+  const the = (c, h, x) => `<div class="mq-the ${c}"><h4>${h}</h4>${x}</div>`, dich = (v, t) => `<div class="mq-dich">Đến vị trí<b>${v}</b>${t}</div>`, da = (a, b) => `<div class="sl">Đã lấy<span><b>${so(a)}</b> / ${b}</span></div>`;
+
+  /* Soạn hàng. c: {k, quetO: 1 nếu phải quét vị trí trước pallet, chot: chữ trên nút khi đủ, thieu: chữ khi chưa đủ, boc: 1 nếu bốc lên xe qua Kho đi đường,
+     luu(s): cờ ghi vào luồng, khoa(n): câu báo khi phiếu không soạn được nữa, phieu(n): [chữ], xong(s, n): HTML màn cuối, nut: HTML nút cuối, viecCuoi, bat} */
+  window.SoanHang = c => {
+    let n = XK.n(c.k); const mong = l => l.da < l.sl && !l.thieu, can = s => s.t.filter(mong), P = ma => n.ton.find(p => p.ma === ma), con = l => l.co - l.da, thieu = s => n.dong.map(d => ({ sp: d.sp, sl: d.sl - cong(s.t.filter(l => l.sp === d.sp), l => l.da) })).filter(d => d.sl > 0);
+    const co = s => XK.co(c.k === "t10t" ? tru(n.ton, [{ lay: s.t, doi: s.doi }]) : XK.tatCa({ k: c.k, lay: s.t, doi: s.doi })), dau = s => c.quetO ? "o" : "pallet", tiep = s => { s.i = -1; s.man = can(s).length ? dau(s) : "tong"; };
+    const sau = (s, l) => { if (con(l) > 0 && l.da) s.man = "cat"; else tiep(s); }, goiVt = (s, l) => c.k === "t10t" ? ["KSX-G01", "KSX-G02"].filter(v => v !== l.vt) : SP[l.sp].keg ? ["G05", "G06"].filter(v => v !== l.vt) : XK.trong(co(s)).filter(v => v !== l.vt).slice(0, 3);
+    const chua = (s, l) => P(l.ma).vo.filter(v => !l.vo.includes(v));
+    MayQuet({
+      dau: () => { n = XK.n(c.k); return { man: "cho", t: n.giu.map(l => ({ ...l, da: 0, vo: [] })), i: -1, doi: {}, dd: "" }; },
+      ten: s => { const l = s.t[s.i]; return ({ cho: "Chọn phiếu", tong: "Đối chiếu", boc: "Bốc lên xe", xong: n.so, o: "Đến vị trí", pallet: "Quét pallet" })[s.man] || (s.man === "cat" ? "Cất lại " : "Pallet ") + l.ma; },
+      buoc: s => [["Phiếu", ...(c.quetO ? ["Vị trí"] : []), "Pallet", "Lấy hàng", "Cất lại", ...(c.boc ? ["Bốc xe"] : [])], ({ cho: 0, o: 1, pallet: c.quetO ? 2 : 1, keg: c.quetO ? 3 : 2, hang: c.quetO ? 3 : 2, sl: c.quetO ? 3 : 2, cat: c.quetO ? 4 : 3, boc: 5 }[s.man] ?? 9)],
+      oquet: s => ({ cho: { nhan: "Quét số phiếu, hoặc chọn ở dưới", goi: n.so.replace(/\d+$/, "...") }, o: { nhan: "Quét mã vị trí", goi: can(s)[0] && can(s)[0].vt }, pallet: { nhan: "Quét mã pallet", goi: can(s)[0] && can(s)[0].ma }, keg: { nhan: "Quét serial vỏ keg", goi: "KEG..." }, hang: { nhan: "Quét mã hàng hoặc số lô trên thùng", goi: "Mã hàng, số lô" }, cat: { nhan: "Quét vị trí cất lại pallet", goi: "Mã vị trí" }, boc: s.dd ? null : { nhan: "Quét mã Kho đi đường của tuyến", goi: DD } })[s.man] || null,
+      tro: s => s.man === "sl" ? "sl" : "",
+      man(s) {
+        const l = s.t[s.i], d = can(s)[0], ds = s.t.map(x => the(x.da >= x.sl ? "du" : x.thieu || x.da ? "hong" : x === d && /^(o|pallet)$/.test(s.man) ? "dang" : "", SP[x.sp].ten, `<p>${x.vt}, pallet ${x.ma}</p><p>Lô ${x.lo}</p><p><span class="mq-nhan">${XK.cach(x)}</span></p>${da(x.da, XK.dv(x.sl, x.sp))}${s.doi[x.ma] ? `<div class="sl">Còn ${XK.dv(con(x), x.sp)}, cất ở<b>${s.doi[x.ma]}</b></div>` : ""}`)).join("");
+        if (s.man === "cho") return the("", n.so, c.phieu(n).map(x => `<p>${e(x)}</p>`).join("") + `<div class="sl">Cần lấy<b>${XK.chu(n.giu)}</b></div><button class="nho" data-bam="phieu">Chọn phiếu này</button>`);
+        if (s.man === "o" || s.man === "pallet") return dich(d.vt, `Pallet ${d.ma}, ${XK.cach(d).toLowerCase()}`) + ds;
+        if (s.man === "keg") return the("dang", SP[l.sp].ten, `<p>Lấy lẻ từ pallet ${l.ma}. Quét từng vỏ keg.</p>${da(l.da, XK.dv(l.sl, l.sp))}`) + (l.vo.length ? the("", "Serial vừa quét", [...l.vo].reverse().map(v => `<div class="lo"><span>${v}</span><button class="nho" data-bam="go:${v}">Gỡ</button></div>`).join("")) : "");
+        if (s.man === "hang") return the("dang", SP[l.sp].ten, `<p>Pallet ${l.ma} đang có ${XK.dv(l.co, l.sp)}, cần lấy ${XK.dv(l.sl, l.sp)}.</p><p>Quét mã hàng hoặc số lô trên thùng để kiểm đúng hàng.</p><button class="nho" data-bam="lo:${l.lo}">Chọn lô này</button><p>Lô ${l.lo}</p>`);
+        if (s.man === "sl") return the("", SP[l.sp].ten, `<p>Pallet ${l.ma}, lô ${l.lo}</p><div class="sl">Còn phải lấy<b>${XK.dv(l.sl - l.da, l.sp)}</b></div>`) + `<label class="mq-o">Số ${SP[l.sp].dv} lấy<input name="sl" class="dang" value="${so(l.sl - l.da)}" inputmode="numeric" autocomplete="off"><small>Không đủ hàng thì nhập đúng số lấy được</small></label>`;
+        if (s.man === "cat") return the("dang", `Pallet ${l.ma} còn ${XK.dv(con(l), l.sp)}`, "<p>Cất về vị trí cũ hoặc một vị trí trống.</p>") + the("", l.vt, `<p>Vị trí cũ, ${XK.tang(l.vt)}</p><button class="nho" data-bam="vt:${l.vt}">Về vị trí cũ</button>`) + goiVt(s, l).map(v => the("", v, `<p>${XK.san(v) ? "Mặt sàn" : "Vị trí trống, " + XK.tang(v)}</p><button class="nho" data-bam="vt:${v}">Cất vào đây</button>`)).join("");
+        if (s.man === "boc") return the(s.dd ? "du" : "dang", "Bốc hàng lên xe", `<p>Chỉ bốc hàng, không bốc pallet. Pallet trống giữ lại kho.</p><div class="sl">Kho đi đường<b>${s.dd || "chưa quét"}</b></div>`) + gop(s.t).map(g => the("", SP[g.sp].ten, `<p>Lô ${g.lo}</p><div class="sl">Lên xe<b>${XK.dv(g.da, g.sp)}</b></div>`)).join("");
+        if (s.man === "xong") return `<div class="mq-cho">${c.xong(s, n, thieu(s))}</div>`;
+        return (thieu(s).length ? the("hong", `Chưa đủ, còn ${XK.chu(thieu(s))}`, `<p>Làm tiếp với số thực có thì hệ thống tạo phiếu ${n.soMoi} cho phần còn lại.</p>`) : the("du", "Đã lấy đủ theo phiếu", "")) + ds;
+      },
+      chan(s) { const l = s.t[s.i], lay = s.t.some(x => x.da), dung = lay ? `<button data-bam="tong">Dừng lấy hàng</button>` : "", g = `<button class="chinh" data-bam="${c.boc ? "boc" : "xong"}">${thieu(s).length ? c.thieu : c.chot}</button>`;
+        return ({ o: dung, pallet: (c.quetO ? `<button data-bam="lui">Quét lại vị trí</button>` : "") + dung, keg: `<button data-bam="kvo">Vỏ chưa có serial</button><button data-bam="het">Không đủ hàng</button>`, hang: `<button data-bam="lui">Đổi pallet</button>`, sl: `<button data-bam="lui">Quay lại</button><button class="chinh" data-bam="ghi">Ghi số lượng</button>`, tong: thieu(s).length && s.t.some(x => x.da < x.sl) ? `<button data-bam="them">Lấy tiếp</button>${lay ? g : ""}` : g, boc: s.dd ? `<button class="chinh" data-bam="xong">Xác nhận chuyển đi</button>` : "", xong: c.nut })[s.man] || ""; },
+      viec(s) { const l = s.t[s.i], d = can(s)[0], sai = d && s.t.find(x => mong(x) && x !== d && x.sp === d.sp); return ({ cho: "<b>Quét số phiếu</b>Quét mã vạch trên phiếu soạn hàng, hoặc bấm Chọn phiếu này.", o: "<b>Đến vị trí, quét mã vị trí</b>Máy chỉ vị trí cần đến.", pallet: `<b>Quét pallet</b>Lấy hết pallet thì quét pallet là xong.${sai ? ` Thử quét ${sai.ma} trước để xem máy báo.` : ""}`,
+        keg: "<b>Quét serial từng vỏ keg</b>Vỏ nào quét xong thì được gỡ khỏi pallet. Giai đoạn đầu vỏ chưa có serial thì bấm Vỏ chưa có serial và nhập số lượng.", hang: "<b>Quét mã hàng hoặc số lô</b>Để chắc chắn lấy đúng hàng.", sl: "<b>Nhập số lượng lấy</b>Thử nhập ít hơn để xem cách xuất nhiều lần.", cat: `<b>Cất lại pallet còn hàng</b>${l ? `Vị trí cũ là ${l.vt}, ${XK.tang(l.vt)}.` : ""} Quét vị trí cũ hoặc vị trí trống.`,
+        tong: thieu(s).length ? "<b>Chưa đủ hàng</b>Kiểm tra lại, lấy tiếp, hoặc làm với số thực có. Phần còn lại sang phiếu mới." : `<b>Đã đủ hàng</b>Bấm ${c.chot}.`, boc: s.dd ? "<b>Bấm Xác nhận chuyển đi</b>Hàng được gỡ khỏi pallet." : "<b>Bốc hàng, quét mã Kho đi đường</b>Mã của tuyến đi Hà Nội.", xong: c.viecCuoi })[s.man]; },
+      nhom: s => ({ cho: ["phieu"], o: ["vitri"], pallet: ["pallet"], keg: ["hang"], hang: ["hang"], cat: ["vitri"], boc: s.dd ? [] : ["vitri"] })[s.man] || [],
+      ma(s) {
+        const l = s.t[s.i], x = n.ton.filter(p => n.dong.some(d => d.sp === p.sp)), b = s.man === "keg" ? chua(s, l) : [];
+        return { phieu: [{ ma: n.so, ten: "Phiếu này", mo: "Lần " + n.lan }, { ma: n.so.replace(/\d+$/, "00999"), ten: "Phiếu khác", mo: "Không có trên hệ thống", sai: 1 }],
+          pallet: x.map(p => { const q = s.t.find(y => y.ma === p.ma); return { ma: p.ma, ten: p.vt, mo: `${SP[p.sp].ten}, ${XK.dv(p.sl, p.sp)}${p.khoa ? ", chờ QC" : ""}`, sai: !!p.khoa, nghi: !!q && !mong(q) }; }),
+          hang: s.man === "keg" ? [...P(l.ma).vo.map((v, i) => ({ ma: v, ten: "Vỏ keg 30L", mo: l.vo.includes(v) ? "Đã quét" : "Trên pallet " + l.ma, nghi: l.vo.includes(v), nut: v === b[0] && l.sl - l.da > 1 ? [{ bam: "lien", ten: `Quét liền ${l.sl - l.da} vỏ` }] : [] })), { ma: "KEG000250", ten: "Vỏ keg 20L", mo: "Không ở pallet này", sai: 1 }]
+            : [...new Set(x.map(p => p.sp))].flatMap(sp => [{ ma: SP[sp].mv, ten: "Mã hàng", mo: SP[sp].ten, nghi: s.man === "hang" && l.sp !== sp }, ...[...new Set(x.filter(p => p.sp === sp).map(p => p.lo))].map(lo => ({ ma: lo, ten: "Số lô", mo: SP[sp].ten, nghi: s.man !== "hang" || l.lo !== lo }))]),
+          vitri: s.man === "boc" ? [{ ma: DD, ten: "Kho đi đường", mo: "Tuyến đi Hà Nội" }, { ma: "DD-DN", ten: "Kho đi đường", mo: "Tuyến đi Đà Nẵng", sai: 1 }] : XK.temVt([...s.t.map(q => q.vt), ...(l ? [l.vt, ...goiVt(s, l)] : []), ...(c.k === "t10t" ? [] : ["A07-64-5", "KHY04"])], co(s)) };
+      },
+      quet(s, ma, m) {
+        const l = s.t[s.i];
+        if (s.man === "cho") { if (ma !== n.so) return m.loi("Không tìm thấy phiếu " + ma); const x = c.khoa(n); if (x) return m.loi(x); tiep(s); return m.ok("Đã mở phiếu " + ma); }
+        if (s.man === "o") { const d = can(s), x = d.find(y => y.vt === ma); if (!x) return m.loi(`Vị trí cần đến là ${d[0].vt}, không phải ${ma}`); s.vo = ma; s.man = "pallet"; return m.ok("Đúng vị trí " + ma); }
+        if (s.man === "pallet") {
+          const p = P(ma), x = s.t.find(y => y.ma === ma); if (!p) return m.loi("Pallet " + ma + " không có hàng của phiếu này"); if (p.khoa) return m.loi(`Lô trên pallet ${ma} chưa có kết quả QC, đang bị khóa`);
+          if (!x) return m.loi(`Phiếu đang giữ hàng ở pallet ${can(s)[0].ma}, không phải ${ma}`); if (!mong(x)) return m.loi("Pallet này đã lấy xong"); if (c.quetO && x.vt !== s.vo) return m.loi(`Pallet ${ma} ở vị trí ${x.vt}. Đang đứng ở ${s.vo}`);
+          const t = s.t.find(y => mong(y) && y.sp === x.sp); if (t !== x) return m.loi(t.lo === x.lo && t.le ? `Lấy pallet lẻ ${t.ma} trước, rồi mới lấy pallet ${ma}` : `Theo thứ tự trên phiếu, lấy pallet ${t.ma} trước`);
+          s.i = s.t.indexOf(x); if (x.tron) { x.da = x.sl; x.vo = [...p.vo]; tiep(s); return m.ok(`Đã lấy hết pallet ${ma}: ${XK.dv(x.sl, x.sp)}${x.vo.length ? `, ${x.vo.length} serial vỏ keg` : ""}`); }
+          s.man = SP[x.sp].keg ? "keg" : "hang"; return m.ok(`Pallet ${ma}, lấy lẻ ${XK.dv(x.sl, x.sp)}`);
+        }
+        if (s.man === "keg") { if (l.vo.includes(ma)) return m.loi(ma + " đã quét"); if (!P(l.ma).vo.includes(ma)) { const k = n.ton.find(p => p.vo.includes(ma)); return m.loi(k ? `${ma} nằm trên pallet ${k.ma}, không phải ${l.ma}` : `Vỏ ${ma} không có trên pallet ${l.ma}`); } l.vo.push(ma); l.da++; if (l.da >= l.sl) sau(s, l); return m.ok(ma + (l.da >= l.sl ? `. Đã đủ ${XK.dv(l.sl, l.sp)}` : "")); }
+        if (s.man === "hang") { if (ma !== SP[l.sp].mv && ma !== l.lo) return m.loi(/^\d+$/.test(ma) ? `Mã ${ma} không phải hàng trên pallet này` : `Lô ${ma} không phải lô cần lấy`); s.man = "sl"; return m.ok("Đúng hàng, nhập số lượng"); }
+        if (s.man === "cat") { const x = c.k === "t10t" && !/^KSX/.test(ma) ? "Vị trí này không thuộc Kho sản xuất" : XK.loiVt(ma, co(s), [l.ma], SP[l.sp].keg); if (x) return m.loi(x); s.doi[l.ma] = ma; tiep(s); return m.ok(ma === l.vt ? `${l.ma} đã về vị trí cũ ${ma}` : `${l.ma} chuyển từ ${l.vt} sang ${ma}`); }
+        if (s.man === "boc") { if (ma !== DD) return m.loi(`Phiếu này đi Hà Nội, mã đúng là ${DD}`); s.dd = ma; return m.ok("Đúng tuyến đi Hà Nội"); }
+        m.loi("Bước này không cần quét");
+      },
+      bam(s, v, g, m) {
+        const l = s.t[s.i], lay = s.t.some(x => x.da);
+        if (v === "lui") s.man = { o: lay ? "o" : "cho", pallet: c.quetO ? "o" : lay ? "pallet" : "cho", keg: l && l.da ? "keg" : "pallet", hang: "pallet", sl: l && SP[l.sp].keg ? "keg" : "hang", boc: "tong" }[s.man] || s.man;
+        if (v === "phieu") this.quet(s, n.so, m); if (v === "vt" || v === "lo") this.quet(s, g, m); if (v === "tong") s.man = "tong"; if (v === "kvo") s.man = "sl"; if (v === "boc") { s.man = "boc"; s.dd = ""; }
+        if (v === "go") { l.vo = l.vo.filter(x => x !== g); l.da--; m.ok("Đã gỡ " + g); } if (v === "het") { l.thieu = 1; sau(s, l); m.ok(`Ghi số thực có: ${XK.dv(l.da, l.sp)}`); }
+        if (v === "lien") { chua(s, l).slice(0, l.sl - l.da).forEach(x => { l.vo.push(x); l.da++; }); sau(s, l); m.ok(`Đã đủ ${XK.dv(l.sl, l.sp)}`); }
+        if (v === "ghi") { const x = doi(m.o("sl")), t = l.sl - l.da; if (!(x > 0 && x <= t && Number.isInteger(x))) return m.loi("Số lượng phải từ 1 đến " + so(t)); l.da += x; l.thieu = l.da < l.sl ? 1 : 0; sau(s, l); m.ok(`Đã lấy ${XK.dv(x, l.sp)}` + (s.man === "cat" ? `. Pallet còn ${XK.dv(con(l), l.sp)}, cất lại` : "")); }
+        if (v === "them") { s.t.forEach(x => { x.thieu = 0; }); tiep(s); }
+        if (v === "xong") { s.man = "xong"; KT.ghi(c.k, { lay: s.t, doi: s.doi, dong: n.dong, nhan: 0, lech: 0, xl: 0, xn: 0, xong: 0, dl: 0, gui: 1, ...c.luu }); m.ok(c.bao); }
+      }
+    });
+  };
+
+  /* Kho nhận: kiểm đếm, cất hàng, xác nhận */
+  window.NhanChuyen = () => {
+    const k = XK.tuyen(), qua = k === "t10h", T = XK.TUYEN[k]; let n = XK.n(k); const thieu = s => s.t.filter(x => x.da < x.sl), chon = s => s.t.filter(x => x.chon && !x.vt && x.da), cho = s => s.t.filter(x => x.da && !x.vt);
+    const co = s => XK.co([...XK.tatCa(), ...s.t.filter(x => x.vt)]), goi = (s, x) => qua ? DT : SP[x.sp].keg ? "G06" : XK.trong(co(s))[0], TR = ["P04191", "P04192", "P04193"];
+    const mo = s => { if (n.xl) { s.t = n.nhan.map(x => ({ ...x, vt: "", chon: 0 })); vao(s); } else s.man = "dem"; }, vao = s => { s.man = "cat"; if (qua) s.t.forEach(x => { x.chon = x.da ? 1 : 0; }); };
+    MayQuet({
+      dau: () => { n = XK.n(k); return { man: "cho", i: -1, t: n.gui.map(x => ({ ...x, da: 0, qv: [], vt: "", ma: /^P0419/.test(x.ma) ? "" : x.ma })) }; },
+      ten: s => ({ cho: "Chọn phiếu", dem: "Kiểm đếm", sl: "Nhập số lượng", lech: "Báo chênh lệch", cat: "Cất hàng", soat: "Kiểm tra lại", xong: n.soNhan })[s.man],
+      buoc: s => [["Phiếu", "Kiểm đếm", "Cất hàng", "Xác nhận"], { cho: 0, dem: 1, sl: 1, lech: 1, cat: 2, soat: 3 }[s.man] ?? 4],
+      oquet: s => ({ cho: { nhan: "Quét số phiếu nhận hàng", goi: n.soNhan }, dem: { nhan: qua ? "Quét serial vỏ keg, hoặc số lô" : "Quét mã pallet, serial hoặc số lô", goi: qua ? "KEG..." : "P0..." }, cat: chon(s).length ? { nhan: chon(s).some(x => !x.ma) && !qua ? "Quét mã pallet trống để xếp hàng" : qua ? "Quét mã khu để hàng" : "Quét vị trí để pallet", goi: qua ? DT : "Mã vị trí" } : { nhan: "Quét mã pallet, hoặc tích chọn ở dưới", goi: "P0..." } })[s.man] || null,
+      tro: s => s.man === "sl" ? "sl" : "",
+      man(s) {
+        const ds = s.t.map(x => the(x.da >= x.sl ? "du" : x.da ? "dang" : "", SP[x.sp].ten, `<p>${x.ma ? "Pallet " + x.ma + ", l" : "L"}ô ${x.lo}</p><div class="sl">Đã nhận<span><b>${so(x.da)}</b> / ${XK.dv(x.sl, x.sp)}</span></div>${x.vt ? `<div class="sl">Vị trí<b>${x.vt}</b></div>` : ""}`)).join("");
+        if (s.man === "cho") return the("", n.soNhan, `<p>${T.ten}</p><div class="sl">Phải nhận<b>${XK.chu(n.gui)}</b></div><button class="nho" data-bam="phieu">Chọn phiếu này</button>`);
+        if (s.man === "sl") { const x = s.t[s.i]; return the("", SP[x.sp].ten, `<p>Lô ${x.lo}</p><div class="sl">Phiếu ghi<b>${XK.dv(x.sl, x.sp)}</b></div>`) + `<label class="mq-o">Số ${SP[x.sp].dv} đếm được<input name="sl" class="dang" value="${so(x.sl)}" inputmode="numeric" autocomplete="off"><small>Nhập đúng số đếm thực tế</small></label>`; }
+        if (s.man === "lech") return `<div class="mq-cho"><b>Chờ kho xuất xử lý</b><span>Thiếu ${XK.chu(thieu(s), x => x.sl - x.da)} so với phiếu.<br>Admin kho xuất đối chiếu xong thì quét lại phiếu này để cất hàng.</span></div>` + ds;
+        if (s.man === "cat") return s.t.filter(x => x.da).map(x => x.vt ? the("du", x.ma ? "Pallet " + x.ma : SP[x.sp].ten, `<p>${XK.dv(x.da, x.sp)}</p><div class="sl">Vị trí<b>${x.vt}</b></div>`) : `<div class="mq-the ${x.chon ? "dang" : ""}"><button class="mq-chon ${x.chon ? "co" : ""}" data-bam="chon:${s.t.indexOf(x)}" role="checkbox" aria-checked="${!!x.chon}"><i>${x.chon ? "✓" : ""}</i><span><h4>${x.ma ? "Pallet " + x.ma : qua ? SP[x.sp].ten : "Hàng rời, chưa có pallet"}</h4><p>${SP[x.sp].ten}, lô ${x.lo}: <b>${XK.dv(x.da, x.sp)}</b></p><p>Gợi ý: ${goi(s, x)}</p></span></button></div>`).join("");
+        if (s.man === "xong") return `<div class="mq-cho"><b>Thủ kho đã xác nhận</b><span>Phiếu chuyển sang Chờ đóng lệnh.<br>Tồn ${T.den} chưa tăng. Admin kho nhận đóng lệnh mới tăng.</span></div>`;
+        return ds;
+      },
+      chan: s => ({ dem: `<button class="chinh" data-bam="dem" ${s.t.some(x => x.da) ? "" : "disabled"}>${thieu(s).length ? "Đếm xong, báo thiếu" : "Đếm xong, cất hàng"}</button>`, sl: `<button data-bam="lui">Quay lại</button><button class="chinh" data-bam="ghi">Ghi số lượng</button>`, lech: `<button class="chinh" data-go="MU-INV-105">Mở phiếu cho admin kho xuất</button>`, soat: `<button data-bam="lui">Cất lại</button><button class="chinh" data-bam="xn">Xác nhận</button>`, xong: `<button class="chinh" data-go="MU-INV-105">Mở phiếu nhận hàng</button>` })[s.man] || "",
+      viec: s => ({ cho: "<b>Quét số phiếu</b>Phiếu do hệ thống tạo khi kho xuất chuyển hàng.", dem: qua ? "<b>Kiểm đếm hàng xuống xe</b>Bia keg quét serial từng vỏ. Thùng, lon quét số lô rồi nhập số lượng. Vỏ chưa có serial thì cũng quét số lô." : "<b>Quét pallet để nhận cả pallet</b>Hàng còn nguyên trên pallet thì quét một lần. Hàng rời thì quét serial hoặc số lô.", sl: "<b>Nhập số đếm được</b>Thử nhập ít hơn để xem cách xử lý thiếu hàng.", lech: "<b>Báo kho xuất</b>Hai kho đối chiếu: đếm sai thì sửa số, thiếu thật thì nhận số thực có.",
+        cat: qua ? "<b>Chọn khu để hàng</b>Kho này không chia ô kệ, không theo dõi pallet. Quét mã khu Thành phẩm." : chon(s).some(x => !x.ma) ? "<b>Quét mã pallet trống</b>Hàng rời xếp lên pallet trước khi cất." : "<b>Quét pallet, rồi quét vị trí</b>Bia keg để mặt sàn, chọn được nhiều pallet. Giá kệ mỗi vị trí một pallet.", soat: "<b>Kiểm tra lại rồi bấm Xác nhận</b>", xong: "<b>Chuyển admin kho nhận đóng lệnh</b>" })[s.man],
+      nhom: s => ({ cho: ["phieu"], dem: qua ? ["hang"] : ["pallet", "hang"], cat: chon(s).length && (qua || chon(s).every(x => x.ma)) ? ["vitri"] : qua ? [] : ["pallet"] })[s.man] || [],
+      them: s => s.man === "cat" && !qua ? ["pallet"] : [],
+      ma(s) {
+        const roi = s.t.filter(x => qua || !x.ma);
+        return { phieu: [{ ma: n.soNhan, ten: "Phiếu nhận hàng", mo: T.ten }], pallet: qua ? "Kho Hà Nội không theo dõi pallet." : [...s.t.filter(x => x.ma).map(x => ({ ma: x.ma, ten: SP[x.sp].ten, mo: XK.dv(x.sl, x.sp), nghi: s.man === "dem" ? x.da >= x.sl : !!x.vt })), ...(roi.length ? TR.filter(p => !s.t.some(x => x.ma === p)).map(ma => ({ ma, ten: "Mã gắn trên pallet", mo: "Pallet trống", nghi: s.man === "dem" })) : []), { ma: "P04123X", ten: "Pallet khác", mo: "Không có trên phiếu", sai: 1 }],
+          hang: roi.length ? roi.flatMap(x => { const b = x.vo.filter(v => !x.qv.includes(v)); return [{ ma: x.lo, ten: "Số lô", mo: SP[x.sp].ten, nghi: x.da >= x.sl }, ...x.vo.map(v => ({ ma: v, ten: "Vỏ keg 30L", mo: x.qv.includes(v) ? "Đã quét" : SP[x.sp].ten, nghi: x.qv.includes(v), nut: v === b[0] && b.length > 1 ? [{ bam: "lien:" + s.t.indexOf(x), ten: `Quét liền ${b.length} vỏ` }] : [] }))]; }) : "Hàng còn nguyên trên pallet, chỉ quét pallet.",
+          vitri: qua ? [{ ma: DT, ten: "Khu Thành phẩm", mo: "Kho Hà Nội" }, { ma: DCC, ten: "Khu CCDC", mo: "Không để thành phẩm", sai: 1 }] : XK.temVt(["G05", "G06", ...XK.trong(co(s)).slice(0, 3), "A07-61-7", "KHY04"], co(s)) };
+      },
+      quet(s, ma, m) {
+        if (s.man === "cho") { if (ma !== n.soNhan) return m.loi("Không tìm thấy phiếu " + ma); const c = KT.s(k), b = Object.keys(c).length; if (b && !(qua ? c.dl : c.sx)) return m.loi(qua ? "Kho xuất chưa đóng lệnh chuyển đi" : "Kho xuất chưa soạn hàng xong"); if (c.xong) return m.loi("Phiếu này đã Hoàn tất"); if (c.lech && !c.xl) return m.loi("Đang chờ admin kho xuất xử lý chênh lệch"); mo(s); return m.ok("Đã mở phiếu " + ma); }
+        if (s.man === "dem") {
+          const p = !qua && s.t.find(x => x.ma === ma); if (p) { if (p.da >= p.sl) return m.loi("Pallet này đã nhận"); p.da = p.sl; p.qv = [...p.vo]; return m.ok(`Nhận cả pallet ${ma}: ${XK.dv(p.sl, p.sp)}`); }
+          const x = s.t.find(y => (qua || !y.ma) && y.vo.includes(ma)); if (x) { if (x.qv.includes(ma)) return m.loi(ma + " đã quét"); if (x.da >= x.sl) return m.loi("Lô này đã đủ số lượng"); x.qv.push(ma); x.da++; return m.ok(`${ma}. Đã nhận ${so(x.da)} / ${XK.dv(x.sl, x.sp)}`); }
+          const i = s.t.findIndex(y => (qua || !y.ma) && y.lo === ma); if (i >= 0) { s.i = i; s.man = "sl"; return m.ok("Lô " + ma); } return m.loi(`Mã ${ma} không có trên phiếu này`);
+        }
+        if (s.man === "cat") {
+          const p = !qua && s.t.find(x => x.ma === ma); if (p) { if (p.vt) return m.loi("Pallet này đã cất ở " + p.vt); p.chon = 1; return m.ok("Đã chọn pallet " + ma); }
+          const c = chon(s); if (!c.length) return m.loi("Chọn hàng cần cất trước");
+          if (!qua && c.some(x => !x.ma)) { if (!TR.includes(ma) || s.t.some(x => x.ma === ma)) return m.loi("Quét một pallet trống để xếp hàng rời"); if (c.length > 1) return m.loi("Mỗi lần xếp một mặt hàng lên pallet trống. Bỏ chọn bớt"); c[0].ma = ma; return m.ok(`Đã xếp ${XK.dv(c[0].da, c[0].sp)} lên pallet ${ma}`); }
+          const l = qua ? ma === DT ? "" : ma === DCC ? "Khu CCDC không để thành phẩm" : "Không có khu " + ma : /^KSX/.test(ma) ? "Vị trí này thuộc Kho sản xuất" : XK.loiVt(ma, co(s), c.map(x => x.ma), c.some(x => SP[x.sp].keg)); if (l) return m.loi(l);
+          c.forEach(x => { x.vt = ma; x.chon = 0; }); if (!cho(s).length) s.man = "soat"; return m.ok("Đã cất tại " + ma);
+        }
+        m.loi("Bước này không cần quét");
+      },
+      bam(s, v, g, m) {
+        if (v === "phieu") this.quet(s, n.soNhan, m); if (v === "lui") { if (s.man === "sl") s.man = "dem"; else if (s.man === "dem" && !s.t.some(x => x.da)) s.man = "cho"; else if (s.man === "soat") { s.t.forEach(x => { x.vt = ""; }); vao(s); } }
+        if (v === "lien") { const x = s.t[g]; x.vo.forEach(y => { if (!x.qv.includes(y) && x.da < x.sl) { x.qv.push(y); x.da++; } }); m.ok(`Đã nhận ${so(x.da)} / ${XK.dv(x.sl, x.sp)}`); }
+        if (v === "ghi") { const x = s.t[s.i], y = doi(m.o("sl")); if (!(y >= 0 && Number.isInteger(y))) return m.loi("Nhập số lượng đếm được"); if (y > x.sl) return m.loi(`Nhiều hơn phiếu ${so(y - x.sl)}. Đếm lại, hoặc báo kho xuất`); x.da = y; x.qv = x.vo.slice(0, y); s.man = "dem"; m.ok(`Đã ghi ${XK.dv(y, x.sp)}`); }
+        if (v === "chon") s.t[g].chon = s.t[g].chon ? 0 : 1;
+        if (v === "dem") { if (thieu(s).length) { s.man = "lech"; KT.ghi(k, { gui: 1, sx: 1, dl: qua ? 1 : 0, lay: n.lay, doi: n.doi, lech: 1, xl: 0, nhan: s.t.map(x => ({ ...x, vo: x.qv })) }); m.loi("Số đếm khác phiếu"); } else vao(s); }
+        if (v === "xn") { s.man = "xong"; KT.ghi(k, { gui: 1, sx: 1, di: 1, dl: qua ? 1 : 0, lay: n.lay, doi: n.doi, xn: 1, nhan: s.t.map(x => ({ ...x, vo: x.qv && x.qv.length ? x.qv : x.vo })) }); m.ok("Phiếu ở trạng thái Chờ đóng lệnh"); }
+      }
+    });
+  };
+
+  /* Thủ kho tự đổi vị trí trong kho: chuyển cả pallet, hoặc tách một phần sang pallet khác */
+  window.DoiViTri = () => {
+    const TR = ["P04138", "P04139"], P = (s, ma) => s.p.find(x => x.ma === ma), co = s => XK.co(XK.tatCa({ k: "t10v", p: s.p }));
+    const luu = s => { KT.ghi("t10v", { p: s.p, nk: [...(KT.s("t10v").nk || []), s.nk] }); s.man = "xong"; };
+    MayQuet({
+      dau: () => ({ man: "cu", cu: "", ma: "", sl: 0, sang: "", moi: "", nk: "", p: XK.v() }),
+      ten: s => s.man === "cu" ? "Đổi vị trí" : s.man === "xong" ? "Đã đổi vị trí" : s.ma ? "Pallet " + s.ma : "Vị trí " + s.cu,
+      buoc: s => [["Vị trí đang để", "Pallet", "Số lượng", "Vị trí mới", "Xác nhận"], { cu: 0, pallet: 1, cach: 2, lo: 2, sl: 2, sang: 2, moi: 3, xn: 4 }[s.man] ?? 5],
+      oquet: s => ({ cu: { nhan: "Quét vị trí đang để hàng", goi: "A07-65-7" }, pallet: { nhan: "Quét mã pallet", goi: "P0..." }, lo: { nhan: "Quét số lô", goi: "Số lô" }, sang: { nhan: "Quét pallet nhận hàng", goi: "P0..." }, moi: { nhan: "Quét vị trí mới", goi: "Mã vị trí" }, cach: { nhan: "Chuyển cả pallet: quét luôn vị trí mới", goi: "Mã vị trí" } })[s.man] || null,
+      tro: s => s.man === "sl" ? "sl" : "",
+      man(s) {
+        const p = P(s, s.ma), ct = p ? the("", "Pallet " + p.ma, `<p>${SP[p.sp].ten}, lô ${p.lo}</p><div class="sl">Đang có<b>${XK.dv(p.sl, p.sp)}</b></div><div class="sl">Đang để ở<b>${s.cu}</b></div>`) : "";
+        if (s.man === "cu") return `<p style="font-size:14px;margin:0 0 10px">Thủ kho tự làm, không cần admin kho lập phiếu.</p>` + s.p.map(x => the("", x.vt, `<p>Pallet ${x.ma}, ${SP[x.sp].ten}</p><div class="sl">Đang có<b>${XK.dv(x.sl, x.sp)}</b></div>`)).join("");
+        if (s.man === "pallet") return s.p.filter(x => x.vt === s.cu).map(x => the("dang", "Pallet " + x.ma, `<p>${SP[x.sp].ten}, ${XK.dv(x.sl, x.sp)}</p><button class="nho" data-bam="pl:${x.ma}">Chọn pallet này</button>`)).join("");
+        if (s.man === "cach") return ct + `<p style="font-size:14px">Chuyển cả pallet thì quét vị trí mới. Chỉ chuyển một phần thì bấm nút dưới.</p>`;
+        if (s.man === "lo") return ct + the("dang", "Lô " + p.lo, `<button class="nho" data-bam="lo:${p.lo}">Chọn lô này</button>`);
+        if (s.man === "sl") return ct + `<label class="mq-o">Số lượng chuyển (${SP[p.sp].dv})<input name="sl" class="dang" value="${so(Math.min(p.sl, 200))}" inputmode="numeric" autocomplete="off"><small>Tối đa ${XK.dv(p.sl, p.sp)}</small></label>`;
+        if (s.man === "sang") return the("dang", `Chuyển ${XK.dv(s.sl, p.sp)} sang pallet nào?`, "<p>Pallet trống, hoặc pallet lẻ cùng lô để dồn hàng.</p>") + s.p.filter(x => x.ma !== s.ma && x.lo === p.lo).map(x => the("", "Pallet " + x.ma, `<p>Đang có ${XK.dv(x.sl, x.sp)} ở ${x.vt}</p><button class="nho" data-bam="pl:${x.ma}">Chọn pallet này</button>`)).join("");
+        if (s.man === "xong") return `<div class="mq-cho"><b>Tồn đã cập nhật</b><span>${s.nk}<br>Không qua phiếu, không cần đóng lệnh.</span></div>`;
+        return ct + (s.sl ? the("", `Chuyển ${XK.dv(s.sl, p.sp)}`, `<div class="sl">Sang pallet<b>${s.sang}</b></div>`) : "") + (s.moi ? the("du", "Vị trí mới", `<div class="sl">${XK.tang(s.moi)}<b>${s.moi}</b></div>`) : `<p style="font-size:14px">Quét vị trí trống trên giá kệ, hoặc mặt sàn.</p>`);
+      },
+      chan: s => ({ pallet: `<button data-bam="lui">Đổi vị trí khác</button>`, cach: `<button data-bam="phan">Chỉ chuyển một phần</button>`, sl: `<button data-bam="lui">Quay lại</button><button class="chinh" data-bam="ghi">Ghi số lượng</button>`, xn: `<button data-bam="lui">Đổi vị trí mới</button><button class="chinh" data-bam="xn">Xác nhận</button>`, xong: `<button data-bam="lai2">Đổi tiếp</button><button class="chinh" data-go="MU-INV-104">Xem tồn</button>` })[s.man] || "",
+      viec: s => ({ cu: "<b>Quét vị trí đang để hàng</b>Ví dụ A07-65-7: pallet ở tầng 7, muốn đưa xuống tầng 1.", pallet: "<b>Quét pallet cần chuyển</b>", cach: "<b>Chuyển cả pallet hay một phần?</b>Cả pallet thì quét vị trí mới. Một phần thì bấm Chỉ chuyển một phần.", lo: "<b>Quét số lô</b>", sl: "<b>Nhập số lượng chuyển</b>", sang: "<b>Quét pallet nhận</b>Quét P04138 là pallet trống, hoặc pallet lẻ cùng lô để dồn hàng.", moi: "<b>Quét vị trí mới</b>Giá kệ mỗi vị trí một pallet. Thử quét A07-61-7 để xem máy báo.", xn: "<b>Bấm Xác nhận</b>Tồn đổi ngay theo vị trí mới.", xong: "<b>Đã xong</b>Vị trí mới có hiệu lực ngay." })[s.man],
+      nhom: s => ({ cu: ["vitri"], pallet: ["pallet"], cach: ["vitri"], lo: ["hang"], sang: ["pallet"], moi: ["vitri"] })[s.man] || [],
+      ma: s => ({ phieu: "Đổi vị trí trong kho không dùng phiếu.", pallet: [...s.p.map(x => ({ ma: x.ma, ten: x.vt, mo: `${x.lo}, ${XK.dv(x.sl, x.sp)}` })), ...TR.filter(t => !P(s, t)).map(ma => ({ ma, ten: "Mã gắn trên pallet", mo: "Pallet trống", nghi: s.man !== "sang" }))], hang: [...new Set(s.p.map(x => x.lo))].map(ma => ({ ma, ten: "Số lô", mo: SP.MA.ten })), vitri: XK.temVt([...s.p.map(x => x.vt), "A07-65-1", "A07-61-2", "A07-61-7", "G05", "KHY04"], co(s)) }),
+      quet(s, ma, m) {
+        const p = P(s, s.ma);
+        if (s.man === "cu") { if (!s.p.some(x => x.vt === ma)) return m.loi(ma in VT ? `Bản demo chưa có hàng để chuyển ở ${ma}. Thử A07-65-7` : "Không có vị trí " + ma); s.cu = ma; s.man = "pallet"; return m.ok("Vị trí " + ma); }
+        if (s.man === "pallet") { const x = P(s, ma); if (!x || x.vt !== s.cu) return m.loi(`Pallet ${ma} không ở vị trí ${s.cu}`); s.ma = ma; s.man = "cach"; return m.ok("Pallet " + ma); }
+        if (s.man === "lo") { if (ma !== p.lo) return m.loi("Lô " + ma + " không có trên pallet này"); s.man = "sl"; return m.ok("Lô " + ma); }
+        if (s.man === "sang") { const x = P(s, ma); if (ma === s.ma) return m.loi("Đây là pallet đang lấy hàng"); if (!x && !TR.includes(ma)) return m.loi("Không có mã pallet " + ma); if (x && x.lo !== p.lo) return m.loi("Chỉ dồn hàng cùng lô"); if (x && x.sl + s.sl > SP[x.sp].pl) return m.loi(`Pallet ${ma} không đủ chỗ`); s.sang = ma; if (x) { s.moi = x.vt; s.man = "xn"; return m.ok(`Dồn vào pallet ${ma} đang ở ${x.vt}`); } s.man = "moi"; return m.ok("Pallet trống " + ma); }
+        if (s.man === "cach" || s.man === "moi") { const l = /^KSX/.test(ma) ? "Vị trí này thuộc kho khác, phải lập phiếu chuyển kho" : ma === s.cu && !s.sl ? "Đây là vị trí đang để hàng" : XK.loiVt(ma, co(s), s.sl ? [] : [s.ma]); if (l) return m.loi(l); s.moi = ma; s.man = "xn"; return m.ok("Vị trí mới " + ma); }
+        m.loi("Bước này không cần quét");
+      },
+      bam(s, v, g, m) {
+        const p = P(s, s.ma);
+        if (v === "lui") { if (s.man === "pallet") s.man = "cu"; else if (s.man === "cach") { s.man = "pallet"; s.ma = ""; } else if (s.man === "lo") s.man = "cach"; else if (s.man === "sl") s.man = "lo"; else if (s.man === "sang") s.man = "sl"; else if (s.man === "moi") s.man = "sang"; else if (s.man === "xn") { s.moi = ""; s.man = s.sl ? "sang" : "cach"; } }
+        if (v === "pl" || v === "lo") this.quet(s, g, m); if (v === "phan") s.man = "lo"; if (v === "lai2") Object.assign(s, this.dau());
+        if (v === "ghi") { const x = doi(m.o("sl")); if (!(x > 0 && x < p.sl)) return m.loi(x === p.sl ? "Chuyển hết thì chọn chuyển cả pallet" : `Số lượng phải nhỏ hơn ${XK.dv(p.sl, p.sp)}`); s.sl = x; s.man = "sang"; m.ok(`Chuyển ${XK.dv(x, p.sp)}`); }
+        if (v === "xn") { if (s.sl) { p.sl -= s.sl; const x = P(s, s.sang); if (x) { x.sl += s.sl; x.moi = true; } else s.p.push({ ...p, ma: s.sang, vt: s.moi, sl: s.sl, moi: true }); p.moi = true; s.nk = `Chuyển ${XK.dv(s.sl, p.sp)} từ pallet ${s.ma} sang ${s.sang}, để ở ${s.moi}.`; } else { p.vt = s.moi; p.moi = true; s.nk = `Pallet ${s.ma} chuyển từ ${s.cu} sang ${s.moi}.`; } luu(s); m.ok("Đã cập nhật tồn"); }
+      }
+    });
+  };
+})();
 /* proto.js — lớp điều hướng: biến data-go="MU-XX-NNN" thành link thật giữa các screen.
    Nguồn sự thật là mockup.manifest.json (id -> file). Đích chưa dựng thì đánh dấu dead-end
    thay vì bấm không ra gì — demo trước mặt khách phải lộ rõ chỗ còn thiếu.
