@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-074 — Máy quét – nhận hàng khách gửi, ghi hàng hỏng</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="6" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-074" view="Mobile" model="Phiếu nhập kho trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.12.09", "Nhận hàng, kiểm đếm"], ["INV.12.10", "Ghi số thực nhận, ghi trạng thái hàng hỏng, báo khách"]], "cn": [["CN-01", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"], ["CN-02", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"]], "ai": "Bộ phận kho", "tb": "Máy quét", "lam": ["Quét số phiếu nhập kho để mở phiếu.", "Quét mã hàng trên thùng.", "Quét hoặc gõ số lô, gõ HSD, số thùng nguyên vẹn, số thùng hỏng rồi bấm Ghi lô.", "Hết hàng thì bấm Nhận xong, xem chênh lệch với phiếu yêu cầu.", "Ghi chênh lệch và hàng hỏng vào phiếu giao hàng, báo khách."], "luu_y": ["Hàng nguyên vẹn có trạng thái Good.", "Số thùng hỏng tự thành dòng riêng, số lô thêm đuôi -HONG, trạng thái Damage.", "Phần thiếu không cộng vào tồn."], "loi": [["Không tìm thấy phiếu", "Kiểm tra số phiếu. Phiếu phải ở trạng thái Sẵn sàng."], ["Mã không có trên phiếu này", "Hàng không có trong yêu cầu của khách. Để riêng, báo khách."], ["Lô không có trên phiếu yêu cầu", "Kiểm tra lại nhãn. Đúng là lô khác thì hỏi khách trước khi nhận."], ["HSD khác phiếu yêu cầu", "Kiểm tra nhãn, báo khách xác nhận HSD đúng."]]}</o-ghi-chu>
+<script>
+const so = KT.so, SP = KT.SP;
+MayQuet({
+  dau: () => ({ man: "cho", d: KT.n12().dong.map(q => ({ ...q, dat: q.sl, ng: 0, hg: 0, ghi: 0 })), sp: "", f: {} }),
+  ten: s => ({ cho: "Mã vạch", phieu: "KHY/IN/00018", nhap: "Nhập lô, số lượng", tong: "Đối chiếu" })[s.man],
+  buoc: s => [["Phiếu", "Mã hàng", "Lô, HSD, SL", "Đối chiếu"], { cho: 0, phieu: 1, nhap: 2, tong: 3 }[s.man]],
+  oquet: s => ({ cho: { nhan: "Quét số phiếu nhập kho", goi: "KHY/IN/..." }, phieu: { nhan: "Quét mã hàng trên thùng", goi: "Mã vạch của khách" }, nhap: { nhan: "Quét số lô trên thùng", goi: "Số lô" } })[s.man] || null,
+  tro: s => s.man === "nhap" && s.f.lo ? (s.f.hsd ? "sl" : "hsd") : "",
+  man(s) {
+    if (s.man === "cho") return `<div class="mq-cho">${maVach("QUET", 80)}<b>Quét số phiếu nhập kho</b><span>Hàng khách gửi</span></div>`;
+    if (s.man === "nhap") { const f = s.f; return `<div class="mq-the"><h4>${SP[s.sp].ten}</h4>${s.d.filter(q => q.sp === s.sp && !q.ghi).map(q => `<div class="lo"><span>Lô ${KT.e(q.lo || "chưa có")}</span><b>${so(q.dat)} thùng</b></div>`).join("")}</div>
+      <label class="mq-o">1. Số lô<input name="lo" value="${KT.e(f.lo || "")}" placeholder="Quét ở trên hoặc gõ" autocomplete="off"></label>
+      <label class="mq-o">2. Hạn sử dụng (HSD)<input name="hsd" value="${KT.e(f.hsd || "")}" placeholder="VD 26112027" inputmode="numeric" autocomplete="off"></label>
+      <label class="mq-o">3. Số thùng nguyên vẹn<input name="sl" value="${KT.e(f.sl || "")}" placeholder="0" inputmode="numeric" autocomplete="off"></label>
+      <label class="mq-o">4. Số thùng hỏng<input name="hg" value="${KT.e(f.hg || "")}" placeholder="0" inputmode="numeric" autocomplete="off"><small>Ghi thành dòng riêng, lô thêm đuôi -HONG, trạng thái Damage</small></label>`; }
+    const the = s.d.map((q, i) => `<div class="mq-the ${q.ghi ? q.hg || q.ng + q.hg !== q.dat ? "hong" : "du" : ""}"><h4>${SP[q.sp].ten}</h4><p>Lô ${KT.e(q.lo || "chưa có")}${q.hsd ? ", HSD " + KT.e(q.hsd) : ""}</p><div class="sl">Đã nhận<span><b>${so(q.ng + q.hg)}</b> / ${so(q.dat)} thùng</span></div>${q.hg ? `<div class="lo"><span>Lô ${KT.e(q.lo)}-HONG</span><span class="mq-nhan kdat">Damage ${so(q.hg)}</span></div>` : ""}${q.ghi && s.man === "phieu" ? `<button class="nho" data-bam="sua:${i}">Nhập lại</button>` : ""}</div>`).join("");
+    if (s.man === "phieu") return `<p style="margin:0 0 10px;font-size:14px">Khách A · YCN/2026/00015</p>${the}`;
+    const l = s.d.map(q => ({ q, c: q.ng + q.hg - q.dat })).filter(z => z.c || z.q.hg);
+    return (l.length ? `<div class="mq-the hong"><h4>Ghi vào phiếu giao hàng, báo khách</h4>${l.map(({ q, c }) => `<p>Lô ${KT.e(q.lo)}: ${[c < 0 && "thiếu " + so(-c), c > 0 && "thừa " + so(c), q.hg && "hỏng " + so(q.hg)].filter(Boolean).join(", ")} thùng</p>`).join("")}</div>` : `<div class="mq-the du"><h4>Đủ số lượng, hàng nguyên vẹn</h4></div>`) + the;
+  },
+  chan: s => ({ nhap: `<button data-bam="lui">Bỏ qua</button><button class="chinh" data-bam="luu">Ghi lô</button>`, phieu: `<button class="chinh" data-bam="xong" ${s.d.some(q => q.ghi) ? "" : "disabled"}>Nhận xong</button>`, tong: `<button data-bam="lui">Nhận thêm</button><button class="chinh" data-go="MU-INV-075">Xếp pallet</button>` })[s.man],
+  viec: s => ({ cho: "<b>Quét số phiếu nhập kho</b>Mở đúng phiếu của khách A.", phieu: s.d.every(q => q.ghi) ? "<b>Đã nhận hết các lô</b>Bấm Nhận xong để đối chiếu." : "<b>Quét mã hàng</b>Mỗi lô quét một lần. Mặt hàng có 2 lô thì quét mã hàng 2 lần.",
+    nhap: "<b>Nhập lô, HSD, số thùng nguyên vẹn và số thùng hỏng</b>Đếm riêng thùng hỏng. Bấm Nhập theo nhãn này dưới barcode số lô để điền nhanh.", tong: "<b>Đối chiếu với phiếu yêu cầu</b>Thiếu, thừa hoặc hỏng thì ghi vào phiếu giao hàng và báo khách, rồi làm tiếp." })[s.man],
+  nhom: s => ({ cho: ["phieu"], phieu: ["hang"], nhap: ["hang"], tong: [] })[s.man],
+  ma: s => ({ phieu: [{ ma: "KHY/IN/00018", ten: "Phiếu nhập kho", mo: "Khách A" }, { ma: "KHY/IN/00999", ten: "Phiếu khác", mo: "Không có trên hệ thống", sai: 1 }],
+    pallet: "Chưa có. Tem pallet được tạo ở bước xếp pallet.",
+    hang: [...[...new Set(s.d.map(q => q.sp))].map(m => ({ ma: SP[m].mv, ten: "Mã hàng", mo: SP[m].ten, nghi: s.man === "nhap" })), { ma: "2900009900015", ten: "Mã hàng khác", mo: "Không có trên phiếu", sai: 1 },
+      ...s.d.filter(q => q.lo).map(q => { const nay = s.man === "nhap" && q.sp === s.sp && !q.ghi, hg = q.lo === "NC2611A" && q.dat > 4 ? 4 : 0, t = q.lo === "BQ2611C" && q.dat > 4 ? 4 : 0; return { ma: q.lo, ten: "Số lô trên thùng", mo: `HSD ${q.hsd}. Đếm được ${so(q.dat - hg - t)} thùng nguyên vẹn${hg ? `, ${hg} hỏng` : ""}`, nghi: !nay, nut: nay ? [{ bam: `dien:${q.lo}:${q.dat - hg - t}:${hg}`, ten: "Nhập theo nhãn này" }] : [] }; })],
+    vitri: KT.vt(["A05-13-1", "A05-13-2", "A05-12-2", "H01"]) }),
+  quet(s, ma, m) {
+    if (s.man === "cho") { if (ma !== "KHY/IN/00018") return m.loi("Không tìm thấy phiếu " + ma); s.man = "phieu"; return m.ok("Đã mở phiếu của khách A"); }
+    if (s.man === "nhap") { if (/^29\d{11}$/.test(ma)) return m.loi(ma + " là mã hàng. Ô này cần số lô"); s.f = { lo: ma, hsd: m.o("hsd"), sl: m.o("sl"), hg: m.o("hg") }; return m.ok("Đã nhận số lô " + ma); }
+    const sp = Object.keys(SP).find(k => SP[k].mv === ma), c = s.d.filter(q => q.sp === sp);
+    if (!c.length) return m.loi(s.d.some(q => q.lo === ma) ? ma + " là số lô. Quét mã hàng trước" : "Mã " + ma + " không có trên phiếu này");
+    if (c.every(q => q.ghi)) return m.loi("Mặt hàng này đã ghi đủ các lô");
+    s.sp = sp; s.f = {}; s.man = "nhap"; m.ok(SP[sp].ten);
+  },
+  bam(s, v, g, m) {
+    if (v === "lui") s.man = s.man === "phieu" ? "cho" : s.man === "cho" ? "cho" : "phieu";
+    if (v === "dien") { const [lo, sl, hg] = g.split(":"); s.f = { lo, hsd: s.d.find(q => q.lo === lo).hsd, sl, hg }; }
+    if (v === "sua") Object.assign(s.d[g], { ng: 0, hg: 0, ghi: 0 });
+    if (v === "xong") { s.man = "tong"; const { kien, cat, xong, chot, nhan, ...c } = KT.s("t12"); KT.xoa("t12"); KT.ghi("t12", { ...c, nhan: s.d.flatMap(q => [q.ng && { sp: q.sp, lo: q.lo, hsd: q.hsd, sl: q.ng, tt: "Good" }, q.hg && { sp: q.sp, lo: q.lo + "-HONG", hsd: q.hsd, sl: q.hg, tt: "Damage" }].filter(Boolean)) }); }
+    if (v === "luu") {
+      const f = s.f = { lo: m.o("lo").toUpperCase(), hsd: m.o("hsd").replace(/^(\d\d)(\d\d)(\d{4})$/, "$1/$2/$3"), sl: m.o("sl"), hg: m.o("hg") }, sl = f.sl ? KT.doi(f.sl) : 0, hg = f.hg ? KT.doi(f.hg) : 0;
+      if (!f.lo) return m.loi("Chưa có số lô");
+      const q = s.d.find(z => z.sp === s.sp && !z.ghi && z.lo === f.lo) || s.d.find(z => z.sp === s.sp && !z.ghi && !z.lo);
+      if (!q) return m.loi(`Lô ${f.lo} không có trên phiếu yêu cầu. Hỏi khách trước khi nhận`);
+      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(f.hsd)) return m.loi("HSD chưa đúng, nhập ngày tháng năm, VD 26112027");
+      if (q.hsd && q.hsd !== f.hsd) return m.loi("HSD khác phiếu yêu cầu: " + q.hsd);
+      if (!(sl >= 0 && hg >= 0 && sl + hg > 0 && Number.isInteger(sl) && Number.isInteger(hg))) return m.loi("Nhập số thùng nguyên vẹn hoặc số thùng hỏng");
+      Object.assign(q, { lo: f.lo, hsd: f.hsd, ng: sl, hg, ghi: 1 }); s.man = "phieu"; const c = sl + hg - q.dat;
+      m.ok(`Đã ghi lô ${f.lo}: ${so(sl + hg)} thùng` + (c ? `, ${c < 0 ? "thiếu" : "thừa"} ${so(Math.abs(c))}` : ""));
+    }
+  }
+});
+OU.ready(() => KT.viec("<b>Bấm vào barcode bên phải để thay cho việc bóp cò quét</b>Làm lần lượt: phiếu, mã hàng, số lô."));
+</script>
+
+</body>
+</html>

@@ -42,6 +42,35 @@ Giao diện quản lý kho theo vị trí, pallet, lô trên web và máy quét,
 | MU-INV-096 | [Phiếu nhập thành phẩm – đủ pallet, chờ xác nhận](screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-096_phieu-nhap-thanh-pham-cho-xac-nhan.html) |
 | MU-INV-097 | [Phiếu nhập thành phẩm – Hoàn tất, lô Pending](screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-097_phieu-nhap-thanh-pham-hoan-tat.html) |
 | MU-INV-050 | [Máy quét – gửi lô QC, lô lưu mẫu sang Kho QC](screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-050_may-quet-gui-mau-kho-qc.html) |
+
+### INV.12 Nhập hàng khách gửi (INV)
+
+| Mã | Màn hình |
+|---|---|
+| MU-INV-069 | [Phiếu yêu cầu nhập hàng – dòng sản phẩm](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-069_phieu-yeu-cau-nhap.html) |
+| MU-INV-070 | [Import dòng sản phẩm từ Excel](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-070_import-dong-san-pham.html) |
+| MU-INV-071 | [Phiếu yêu cầu nhập hàng – phí dịch vụ](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-071_phieu-yeu-cau-nhap-phi-dich-vu.html) |
+| MU-INV-072 | [Phiếu yêu cầu nhập hàng – duyệt vượt hạn mức](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-072_duyet-vuot-han-muc.html) |
+| MU-INV-073 | [Phiếu nhập kho – hàng khách gửi](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-073_phieu-nhap-kho-hang-khach.html) |
+| MU-INV-074 | [Máy quét – nhận hàng khách gửi, ghi hàng hỏng](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-074_may-quet-nhan-hang-khach.html) |
+| MU-INV-075 | [Máy quét – xếp pallet, cất vào vị trí của khách, xác nhận](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-075_may-quet-xep-cat-hang-khach.html) |
+| MU-INV-068 | [Tồn theo vị trí – hàng khách gửi](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-068_ton-hang-khach-gui.html) |
+| MU-INV-100 | [Phiếu yêu cầu nhập hàng – kiểm lại phí, hoàn tất](screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-100_phieu-yeu-cau-nhap-hoan-tat.html) |
+
+### INV.13 Xuất hàng khách gửi (INV)
+
+| Mã | Màn hình |
+|---|---|
+| MU-INV-076 | [Phiếu yêu cầu xuất hàng – dòng sản phẩm](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-076_phieu-yeu-cau-xuat.html) |
+| MU-INV-077 | [Phiếu yêu cầu xuất hàng – phí dịch vụ](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-077_phieu-yeu-cau-xuat-phi-dich-vu.html) |
+| MU-INV-078 | [Phiếu yêu cầu xuất hàng – duyệt khi khách nợ quá hạn](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-078_duyet-no-qua-han.html) |
+| MU-INV-079 | [Phiếu xuất kho – hàng khách gửi](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-079_phieu-xuat-kho-hang-khach.html) |
+| MU-INV-080 | [Máy quét – lấy tròn pallet hàng khách gửi](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-080_may-quet-lay-tron-pallet.html) |
+| MU-INV-081 | [Máy quét – lấy lẻ, xuất thiếu, xác nhận xuất](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-081_may-quet-lay-le-xac-nhan.html) |
+| MU-INV-083 | [Phiếu soạn hàng, phiếu giao hàng (mẫu in)](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-083_phieu-giao-hang.html) |
+| MU-INV-101 | [Phiếu yêu cầu xuất hàng – kiểm lại phí, hoàn tất](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-101_phieu-yeu-cau-xuat-hoan-tat.html) |
+| MU-INV-082 | [Phiếu yêu cầu xuất hàng – hủy, chọn phí nhập lại hàng](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-082_huy-yeu-cau-xuat.html) |
+| MU-INV-102 | [Máy quét – cất lại hàng của phiếu bị hủy](screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-102_may-quet-cat-lai-hang.html) |
 <!-- danh-sach:ket-thuc -->
 
 ## Cấu trúc thư mục
@@ -65,3 +94,4 @@ Giao diện quản lý kho theo vị trí, pallet, lô trên web và máy quét,
 | Ngày | Nội dung |
 |---|---|
 | 29/12/2026 | Tạo repository |
+| 29/12/2026 | Thêm INV.12 Nhập hàng khách gửi, INV.13 Xuất hàng khách gửi |

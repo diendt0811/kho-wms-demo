@@ -30,6 +30,35 @@
      "MU-INV-097",
      "MU-INV-050"
     ]
+   },
+   {
+    "ten": "INV.12 Nhập hàng khách gửi",
+    "ids": [
+     "MU-INV-069",
+     "MU-INV-070",
+     "MU-INV-071",
+     "MU-INV-072",
+     "MU-INV-073",
+     "MU-INV-074",
+     "MU-INV-075",
+     "MU-INV-068",
+     "MU-INV-100"
+    ]
+   },
+   {
+    "ten": "INV.13 Xuất hàng khách gửi",
+    "ids": [
+     "MU-INV-076",
+     "MU-INV-077",
+     "MU-INV-078",
+     "MU-INV-079",
+     "MU-INV-080",
+     "MU-INV-081",
+     "MU-INV-083",
+     "MU-INV-101",
+     "MU-INV-082",
+     "MU-INV-102"
+    ]
    }
   ]
  },
@@ -140,6 +169,120 @@
    "id": "MU-INV-050",
    "name": "Máy quét – gửi lô QC, lô lưu mẫu sang Kho QC",
    "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-050_may-quet-gui-mau-kho-qc.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-069",
+   "name": "Phiếu yêu cầu nhập hàng – dòng sản phẩm",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-069_phieu-yeu-cau-nhap.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-070",
+   "name": "Import dòng sản phẩm từ Excel",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-070_import-dong-san-pham.html",
+   "view": "Wizard"
+  },
+  {
+   "id": "MU-INV-071",
+   "name": "Phiếu yêu cầu nhập hàng – phí dịch vụ",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-071_phieu-yeu-cau-nhap-phi-dich-vu.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-072",
+   "name": "Phiếu yêu cầu nhập hàng – duyệt vượt hạn mức",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-072_duyet-vuot-han-muc.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-073",
+   "name": "Phiếu nhập kho – hàng khách gửi",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-073_phieu-nhap-kho-hang-khach.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-074",
+   "name": "Máy quét – nhận hàng khách gửi, ghi hàng hỏng",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-074_may-quet-nhan-hang-khach.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-075",
+   "name": "Máy quét – xếp pallet, cất vào vị trí của khách, xác nhận",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-075_may-quet-xep-cat-hang-khach.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-068",
+   "name": "Tồn theo vị trí – hàng khách gửi",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-068_ton-hang-khach-gui.html",
+   "view": "List"
+  },
+  {
+   "id": "MU-INV-100",
+   "name": "Phiếu yêu cầu nhập hàng – kiểm lại phí, hoàn tất",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-100_phieu-yeu-cau-nhap-hoan-tat.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-076",
+   "name": "Phiếu yêu cầu xuất hàng – dòng sản phẩm",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-076_phieu-yeu-cau-xuat.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-077",
+   "name": "Phiếu yêu cầu xuất hàng – phí dịch vụ",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-077_phieu-yeu-cau-xuat-phi-dich-vu.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-078",
+   "name": "Phiếu yêu cầu xuất hàng – duyệt khi khách nợ quá hạn",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-078_duyet-no-qua-han.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-079",
+   "name": "Phiếu xuất kho – hàng khách gửi",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-079_phieu-xuat-kho-hang-khach.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-080",
+   "name": "Máy quét – lấy tròn pallet hàng khách gửi",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-080_may-quet-lay-tron-pallet.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-081",
+   "name": "Máy quét – lấy lẻ, xuất thiếu, xác nhận xuất",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-081_may-quet-lay-le-xac-nhan.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-083",
+   "name": "Phiếu soạn hàng, phiếu giao hàng (mẫu in)",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-083_phieu-giao-hang.html",
+   "view": "Report"
+  },
+  {
+   "id": "MU-INV-101",
+   "name": "Phiếu yêu cầu xuất hàng – kiểm lại phí, hoàn tất",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-101_phieu-yeu-cau-xuat-hoan-tat.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-082",
+   "name": "Phiếu yêu cầu xuất hàng – hủy, chọn phí nhập lại hàng",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-082_huy-yeu-cau-xuat.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-102",
+   "name": "Máy quét – cất lại hàng của phiếu bị hủy",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-102_may-quet-cat-lai-hang.html",
    "view": "Mobile"
   }
  ]

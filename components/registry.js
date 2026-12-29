@@ -1,4 +1,4 @@
-window.OMockupNav = {"scopes": [{"code": "PUR", "name": "Tồn kho", "menus": [{"id": "pur-orders", "label": "Đơn mua hàng", "entry": "MU-PUR-013", "children": []}]}, {"code": "INV", "name": "Tồn kho", "menus": [{"id": "inv-operations", "label": "Hoạt động", "entry": "MU-INV-038", "children": [{"label": "Phiếu nhập kho", "go": "MU-INV-038"}, {"label": "Mã vạch > Nhận hàng", "go": "MU-INV-039"}, {"label": "Mã vạch > Xếp pallet", "go": "MU-INV-040"}, {"label": "Mã vạch > Cất hàng", "go": "MU-INV-043"}, {"label": "Phiếu kiểm tra QC", "go": "MU-INV-042"}, {"label": "Phiếu nhập thành phẩm", "go": "MU-INV-047"}, {"label": "Mã vạch > Xếp pallet thành phẩm", "go": "MU-INV-048"}, {"label": "Mã vạch > Serial vỏ keg vào pallet", "go": "MU-INV-049"}, {"label": "Mã vạch > Gửi mẫu Kho QC", "go": "MU-INV-050"}]}, {"id": "inv-products", "label": "Sản phẩm", "entry": "MU-INV-046", "children": [{"label": "Kiện hàng", "go": "MU-INV-046"}]}, {"id": "inv-reporting", "label": "Báo cáo", "entry": "MU-INV-045", "children": [{"label": "Tồn theo vị trí", "go": "MU-INV-045"}]}]}], "screen_features": {"MU-PUR-013": "pur-orders", "MU-INV-038": "inv-operations", "MU-INV-098": "inv-operations", "MU-INV-039": "inv-operations", "MU-INV-040": "inv-operations", "MU-INV-041": "inv-operations", "MU-INV-046": "inv-products", "MU-INV-042": "inv-operations", "MU-INV-043": "inv-operations", "MU-INV-044": "inv-operations", "MU-INV-045": "inv-reporting", "MU-INV-047": "inv-operations", "MU-INV-099": "inv-operations", "MU-INV-048": "inv-operations", "MU-INV-049": "inv-operations", "MU-INV-096": "inv-operations", "MU-INV-097": "inv-operations", "MU-INV-050": "inv-operations"}};
+window.OMockupNav = {"scopes": [{"code": "PUR", "name": "Tồn kho", "menus": [{"id": "pur-orders", "label": "Đơn mua hàng", "entry": "MU-PUR-013", "children": []}]}, {"code": "INV", "name": "Tồn kho", "menus": [{"id": "inv-operations", "label": "Hoạt động", "entry": "MU-INV-038", "children": [{"label": "Phiếu nhập kho", "go": "MU-INV-038"}, {"label": "Mã vạch > Nhận hàng", "go": "MU-INV-039"}, {"label": "Mã vạch > Xếp pallet", "go": "MU-INV-040"}, {"label": "Mã vạch > Cất hàng", "go": "MU-INV-043"}, {"label": "Phiếu kiểm tra QC", "go": "MU-INV-042"}, {"label": "Phiếu nhập thành phẩm", "go": "MU-INV-047"}, {"label": "Mã vạch > Xếp pallet thành phẩm", "go": "MU-INV-048"}, {"label": "Mã vạch > Serial vỏ keg vào pallet", "go": "MU-INV-049"}, {"label": "Mã vạch > Gửi mẫu Kho QC", "go": "MU-INV-050"}]}, {"id": "inv-products", "label": "Sản phẩm", "entry": "MU-INV-046", "children": [{"label": "Kiện hàng", "go": "MU-INV-046"}]}, {"id": "inv-reporting", "label": "Báo cáo", "entry": "MU-INV-045", "children": [{"label": "Tồn theo vị trí", "go": "MU-INV-045"}]}, {"id": "inv-rental", "label": "Kho cho thuê", "entry": "MU-INV-069", "children": [{"label": "Yêu cầu nhập hàng", "go": "MU-INV-069"}, {"label": "Phiếu nhập kho > Hàng khách gửi", "go": "MU-INV-073"}, {"label": "Mã vạch > Nhận hàng khách gửi", "go": "MU-INV-074"}, {"label": "Mã vạch > Xếp, cất hàng khách gửi", "go": "MU-INV-075"}, {"label": "Tồn theo vị trí > Hàng khách gửi", "go": "MU-INV-068"}, {"label": "Yêu cầu xuất hàng", "go": "MU-INV-076"}, {"label": "Phiếu xuất kho > Hàng khách gửi", "go": "MU-INV-079"}, {"label": "Mã vạch > Lấy tròn pallet hàng khách", "go": "MU-INV-080"}, {"label": "Mã vạch > Lấy lẻ hàng khách", "go": "MU-INV-081"}, {"label": "Mã vạch > Cất lại hàng khách", "go": "MU-INV-102"}]}]}], "screen_features": {"MU-PUR-013": "pur-orders", "MU-INV-038": "inv-operations", "MU-INV-098": "inv-operations", "MU-INV-039": "inv-operations", "MU-INV-040": "inv-operations", "MU-INV-041": "inv-operations", "MU-INV-046": "inv-products", "MU-INV-042": "inv-operations", "MU-INV-043": "inv-operations", "MU-INV-044": "inv-operations", "MU-INV-045": "inv-reporting", "MU-INV-047": "inv-operations", "MU-INV-099": "inv-operations", "MU-INV-048": "inv-operations", "MU-INV-049": "inv-operations", "MU-INV-096": "inv-operations", "MU-INV-097": "inv-operations", "MU-INV-050": "inv-operations", "MU-INV-069": "inv-rental", "MU-INV-070": "inv-rental", "MU-INV-071": "inv-rental", "MU-INV-072": "inv-rental", "MU-INV-073": "inv-rental", "MU-INV-074": "inv-rental", "MU-INV-075": "inv-rental", "MU-INV-068": "inv-rental", "MU-INV-100": "inv-rental", "MU-INV-076": "inv-rental", "MU-INV-077": "inv-rental", "MU-INV-078": "inv-rental", "MU-INV-079": "inv-rental", "MU-INV-080": "inv-rental", "MU-INV-081": "inv-rental", "MU-INV-083": "inv-rental", "MU-INV-101": "inv-rental", "MU-INV-082": "inv-rental", "MU-INV-102": "inv-rental"}};
 /* _util.js — helper dùng chung (classic script, gắn vào window.OU) */
 (function () {
   window.OU = {
@@ -175,7 +175,7 @@ customElements.define("o-dialog", class extends HTMLElement {
         { ma: "P04148", vt: "KSX-G01", h: [{ ten: "Bia đen mẫu keg 30L", lo: "11100000903-281226-260627-SX", hsd: "26/06/2027", sl: 4, dv: "keg" }, { ten: BIA, lo: L9 + "-SX", hsd: "27/06/2027", sl: 4, dv: "keg" }] }] };
     },
     cua(p) { return p.h.filter(x => x.lo === L9 + "-SX").reduce((a, x) => a + x.sl, 0); },
-    tem: p => `<section><div class="ma">${maVach(p.ma, 74)}</div><div class="so">${e(p.ma)}</div><table><tr><th>Sản phẩm</th><th>Lô</th><th>HSD</th><th class="n">SL</th></tr>${
+    tem: p => `<section><div class="ma">${maVach(p.ma, 74)}</div><div class="so">${e(p.ma)}</div>${p.khach ? `<div class="kh">${e(p.khach)}</div>` : ""}<table><tr><th>Sản phẩm</th><th>Lô</th><th>HSD</th><th class="n">SL</th></tr>${
       p.h.map(x => `<tr><td>${e(x.ten)}</td><td class="lo">${e(x.lo)}</td><td>${e(x.hsd)}</td><td class="n">${so(x.sl)} ${e(x.dv)}</td></tr>`).join("")}</table><p><span>Phiếu nhập ${e(p.phieu || "KHY/IN/00012")}</span><span>Ngày 29/12/2026</span></p></section>`,
     in(ds) {
       document.querySelector(".chi-in")?.remove();
@@ -317,6 +317,150 @@ customElements.define("o-kanban", class extends HTMLElement {
     this.innerHTML = `<div class="o-kanban">${cols}</div>`;
   }
 });
+/* o-kho-thue — dữ liệu và thao tác dùng chung cho các màn kho cho thuê INV.12, INV.13 (nhớ trong tab trình duyệt).
+   Chưa thao tác gì thì trả về bộ dữ liệu mẫu. KT.n12(), KT.n13() đọc; KT.ghi("t12"|"t13", phần đổi) ghi; KT.xoa(khóa) làm lại luồng.
+   KT.phi() vẽ bảng phí sửa được; KT.bang(), KT.dat(), KT.tt(), KT.nut(), KT.viec(), KT.hoi() vẽ lại phần của form. */
+(function () {
+  const e = t => OU.esc(t), $ = q => document.querySelector(q);
+  const so = n => Number(n).toLocaleString("vi-VN", { maximumFractionDigits: 3 }), doi = t => Number(String(t).trim().replace(/\./g, "").replace(",", ".") || NaN);
+  const doc = k => { try { return JSON.parse(sessionStorage.getItem("demo-" + k)) || {}; } catch (x) { return {}; } };
+  const SP = { "KA-NC500": { mv: "2900001500011", ten: "Nước cam chai 500 ml, thùng 24", kg: 12.5, pl: 100 }, "KA-BQ200": { mv: "2900001200028", ten: "Bánh quy bơ hộp 200 g, thùng 20", kg: 5, pl: 120 } };
+  const NC = "KA-NC500", BQ = "KA-BQ200", h = (sp, lo, hsd, sl, tt = "Good", hold = 0) => ({ sp, lo, hsd, sl, tt, hold });
+  // Pallet khách A đang có trước khi nhập, xếp theo ngày nhập (thứ tự FIFO)
+  const TON = () => [
+    { ma: "P04140", vt: "A05-12-2", h: [h(NC, "NC2601D", "15/01/2027", 50, "NearExp")] },
+    { ma: "P04137", vt: "A05-11-2", h: [h(BQ, "BQ2609C", "20/09/2027", 80, "Good", 1)] },
+    { ma: "P04134", vt: "A05-11-1", h: [h(NC, "NC2610A", "26/10/2027", 100)] },
+    { ma: "P04135", vt: "A05-11-1", h: [h(NC, "NC2610A", "26/10/2027", 88), h(NC, "NC2610A-HONG", "26/10/2027", 12, "Damage")] },
+    { ma: "P04138", vt: "A05-12-1", h: [h(BQ, "BQ2610A", "15/10/2027", 40)] },
+    { ma: "P04136", vt: "A05-11-2", h: [h(NC, "NC2610B", "30/10/2027", 100)] },
+    { ma: "P04139", vt: "A05-12-1", h: [h(BQ, "BQ2610B", "28/10/2027", 100)] }];
+  const YC = [{ sp: NC, sl: 200, lo: "NC2611A", hsd: "26/11/2027" }, { sp: NC, sl: 100, lo: "NC2612B", hsd: "10/12/2027" }, { sp: BQ, sl: 120, lo: "BQ2611C", hsd: "20/11/2027" }];
+  // [tên, đơn vị, đơn giá, nguồn đơn giá]
+  const PHI = { NK01: ["Nhập hàng từ 4 tấn", "tấn", 45000, "Hợp đồng"], NK02: ["Nhập hàng dưới 4 tấn", "lô", 350000, "Hợp đồng"], NK03: ["Phụ thu gấp, nhập dưới 4 tấn", "lô", 70000, "Hợp đồng"], NK04: ["Phụ thu ngoài giờ, nhập dưới 4 tấn", "lô", 70000, "Hợp đồng"],
+    BX01: ["Bốc xếp hàng nhập", "tấn", 28000, "Hợp đồng"], XK01: ["Xuất hàng từ 0,5 tấn", "tấn", 45000, "Hợp đồng"], XK02: ["Xuất hàng dưới 0,5 tấn", "đơn", 50000, "Hợp đồng"], XK03: ["Phụ thu gấp, xuất dưới 0,5 tấn", "đơn", 10000, "Hợp đồng"],
+    XK04: ["Phụ thu ngoài giờ, xuất dưới 0,5 tấn", "đơn", 10000, "Hợp đồng"], XK05: ["Phụ thu gấp, xuất từ 0,5 tấn", "tấn", 9000, "Hợp đồng"], QM01: ["Quấn màng", "pallet", 15000, "Hợp đồng"], DT01: ["Dán tem", "nhãn", 300, "Danh mục"], NL01: ["Nhập lại hàng do khách hủy", "lần", 50000, "Danh mục"] };
+  const ban = x => ({ Good: "success", NearExp: "warning", Damage: "danger", Expired: "danger", Pending: "muted" })[x];
+  const KT = window.KT = {
+    SP, PHI, YC, e, so, doi, s: doc, ban, ton0: TON,
+    ghi(k, v) { try { sessionStorage.setItem("demo-" + k, JSON.stringify({ ...doc(k), ...v })); } catch (x) { /* trình duyệt chặn bộ nhớ */ } },
+    xoa(k) { try { sessionStorage.removeItem("demo-" + k); } catch (x) { /* bỏ qua */ } },
+    go(id) { OPROTO.ready.then(() => { location.href = OPROTO.href(id); }); },
+    ten: sp => `[${sp}] ${SP[sp] ? SP[sp].ten : ""}`, tan: ds => Math.round(ds.reduce((a, x) => a + x.sl * SP[x.sp].kg, 0)) / 1000, tong: ds => ds.reduce((a, x) => a + x.sl, 0),
+    // Barcode vị trí ở khu cho thuê
+    VT: { "A05-11-1": "", "A05-11-2": "", "A05-12-1": "", "A05-12-2": "", "A05-13-1": "", "A05-13-2": "", H01: "", "A06-11-1": "Cấp cho khách B", KHY04: "Khu hàng lỗi của kho" },
+    vt(ds, co = {}, goi = "") { return ds.map(ma => ({ ma, ten: ma === "H01" ? "Mặt sàn" : ma === "KHY04" ? "Khu hàng lỗi" : "Ô kệ", mo: KT.VT[ma] || (ma === goi ? "Hệ thống gợi ý" : co[ma] ? "Đang có " + co[ma].join(", ") : "Cấp cho khách A"), sai: !!KT.VT[ma] })); },
+    loiVt(ma) { return !(ma in KT.VT) ? "Không có vị trí " + ma : ma === "KHY04" ? "Hàng của khách không để ở khu hàng lỗi. Cất vào ô của khách A" : KT.VT[ma] ? `Vị trí ${ma} thuộc khách B` : ""; },
+    hanMuc(ds) { const p = ds.reduce((a, x) => a + Math.ceil(x.sl / SP[x.sp].pl), 0), kg = KT.tan(ds) * 1000, d = (hm, co, them) => ({ hm, co, them, sau: co + them, vuot: Math.max(0, co + them - hm) });
+      return { pl: d(10, TON().length, p), kg: d(12000, KT.tan(TON().flatMap(x => x.h)) * 1000, kg) }; },
+    n12() {
+      const s = doc("t12"), dong = s.dong && s.dong.length ? s.dong : YC;
+      const nhan = s.nhan || dong.flatMap(x => { const g = { ...x, tt: "Good" }; if (x.lo === "NC2611A") return [{ ...g, sl: x.sl - 4 }, { ...g, sl: 4, lo: x.lo + "-HONG", tt: "Damage" }]; return x.lo === "BQ2611C" ? [{ ...g, sl: x.sl - 4 }] : [g]; });
+      let kien = s.kien;
+      if (!kien) { kien = []; nhan.forEach(n => { const goc = kien.filter(p => p.h.some(x => x.lo + "-HONG" === n.lo)).pop(); if (goc) return goc.h.push({ ...n }); for (let c = n.sl; c > 0; c -= SP[n.sp].pl) kien.push({ ma: "P0" + (4161 + kien.length), h: [{ ...n, sl: Math.min(c, SP[n.sp].pl) }] }); }); }
+      const o = ["A05-13-1", "A05-13-2", "A05-12-2", "H01"], cat = s.cat || Object.fromEntries(kien.map((p, i) => [p.ma, o[Math.min(i >> 1, 3)]]));
+      return { ...s, dong, nhan, kien, cat, phi: s.phi || KT.phi12(dong) };
+    },
+    phi12: ds => { const t = KT.tan(ds); return [t >= 4 ? { ma: "NK01", sl: t } : { ma: "NK02", sl: 1 }, { ma: "BX01", sl: t }]; },
+    trang12() { const s = doc("t12"); return s.huy ? "Đã hủy" : s.chot ? "Hoàn tất" : s.duyet === 1 || s.tao ? "Đang thực hiện" : s.gui ? "Chờ duyệt" : "Nháp"; },
+    // Tồn của khách A: 0 trước khi nhập, 1 sau INV.12, 2 sau INV.13
+    ton(k) {
+      const t = TON(); if (!k) return t;
+      const a = KT.n12(); a.kien.forEach(p => { const cu = t.find(x => x.ma === p.ma), m = p.h.map(x => ({ ...x, moi: 1 })); if (cu) { cu.h.push(...m); cu.vt = a.cat[p.ma]; } else t.push({ ma: p.ma, vt: a.cat[p.ma], h: m }); });
+      if (k > 1) { KT.n13().lay.forEach(l => { const p = t.find(x => x.ma === l.ma), x = p && p.h.find(y => y.lo === l.lo); if (x) { x.sl -= l.da; x.moi = 1; } }); t.forEach(p => { p.h.forEach(x => { x.moi = x.moi && KT.n13().lay.some(l => l.ma === p.ma && l.lo === x.lo); }); p.h = p.h.filter(x => x.sl > 0); }); return t.filter(p => p.h.length); }
+      return t;
+    },
+    hop: (x, d) => x.sp === d.sp && !x.hold && (!d.lo || x.lo === d.lo) && (d.tt ? x.tt === d.tt : x.tt === "Good" || x.tt === "NearExp"),
+    // Giữ hàng: theo lô chỉ định, không thì theo FIFO; trong một lô ưu tiên pallet còn ít hàng
+    giu(ds) {
+      const t = KT.ton(1), r = [];
+      ds.forEach(d => { let can = d.sl; const u = t.flatMap((p, i) => p.h.filter(x => KT.hop(x, d)).map(x => ({ p, x, i }))), lo = [...new Set(u.map(q => q.x.lo))];
+        lo.forEach(l => u.filter(q => q.x.lo === l).sort((a, b) => a.x.sl - b.x.sl).forEach(({ p, x }) => { const n = Math.min(can, x.sl - r.filter(q => q.ma === p.ma && q.lo === l).reduce((a, q) => a + q.sl, 0)); if (n > 0) { can -= n; r.push({ ma: p.ma, vt: p.vt, sp: x.sp, lo: x.lo, hsd: x.hsd, tt: x.tt, sl: n, tron: p.h.length === 1 && n === x.sl }); } })); });
+      return r;
+    },
+    n13() { const s = doc("t13"), dong = s.dong || [{ sp: BQ, sl: 40, lo: "", tt: "" }, { sp: NC, sl: 20, lo: "NC2610A", tt: "" }], giu = KT.giu(dong); return { ...s, dong, giu, lay: s.lay || giu.map(x => ({ ...x, da: x.sl })), phi: s.phi || [{ ma: "XK02", sl: 1 }, { ma: "XK03", sl: 1 }, { ma: "XK04", sl: 1 }] }; },
+    trang13() { const s = doc("t13"); return s.huy ? "Đã hủy" : s.chot ? "Hoàn tất" : s.duyet === 1 ? "Đang thực hiện" : s.gui ? "Chờ duyệt" : "Nháp"; },
+    // Gấp: báo trước dưới 2 giờ. Ngoài giờ: ngoài khung 8h – 16h
+    gio(a, b) { const x = new Date(a), y = new Date(b), p = Math.round((y - x) / 6e4), g = y.getHours() * 60 + y.getMinutes(); return { gap: p < 120, ngoai: g < 480 || g > 960, chu: `Báo trước ${p < 0 ? "0 phút" : `${Math.floor(p / 60)} giờ${p % 60 ? " " + p % 60 + " phút" : ""}`}` }; },
+
+    /* ---- vẽ lại phần của form ---- */
+    lai(x, gan = {}, chu) { if (!x) return; Object.entries(gan).forEach(([k, v]) => x.setAttribute(k, v)); if (chu != null) x.textContent = chu; delete x.dataset.oRendered; x._render(); if (window.OPROTO) OPROTO.mark(x); },
+    dat(nhan, v, mau) { document.querySelectorAll(`o-field[label="${nhan}"]`).forEach(x => KT.lai(x, mau ? { value: v, badge: mau } : { value: v })); },
+    tt(buoc, nay, nut) { const i = buoc.indexOf(nay); KT.lai($("o-statusbar"), { steps: buoc.map((b, k) => b + (k < i ? "|done" : k === i ? "|active" : "")).join(","), buttons: nut }); },
+    BUOC: ["Nháp", "Chờ duyệt", "Đang thực hiện", "Hoàn tất"],
+    ttYc(t, nut) { KT.tt(t === "Đã hủy" ? ["Nháp", "Chờ duyệt", "Đã hủy"] : KT.BUOC, t, nut); },
+    nut(m) { document.addEventListener("click", x => { const b = x.target.closest("o-statusbar .o-btn"), f = b && m[b.textContent.trim()]; if (f) f(); else if (b && !b.dataset.go) OPROTO.toast("Nút này chưa có thao tác trong bản demo"); }); },
+    viec(chu, nut = [], loi) { const x = $(".kt-viec"); x.className = "kt-viec" + (loi ? " loi" : ""); x.innerHTML = `<div>${chu}</div>${nut.map(([t, g], i) => `<button${typeof g === "string" ? ` data-go="${g}"` : ` data-v="${i}"`} class="${i || t === "Làm lại từ đầu" ? "" : "chinh"}">${t}</button>`).join("")}`; x.onclick = q => { const b = q.target.closest("[data-v]"); if (b) nut[b.dataset.v][1](); }; if (window.OPROTO) OPROTO.mark(x); },
+    lamLai: k => ["Làm lại từ đầu", () => { KT.xoa(k); KT.go(k === "t12" ? "MU-INV-069" : "MU-INV-076"); }],
+    bao(chu, mau = "vang") { const x = $(".kt-bao"); x.className = "kt-bao " + mau; x.innerHTML = chu; x.hidden = !chu; },
+    ky(ds) { KT.lai($("o-chatter"), {}, JSON.stringify({ followers: 2, messages: ds.map(([who, when, body]) => ({ avatar: who === "Hệ thống" ? "HT" : who[0] === "G" ? "GS" : "K1", who, when, body, log: true })) })); },
+    // cot: "Nhãn" hoặc "Nhãn|num"; ô: chữ, hoặc {h: HTML đã an toàn}; dòng có thể là {o: [ô], c: "class"}
+    bang(x, cot, dong, cuoi) {
+      const n = cot.map(c => /\|num/.test(c)), o = (v, i, t = "td") => `<${t}${n[i] ? ' class="num"' : ""}>${v && v.h != null ? v.h : e(v)}</${t}>`;
+      x.innerHTML = `<div class="kt-cuon"><table class="o-list-table"><tr>${cot.map((c, i) => o(c.split("|")[0], i, "th")).join("")}</tr>${dong.map(d => `<tr class="${d.c || ""}">${(d.o || d).map((v, i) => o(v, i)).join("")}</tr>`).join("") || `<tr><td colspan="${cot.length}" class="kt-trong">Chưa có dòng nào</td></tr>`}${cuoi ? `<tr class="o-list-footer">${cuoi.map((v, i) => o(v, i)).join("")}</tr>` : ""}</table></div>`;
+      if (window.OPROTO) OPROTO.mark(x);
+    },
+    nhan: (t, m) => ({ h: `<span class="o-badge ${m}">${e(t)}</span>` }),
+    o: (ten, v, i, rong = 90, ph = "") => ({ h: `<input class="kt-o" data-o="${ten}" data-i="${i}" value="${e(v)}" placeholder="${ph}" aria-label="${ph || ten}" style="width:${rong}px" autocomplete="off">` }),
+    chon: (ten, v, i, ds) => ({ h: `<select class="kt-o" data-o="${ten}" data-i="${i}" aria-label="${ten}">${ds.map(([a, b]) => `<option value="${e(a)}"${a === v ? " selected" : ""}>${e(b)}</option>`).join("")}</select>` }),
+    xoaDong: i => ({ h: `<button class="kt-x" data-xoa="${i}" aria-label="Xóa dòng">✕</button>` }),
+    // Bảng phí. ds: [{ma, sl}]; tuy.sua; tuy.ma: mã được chọn; tuy.thuc: số tấn thực để đối chiếu; doiXong(): gọi khi có thay đổi
+    phi(x, ds, tuy, doiXong) {
+      const tien = p => Math.round(p.sl * PHI[p.ma][2]) || 0, lech = p => tuy.thuc != null && PHI[p.ma][1] === "tấn" && Math.abs(p.sl - tuy.thuc) > .0005;
+      const ve = () => {
+        KT.bang(x, ["Mã phí", "Số lượng|num", "Đơn vị", "Đơn giá (đ)|num", "Lấy đơn giá ở", "Thành tiền (đ)|num", ...(tuy.sua ? [""] : [])], ds.map((p, i) => { const f = PHI[p.ma];
+          return { c: lech(p) ? "kt-lech" : "", o: [tuy.sua ? KT.chon("ma", p.ma, i, tuy.ma.map(m => [m, `${m} – ${PHI[m][0]}`])) : `${p.ma} – ${f[0]}`, tuy.sua ? KT.o("sl", so(p.sl), i, 80, "Số lượng") : so(p.sl), f[1], so(f[2]), f[3], so(tien(p)), ...(tuy.sua ? [KT.xoaDong(i)] : [])] }; }),
+          ["Cộng", "", "", "", "", so(ds.reduce((a, p) => a + tien(p), 0)), ...(tuy.sua ? [""] : [])]);
+        if (tuy.sua) x.insertAdjacentHTML("beforeend", `<button class="kt-them">Thêm dòng phí</button>`);
+        doiXong && doiXong();
+      };
+      x.onchange = q => { const t = q.target; if (!t.dataset.o) return; const v = t.dataset.o === "ma" ? t.value : doi(t.value); if (t.dataset.o === "sl" && !(v > 0)) OPROTO.toast("Số lượng tính phí phải lớn hơn 0"); else ds[t.dataset.i][t.dataset.o] = v; ve(); };
+      x.onclick = q => { const b = q.target.closest("[data-xoa]"); if (b) { ds.splice(b.dataset.xoa, 1); ve(); } if (q.target.closest(".kt-them")) { ds.push({ ma: tuy.ma.find(m => !ds.some(p => p.ma === m)) || tuy.ma[0], sl: 1 }); ve(); } };
+      ve(); return { ve };
+    },
+    // Tab Phí dịch vụ của phiếu yêu cầu nhập (k = t12) hoặc xuất (k = t13)
+    tabPhi(k, c) {
+      const n = k === "t12" ? KT.n12() : KT.n13(), t = k === "t12" ? KT.trang12() : KT.trang13(), sua = t === "Nháp", tan = KT.tan(n.dong), s = doc(k), g = { a: s.gio1 || c.gio[0], b: s.gio2 || c.gio[1] };
+      const ds = (s.phi || c.dau(n)).map(p => ({ ...p })), vn = v => v.replace(/(\d+)-(\d+)-(\d+)T(.*)/, "$3/$2/$1 $4");
+      const nhac = () => {
+        const r = KT.gio(g.a, g.b), nho = k === "t12" ? tan < 4 : tan < .5, m = k === "t12" ? (nho ? ["NK03", "NK04"] : []) : nho ? ["XK03", "XK04"] : ["XK05"], can = [r.gap && ["gấp", m[0]], r.ngoai && ["ngoài giờ", m[1]]].filter(Boolean);
+        const ct = can.map(([ten, ma]) => !ma ? `<b>${ten}</b>: hợp đồng chưa có đơn giá phụ thu cho mức này, hỏi Kinh doanh kho` : ds.some(p => p.ma === ma) ? `<b>${ten}</b>: đã thêm ${ma}` : `<b>${ten}</b>: chưa có dòng phí ${ma}`), thieu = can.some(([, ma]) => ma && !ds.some(p => p.ma === ma));
+        KT.bao(`<div class="kt-gio"><label>Giờ nhận yêu cầu<input type="datetime-local" name="a" value="${g.a}"${sua ? "" : " disabled"}></label><label>${c.nhanGio}<input type="datetime-local" name="b" value="${g.b}"${sua ? "" : " disabled"}></label><span>${r.chu}. ${ct.length ? "Phụ thu " + ct.join("; phụ thu ") + "." : "Trong giờ, không phải phụ thu."}</span></div>`, thieu ? "vang" : "xanh");
+        $(".kt-bao").onchange = q => { g[q.target.name] = q.target.value || g[q.target.name]; KT.dat("Giờ nhận yêu cầu", vn(g.a)); KT.dat(c.nhanGio, vn(g.b)); nhac(); };
+        if (sua) KT.viec(thieu ? `<b>Thêm dòng phụ thu</b>Hệ thống chỉ nhắc, người lập phiếu bấm Thêm dòng phí. Tổng trọng lượng của phiếu: ${so(tan)} tấn.` : `<b>Kiểm tra dòng phí rồi bấm Xác nhận</b>Tổng trọng lượng của phiếu: ${so(tan)} tấn. Thử đổi giờ ở khung bên dưới để xem hệ thống nhắc phụ thu.`, s.dong || s.phi ? [KT.lamLai(k)] : []);
+        KT.ghi(k, sua ? { phi: ds, gio1: g.a, gio2: g.b } : {});
+      };
+      KT.ttYc(t, sua ? "Xác nhận|primary,Hủy phiếu" : ""); KT.phi($("o-lines"), ds, { sua, ma: c.ma }, nhac);
+      KT.dat("Giờ nhận yêu cầu", vn(g.a)); KT.dat(c.nhanGio, vn(g.b)); KT.dat("Tổng trọng lượng", so(tan) + " tấn");
+      if (!sua) KT.viec(`<b>Phiếu đang ở trạng thái ${t}</b>Muốn sửa lại từ đầu thì bấm Làm lại.`, [KT.lamLai(k)]);
+    },
+    // Kiểm lại phí theo số thực nhận, thực xuất rồi hoàn tất phiếu yêu cầu
+    chotPhi(k, c) {
+      const n = k === "t12" ? KT.n12() : KT.n13(), thuc = c.thuc(n), tan = KT.tan(thuc), s = doc(k); let xong = !!s.chot; const ds = n.phi.map(p => ({ ...p }));
+      const dong = n.dong.map(d => { const t = KT.tong(thuc.filter(x => x.sp === d.sp && (!d.lo || x.lo.replace("-HONG", "") === d.lo))), hg = KT.tong(thuc.filter(x => x.lo === d.lo + "-HONG")); return [KT.ten(d.sp), d.lo || "Theo FIFO", so(d.sl), so(t), t === d.sl ? "Đủ" : `${t < d.sl ? "Thiếu" : "Thừa"} ${so(Math.abs(d.sl - t))}`, hg ? `Hỏng ${so(hg)}` : ""]; });
+      KT.bang($(".kt-so"), ["Sản phẩm", "Số lô", "Yêu cầu (thùng)|num", c.cot + "|num", "Chênh lệch", "Ghi chú"], dong);
+      const ve = () => {
+        KT.ttYc(xong ? "Hoàn tất" : "Đang thực hiện", xong ? "In phiếu" : "Hoàn tất|primary");
+        const b = KT.phi($("o-lines"), ds, { sua: !xong, ma: c.ma, thuc: tan }, () => { const l = ds.filter(p => PHI[p.ma][1] === "tấn" && Math.abs(p.sl - tan) > .0005);
+          KT.dat("Tổng trọng lượng", so(tan) + " tấn");
+          if (xong) return KT.viec("<b>Phiếu yêu cầu đã Hoàn tất</b>Các dòng phí chờ lên bảng kê phí của khách A ở quy trình INV.14.", [["Xem tồn của khách", "MU-INV-068"], KT.lamLai(k)]);
+          KT.viec(l.length ? `<b>Sửa số lượng tính phí</b>Dòng tô vàng đang ghi khác số thực: ${so(tan)} tấn.` : "<b>Thêm phí phát sinh, rồi bấm Hoàn tất</b>Ví dụ quấn màng, dán tem. Thêm bằng nút Thêm dòng phí.", []); });
+        return b;
+      };
+      const chot = () => { xong = true; KT.ghi(k, { phi: ds, chot: 1 }); ve(); KT.ky([["Nhân viên kho 1", c.luc, "Đang thực hiện → Hoàn tất. Phí chờ lên bảng kê."], ["Hệ thống", c.luc0, c.log]]); };
+      KT.nut({ "Hoàn tất": () => ds.some(p => PHI[p.ma][1] === "tấn" && Math.abs(p.sl - tan) > .0005) ? KT.hoi("Số tính phí khác số thực", `Có dòng phí chưa theo số thực ${so(tan)} tấn. Vẫn hoàn tất?`, [["Quay lại sửa"], ["Vẫn hoàn tất", chot]]) : chot() });
+      ve(); KT.ky([["Hệ thống", c.luc0, c.log]]);
+    },
+    hoi(ten, than, nut) {
+      const x = document.createElement("div"); x.className = "kt-nen";
+      x.innerHTML = `<div class="o-dialog" role="dialog" aria-modal="true" aria-label="${e(ten)}"><div class="o-dialog-header"><h2>${e(ten)}</h2></div><div class="o-dialog-body">${than}</div><div class="o-dialog-footer">${nut.map((b, i) => `<button class="o-btn ${i ? "o-btn-secondary" : "o-btn-primary"}" data-n="${i}">${e(b[0])}</button>`).join("")}</div></div>`;
+      x.onclick = q => { const b = q.target.closest("[data-n]"); if (!b) return; const f = nut[b.dataset.n][1], v = x.querySelector("textarea"), t = v ? v.value.trim() : ""; x.remove(); if (f) f(t); };
+      document.body.append(x); x.querySelector("textarea,button").focus();
+    },
+    // Nút xem phiếu ở trạng thái khác, đặt trong <o-raw>
+    xemO(ds, i, f) { const x = $(".in-chon"), ve = k => { x.innerHTML = "<span>Xem phiếu ở trạng thái:</span>" + ds.map((t, n) => `<button class="${n === k ? "on" : ""}" data-i="${n}">${t}</button>`).join(""); f(k); }; x.onclick = q => { if (q.target.dataset.i) ve(+q.target.dataset.i); }; ve(i); }
+  };
+})();
 /* o-lines — bảng dòng (one2many) trong notebook. Cột ghi nhãn hiển thị; fs-writer đọc theo nhãn.
    <o-lines model="Dòng hàng hóa">{ "columns":[...], "rows":[[...],[...]] }</o-lines>
    Cột: "Nhãn|num|annot=2"  (| handle = ô kéo thả)
@@ -619,6 +763,18 @@ Cài đặt
     Quy tắc lưu kho
     Quy định tồn kho Min/Max
   Tài sản mượn`],
+    // Phân hệ này chưa có trên dev, menu theo mục 4.1 tài liệu quy trình cho thuê kho
+    "kho-cho-thue": ["Kho cho thuê", "#0f766e", `Hợp đồng
+Vận hành
+  Yêu cầu nhập hàng|MU-INV-069
+  Yêu cầu xuất hàng|MU-INV-076
+  Yêu cầu hủy hàng hỏng
+  Đổi trạng thái hàng
+Tính phí
+  Sức chứa theo ngày
+  Bảng kê phí
+Báo cáo
+  Tồn theo vị trí|MU-INV-068`],
     "mua-hang": ["Mua hàng", "#0e7490", `Đơn hàng
   Yêu cầu mua hàng
     Yêu cầu mua hàng
@@ -739,7 +895,7 @@ Cài đặt
       nav.addEventListener("toggle", x => { if (x.target.open) nav.querySelectorAll("details[open]").forEach(d => { if (d !== x.target) d.open = false; }); }, true);
       document.addEventListener("click", x => {
         if (!x.target.closest(".o-nav-dropdown")) nav.querySelectorAll("details[open]").forEach(d => { d.open = false; });
-        if (x.target.closest("o-navbar [data-chua]") && window.OPROTO) OPROTO.toast("Mục này có trên hệ thống, chưa có trong bản demo");
+        if (x.target.closest("o-navbar [data-chua]") && window.OPROTO) OPROTO.toast(nav.getAttribute("that") === "kho-cho-thue" ? "Mục này chưa có trong bản demo" : "Mục này có trên hệ thống, chưa có trong bản demo");
       });
       // Nút thống kê nằm trên thanh điều khiển như hệ thống thật
       setTimeout(() => { const w = nav.closest("o-screen"), s = w.querySelector("o-smart"), r = w.querySelector(".o-cp-row .o-cp-right"); if (s && r) r.before(s); }, 0);

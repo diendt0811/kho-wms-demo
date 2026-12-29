@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-102 — Máy quét – cất lại hàng của phiếu bị hủy</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="11" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,Lấy tròn pallet|go=MU-INV-080,Lấy lẻ|go=MU-INV-081,Phiếu giao hàng|go=MU-INV-083,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-102" view="Mobile" model="Phiếu xuất kho trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.13.13", "Cất lại hàng, hủy phiếu xuất kho"]], "cn": [["CN-02", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-17", "Phiếu xuất kho", "Tồn kho > Xuất kho", "Inventory > Deliveries"]], "ai": "Bộ phận kho", "tb": "Máy quét", "lam": ["Đưa hàng về vị trí cũ máy đang chỉ, quét mã vị trí.", "Quét tem pallet.", "Cất hết hàng thì bấm Hủy phiếu xuất kho."], "luu_y": ["Tồn không đổi, hàng về đúng vị trí cũ.", "Hàng lấy lẻ thì xếp lại lên pallet đã lấy rồi quét tem pallet đó."], "loi": [["Không phải vị trí cũ", "Đưa hàng về đúng vị trí máy đang chỉ."], ["Pallet phải về vị trí khác", "Quét lại mã vị trí của pallet đó."]]}</o-ghi-chu>
+<script>
+const so = KT.so, SP = KT.SP, con = s => s.t.filter(l => !l.x);
+MayQuet({
+  dau: () => ({ man: "cat", vt: "", t: KT.n13().giu.map(l => ({ ...l })) }),
+  ten: s => s.man === "xong" ? "KHY/OUT/00032" : "Cất lại hàng",
+  buoc: s => [["Vị trí cũ", "Pallet", "Hủy phiếu xuất"], s.man === "xong" || !con(s).length ? 2 : s.vt ? 1 : 0],
+  oquet: s => s.man === "xong" || !con(s).length ? null : s.vt ? { nhan: `Quét tem pallet đặt tại ${s.vt}`, goi: "P0..." } : { nhan: "Quét mã vị trí cũ", goi: con(s)[0].vt },
+  man: s => s.man === "xong" ? `<div class="mq-cho"><b>Đã hủy phiếu xuất kho</b><span>Tồn của khách A không đổi.<br>Phí trên phiếu yêu cầu bị hủy vẫn lên bảng kê.</span></div>` : (con(s).length ? `<div class="mq-dich">${s.vt ? "Đang ở vị trí" : "Đưa hàng về"}<b>${s.vt || con(s)[0].vt}</b></div>` : "") +
+    s.t.map(l => `<div class="mq-the ${l.x ? "du" : s.vt === l.vt ? "dang" : ""}"><h4>Pallet ${l.ma}</h4><p>${SP[l.sp].ten}, lô ${KT.e(l.lo)}</p><p>${l.tron ? "Nguyên pallet" : "Xếp lại lên pallet"}: <b>${so(l.sl)}</b> thùng</p><div class="sl">${l.x ? "Đã về" : "Vị trí cũ"}<b>${l.vt}</b></div></div>`).join(""),
+  chan: s => s.man === "xong" ? `<button class="chinh" data-go="MU-INV-076">Về yêu cầu xuất hàng</button>` : con(s).length ? "" : `<button class="chinh" data-bam="huy">Hủy phiếu xuất kho</button>`,
+  viec: s => s.man === "xong" ? "<b>Quy trình kết thúc</b>Hàng về vị trí cũ, tồn không đổi." : !con(s).length ? "<b>Đã cất lại hết hàng</b>Bấm Hủy phiếu xuất kho." : s.vt ? "<b>Quét tem pallet</b>Pallet của vị trí vừa quét." : "<b>Quét mã vị trí cũ</b>Máy chỉ đúng vị trí đã lấy hàng.",
+  nhom: s => s.man === "xong" || !con(s).length ? [] : s.vt ? ["pallet"] : ["vitri"],
+  them: s => s.man === "cat" && s.vt ? ["vitri"] : [],
+  ma: s => ({ phieu: [{ ma: "KHY/OUT/00032", ten: "Phiếu xuất kho", mo: "Chờ cất lại hàng" }], pallet: s.t.map(l => ({ ma: l.ma, ten: "Tem pallet", mo: `${l.lo}, ${so(l.sl)} thùng`, nghi: !!l.x })), hang: [...new Set(s.t.map(l => l.lo))].map(ma => ({ ma, ten: "Số lô", mo: "Hàng đã soạn" })), vitri: KT.vt([...new Set([...s.t.map(l => l.vt), "A05-13-1"])]) }),
+  quet(s, ma, m) {
+    if (ma in KT.VT) { if (!con(s).some(l => l.vt === ma)) return m.loi(`${ma} không phải vị trí cũ. Đưa về ${con(s)[0].vt}`); s.vt = ma; return m.ok("Vị trí " + ma); }
+    const l = s.t.find(q => q.ma === ma); if (!l) return m.loi("Pallet " + ma + " không thuộc phiếu này"); if (l.x) return m.loi("Pallet này đã cất lại"); if (l.vt !== s.vt) return m.loi(`Pallet ${ma} phải về ${l.vt}`);
+    l.x = 1; s.vt = ""; m.ok(`${ma} đã về ${l.vt}`);
+  },
+  bam(s, v, g, m) { if (v === "lui") s.vt = ""; if (v === "huy") { s.man = "xong"; m.ok("Đã hủy phiếu xuất kho"); } }
+});
+OU.ready(() => KT.viec("<b>Đưa hàng đã soạn về vị trí cũ</b>Chỉ làm khi khách hủy sau khi kho đã soạn hàng."));
+</script>
+
+</body>
+</html>

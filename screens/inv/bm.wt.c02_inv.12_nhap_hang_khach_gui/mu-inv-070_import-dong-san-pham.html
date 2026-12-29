@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-070 — Import dòng sản phẩm từ Excel</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="2" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-070" view="Wizard" model="Import dòng sản phẩm yêu cầu nhập"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-control-panel breadcrumb="Yêu cầu nhập hàng|go=MU-INV-069,YCN/2026/00015|go=MU-INV-069,Import từ Excel" primary="Nhập vào phiếu"></o-control-panel>
+  <o-raw><div class="in-chon"></div><div style="padding:14px 16px"><div class="kt-bao" hidden></div></div></o-raw>
+  <o-list model="Dòng import">{"columns": ["Dòng", "Mã hàng", "Tên hàng", "Số lượng|num", "Đơn vị", "Số lô", "HSD", "Kết quả"], "rows": [["2", "KA-NC500", "Nước cam chai 500 ml", {"v": "200", "w": "num"}, "thùng", "NC2611A", "26/11/2027", {"v": "Hợp lệ", "w": "badge:success"}]]}</o-list>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.12.02", "Lập phiếu yêu cầu nhập hàng"], ["INV.12.03", "Báo khách kiểm tra, gửi lại yêu cầu"]], "cn": [["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Chọn tệp Excel khách gửi. Hệ thống kiểm từng dòng.", "Có dòng lỗi thì gửi danh sách lỗi cho khách sửa. Mặt hàng mới thì khai danh mục hàng trước.", "Chọn tệp khách gửi lại. Hết lỗi thì bấm Nhập vào phiếu."], "luu_y": ["Chỉ import dòng sản phẩm. Phí dịch vụ thêm tay trên phiếu.", "Tệp còn dòng lỗi thì không nhập được dòng nào."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, x = document.querySelector("o-list"), C = document.querySelector(".in-chon");
+  const TEP = [["khach_a_29122026.xlsx, gửi lần 1", [["KA-NC500", "Nước cam chai 500 ml", "200", "thùng", "NC2611A", "26/11/2027", ""], ["KA-NC500", "Nước cam chai 500 ml", "2400", "chai", "NC2612B", "10/12/2027", "Sai đơn vị tính, hệ thống dùng thùng"], ["KA-BQ20", "Bánh quy bơ hộp 200 g", "120", "thùng", "BQ2611C", "20/11/2027", "Mã hàng chưa khai"], ["KA-BQ200", "Bánh quy bơ hộp 200 g", "", "thùng", "BQ2611C", "20/11/2027", "Thiếu số lượng"]]],
+    ["khach_a_29122026_sua.xlsx, gửi lại", K.YC.map(q => [q.sp, K.SP[q.sp].ten.split(",")[0], K.so(q.sl), "thùng", q.lo, q.hsd, ""])]];
+  let k = 0;
+  const nhap = () => { if (!["Nháp"].includes(K.trang12())) return OPROTO.toast("Phiếu không còn ở Nháp, bấm Làm lại ở màn Yêu cầu nhập"); if (TEP[k][1].some(r => r[6])) return OPROTO.toast("Tệp còn dòng lỗi, chưa nhập được"); K.xoa("t12"); K.ghi("t12", { dong: K.YC }); K.go("MU-INV-069"); };
+  const ve = () => {
+    const d = TEP[k][1], l = d.filter(r => r[6]).length;
+    C.innerHTML = "<span>Tệp của khách A:</span>" + TEP.map((t, i) => `<button class="${i === k ? "on" : ""}" data-i="${i}">${t[0]}</button>`).join("");
+    K.bang(x, ["Dòng", "Mã hàng", "Tên hàng", "Số lượng|num", "Đơn vị", "Số lô", "HSD", "Kết quả"], d.map((r, i) => ({ c: r[6] ? "kt-sai" : "", o: [String(i + 2), ...r.slice(0, 6), r[6] ? K.nhan(r[6], "danger") : K.nhan("Hợp lệ", "success")] })));
+    K.bao(l ? `${l} / ${d.length} dòng có lỗi. Chưa nhập vào phiếu.` : `${d.length} / ${d.length} dòng hợp lệ.`, l ? "do" : "xanh");
+    if (l) K.viec("<b>Gửi khách các dòng lỗi để sửa</b>Khách sửa xong thì chọn tệp gửi lại.", [["Mở tệp khách gửi lại", () => { k = 1; ve(); }]], 1);
+    else K.viec("<b>Tệp đã hợp lệ</b>Bấm Nhập vào phiếu.", [["Nhập vào phiếu", nhap]]);
+  };
+  C.onclick = q => { if (q.target.dataset.i) { k = +q.target.dataset.i; ve(); } };
+  setTimeout(() => document.querySelector(".o-control-panel .o-btn-primary").addEventListener("click", nhap), 0); ve();
+});
+</script>
+
+</body>
+</html>

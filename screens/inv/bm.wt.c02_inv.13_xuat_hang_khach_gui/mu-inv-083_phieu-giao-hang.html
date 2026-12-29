@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-083 — Phiếu soạn hàng, phiếu giao hàng (mẫu in)</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="7" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,Lấy tròn pallet|go=MU-INV-080,Lấy lẻ|go=MU-INV-081,Phiếu giao hàng|go=MU-INV-083,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-083" view="Report" model="Mẫu in phiếu giao hàng"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="K1"></o-navbar>
+  <o-control-panel breadcrumb="Phiếu xuất kho|go=MU-INV-079,KHY/OUT/00032|go=MU-INV-079,Mẫu in" primary="In"></o-control-panel>
+  <o-raw><div class="in-chon"></div><div class="to-in"></div></o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.13.08", "Tạo phiếu xuất kho, giữ hàng"], ["INV.13.14", "Giao hàng, ký phiếu giao hàng"]], "cn": [["CN-17", "Phiếu xuất kho", "Tồn kho > Xuất kho", "Inventory > Deliveries"]], "ai": "Bộ phận kho", "tb": "Máy tính, máy in A4", "lam": ["Trước khi soạn: in phiếu soạn hàng, có mã vạch số phiếu, vị trí, pallet, lô, số lượng cần lấy.", "Khi giao: in phiếu giao hàng 2 bản, hai bên kiểm đếm và ký.", "Ký xong thì xác nhận phiếu xuất kho."], "luu_y": ["Phiếu giao hàng ghi số thực giao, không có đơn giá."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, n = K.n13(), C = document.querySelector(".in-chon"), T = document.querySelector(".to-in"), B = ["Phiếu soạn hàng", "Phiếu giao hàng"], lay = n.lay.filter(l => l.da > 0);
+  const bang = (cot, dong) => `<table><thead><tr>${cot.map(c => `<th>${c.replace("|num", "")}</th>`).join("")}</tr></thead><tbody>${dong.map(d => `<tr>${d.map((v, i) => `<td class="${/num/.test(cot[i]) ? "n" : ""}">${K.e(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  const dau = t => `<div class="dau2"><div><b>CÔNG TY MẪU</b><br>Kho Hưng Yên</div><div>${maVach("KHY/OUT/00032", 42)}<small>KHY/OUT/00032</small></div></div><h1>${t}</h1><p style="text-align:center"><i>Ngày 30 tháng 12 năm 2026</i></p>`;
+  const ky = a => `<div class="kyten">${a.map(t => `<div><b>${t}</b><i>(Ký, họ tên)</i></div>`).join("")}</div>`;
+  const ve = i => {
+    C.innerHTML = "<span>Mẫu in:</span>" + B.map((b, k) => `<button class="${k === i ? "on" : ""}" data-i="${k}">${b}</button>`).join("");
+    T.innerHTML = `<article class="vt pg">` + (i ? dau("PHIẾU GIAO HÀNG") + `<p>Khách hàng: Khách A. Hợp đồng: C260001</p><p>Người nhận: Cửa hàng 1 của khách A</p><p>Theo phiếu yêu cầu: YCX/2026/00021</p>` + bang(["STT", "Mã hàng", "Tên hàng", "Số lô", "HSD", "Đơn vị", "Số lượng|num"], [...lay.map((l, k) => [k + 1, l.sp, K.SP[l.sp].ten, l.lo, l.hsd, "thùng", K.so(l.da)]), ["", "", "Cộng", "", "", "", K.so(lay.reduce((a, l) => a + l.da, 0))]]) + `<p>Ghi chú: ....................................................................................................</p>` + ky(["Bên giao", "Người vận chuyển", "Bên nhận"])
+      : dau("PHIẾU SOẠN HÀNG") + `<p>Chủ hàng: Khách A. Giờ lấy hàng: 17:30</p><p>Theo phiếu yêu cầu: YCX/2026/00021</p>` + bang(["STT", "Vị trí", "Pallet", "Tên hàng", "Số lô", "Cách lấy", "Cần lấy (thùng)|num"], n.giu.map((l, k) => [k + 1, l.vt, l.ma, K.SP[l.sp].ten, l.lo, l.tron ? "Tròn pallet" : "Lấy lẻ", K.so(l.sl)])) + ky(["Người lập", "Người soạn hàng", "Người kiểm tra"])) + `</article>`;
+    if (i) K.viec("<b>Hai bên kiểm đếm, ký phiếu giao hàng</b>Ký xong thì xác nhận trên máy quét.", [["Quay lại máy quét", "MU-INV-081"]]); else K.viec("<b>Mang phiếu soạn hàng ra kho</b>Quét mã vạch trên phiếu để mở trên máy quét.", [["Quét soạn hàng", "MU-INV-080"]]);
+  };
+  C.onclick = q => { if (q.target.dataset.i) ve(+q.target.dataset.i); }; ve(K.s("t13").giao || !document.referrer.toUpperCase().includes("MU-INV-079") ? 1 : 0);
+  setTimeout(() => document.querySelector(".o-control-panel .o-btn-primary").addEventListener("click", () => window.print()), 0);
+});
+</script>
+
+</body>
+</html>

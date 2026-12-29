@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-078 — Phiếu yêu cầu xuất hàng – duyệt khi khách nợ quá hạn</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="3" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,Lấy tròn pallet|go=MU-INV-080,Lấy lẻ|go=MU-INV-081,Phiếu giao hàng|go=MU-INV-083,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-078" view="Form" model="Phiếu yêu cầu xuất hàng"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="kho-cho-thue" user="GS"></o-navbar>
+  <o-control-panel breadcrumb="Yêu cầu xuất hàng|go=MU-INV-076,YCX/2026/00021" pager="1 / 12" primary="Mới"></o-control-panel>
+  <o-form model="Phiếu yêu cầu xuất hàng">
+    <o-statusbar buttons="Duyệt cho xuất|primary,Không duyệt" steps="Nháp|done,Chờ duyệt|active,Đang thực hiện,Hoàn tất"></o-statusbar>
+    <o-sheet>
+      <o-title value="YCX/2026/00021" sub="Phiếu yêu cầu xuất hàng"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Khách thuê kho" widget="many2one" required>Khách A</o-field>
+          <o-field label="Hợp đồng thuê kho" widget="many2one" required>C260001</o-field>
+          <o-field label="Người nhận" widget="char" required>Cửa hàng 1 của khách A</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Giờ nhận yêu cầu" widget="datetime" required>30/12/2026 16:30</o-field>
+          <o-field label="Giờ lấy hàng" widget="datetime" required>30/12/2026 17:30</o-field>
+          <o-field label="Tổng trọng lượng" widget="char">0,45 tấn</o-field>
+          <o-field label="Kết quả duyệt" widget="badge">Chờ duyệt</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Công nợ quá hạn|active,Sản phẩm|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077">
+        <o-raw><div class="kt-bao" hidden></div></o-raw>
+        <o-lines model="Hóa đơn chưa thu của khách" readonly>{"columns": ["Hóa đơn", "Kỳ phí", "Ngày đến hạn", "Còn phải thu (đ)|num", "Số ngày quá hạn|num"], "rows": [["HD/2026/0112", "26/09 – 25/10/2026", "15/12/2026", "12.500.000", "15"], ["HD/2026/0139", "26/10 – 25/11/2026", "15/01/2027", "14.200.000", "0"]], "footer": ["Tổng", "", "", "26.700.000", ""]}</o-lines>
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": []}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.13.05", "Kiểm tra công nợ của khách"], ["INV.13.06", "Duyệt xuất hàng khi khách nợ quá hạn"], ["INV.13.07", "Báo khách thanh toán, hủy phiếu yêu cầu xuất"], ["INV.13.08", "Tạo phiếu xuất kho, giữ hàng"]], "cn": [["CN-08", "Phiếu yêu cầu xuất hàng", "Kho cho thuê > Vận hành > Yêu cầu xuất hàng", "Warehouse Rental > Operations > Outbound Requests"], ["CN-15", "Sổ chi tiết công nợ", "Kế toán > VAS > 1 - Sổ chi tiết công nợ", "Accounting > VAS > 1"]], "ai": "Giám sát kinh doanh; Bộ phận kho", "tb": "Máy tính", "lam": ["Giám sát kinh doanh xem số nợ, số ngày quá hạn.", "Bấm Duyệt cho xuất: hệ thống tạo phiếu xuất kho và giữ hàng.", "Bấm Không duyệt: ghi lý do. Bộ phận kho báo khách thanh toán rồi bấm Hủy phiếu."], "luu_y": ["Khách không có nợ quá hạn thì phiếu không cần duyệt.", "Hệ thống chỉ cảnh báo, quyền quyết định thuộc Giám sát kinh doanh."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, n = K.n13(), LOG = [["Hệ thống", "30/12/2026 16:42", "Nháp → Chờ duyệt. Khách A có 1 hóa đơn quá hạn."]];
+  const ve = () => {
+    const s = K.s("t13"), t = s.huy ? "Đã hủy" : s.chot ? "Hoàn tất" : s.duyet === 1 ? "Đang thực hiện" : "Chờ duyệt", kd = s.duyet === 0, ly = ["Giám sát kinh doanh", "30/12/2026 16:50", "Không duyệt. Lý do: " + (s.lyDo || "không ghi")];
+    K.ttYc(t, t !== "Chờ duyệt" ? "" : kd ? "Hủy phiếu|primary" : "Duyệt cho xuất|primary,Không duyệt"); K.dat("Kết quả duyệt", s.duyet === 1 ? "Duyệt cho xuất" : kd ? "Không duyệt" : "Chờ duyệt", s.duyet === 1 ? "success" : kd ? "danger" : "warning");
+    K.dat("Tổng trọng lượng", K.so(K.tan(n.dong)) + " tấn"); K.bao("Khách A nợ quá hạn 12.500.000 đ, lâu nhất 15 ngày.", "vang");
+    if (t === "Đã hủy") { K.ky([["Nhân viên kho 1", "30/12/2026 16:58", "Đã báo khách thanh toán. Chờ duyệt → Đã hủy."], ly, ...LOG]); return K.viec("<b>Phiếu Đã hủy, quy trình kết thúc</b>Không tạo phiếu xuất kho.", [K.lamLai("t13")]); }
+    if (kd) { K.ky([ly, ...LOG]); return K.viec("<b>Bộ phận kho báo khách thanh toán, rồi hủy phiếu</b>Bấm Hủy phiếu trên phiếu.", [["Duyệt lại", () => { K.ghi("t13", { duyet: null }); ve(); }]], 1); }
+    if (t !== "Chờ duyệt") { K.ky([["Hệ thống", "30/12/2026 16:50", "Tạo phiếu xuất kho KHY/OUT/00032 và giữ hàng."], ["Giám sát kinh doanh", "30/12/2026 16:50", "Duyệt cho xuất."], ...LOG]); return K.viec("<b>Đã tạo phiếu xuất kho KHY/OUT/00032</b>Hàng đã được giữ theo lô và pallet.", [["Mở phiếu xuất kho", "MU-INV-079"]]); }
+    K.ky(LOG); K.viec("<b>Giám sát kinh doanh quyết định</b>Bấm Duyệt cho xuất hoặc Không duyệt trên phiếu.");
+  };
+  K.nut({ "Duyệt cho xuất": () => { K.ghi("t13", { dong: n.dong, gui: 1, duyet: 1 }); ve(); }, "Hủy phiếu": () => { K.ghi("t13", { huy: 1 }); ve(); },
+    "Không duyệt": () => K.hoi("Không duyệt cho xuất", '<label>Lý do báo khách<textarea>Đề nghị thanh toán hóa đơn quá hạn 12.500.000 đ</textarea></label>', [["Không duyệt", l => { K.ghi("t13", { dong: n.dong, gui: 1, duyet: 0, lyDo: l }); ve(); }], ["Đóng"]]) });
+  ve();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-069 — Phiếu yêu cầu nhập hàng – dòng sản phẩm</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="1" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-069" view="Form" model="Phiếu yêu cầu nhập hàng"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-control-panel breadcrumb="Yêu cầu nhập hàng,YCN/2026/00015" pager="1 / 12" primary="Mới"></o-control-panel>
+  <o-form model="Phiếu yêu cầu nhập hàng">
+    <o-statusbar buttons="Xác nhận|primary,Import từ Excel|go=MU-INV-070,Hủy phiếu" steps="Nháp|active,Chờ duyệt,Đang thực hiện,Hoàn tất"></o-statusbar>
+    <o-sheet>
+      <o-title value="YCN/2026/00015" sub="Phiếu yêu cầu nhập hàng"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Khách thuê kho" widget="many2one" required>Khách A</o-field>
+          <o-field label="Hợp đồng thuê kho" widget="many2one" required>C260001</o-field>
+          <o-field label="Khu" widget="many2one">Kệ</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Giờ nhận yêu cầu" widget="datetime" required>29/12/2026 08:15</o-field>
+          <o-field label="Giờ giao hàng" widget="datetime" required>29/12/2026 14:00</o-field>
+          <o-field label="Xe giao hàng" widget="char">Xe 01</o-field>
+          <o-field label="Tổng trọng lượng" widget="char">4,35 tấn</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Sản phẩm|active,Phí dịch vụ|go=MU-INV-071,Ghi chú">
+        <o-lines model="Dòng sản phẩm yêu cầu nhập" readonly>{"columns": ["Sản phẩm", "Số lượng (thùng)|num", "Số lô", "HSD", "Trọng lượng (kg)|num", "Pallet dự kiến|num"], "rows": [["[KA-NC500] Nước cam chai 500 ml, thùng 24", "200", "NC2611A", "26/11/2027", "2.500", "2"], ["[KA-NC500] Nước cam chai 500 ml, thùng 24", "100", "NC2612B", "10/12/2027", "1.250", "1"], ["[KA-BQ200] Bánh quy bơ hộp 200 g, thùng 20", "120", "BQ2611C", "20/11/2027", "600", "1"]]}</o-lines>
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": []}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.12.02", "Lập phiếu yêu cầu nhập hàng"]], "cn": [["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Tạo phiếu, chọn khách thuê kho, hợp đồng đang Hiệu lực, giờ nhận yêu cầu, giờ giao hàng.", "Nhập dòng sản phẩm bằng nút Thêm dòng, hoặc bấm Import từ Excel để lấy từ tệp khách gửi.", "Sửa số lượng, số lô, HSD ngay trên dòng.", "Sang tab Phí dịch vụ để thêm phí, rồi bấm Xác nhận."], "luu_y": ["Chỉ chọn được mặt hàng của khách A.", "Phiếu trong hạn mức hợp đồng không cần duyệt."], "loi": []}</o-ghi-chu>
+<script>
+const gui = () => { const n = KT.n12(), m = KT.hanMuc(n.dong), v = m.pl.vuot || m.kg.vuot; KT.ghi("t12", { dong: n.dong, gui: 1, tao: v ? 0 : 1 }); KT.go(v ? "MU-INV-072" : "MU-INV-073"); };
+const huy = () => KT.hoi("Hủy phiếu yêu cầu nhập", "Hủy phiếu này? Phiếu Đã hủy không tạo phiếu nhập kho.", [["Hủy phiếu", () => { KT.ghi("t12", { huy: 1 }); location.reload(); }], ["Đóng"]]);
+OU.ready(() => {
+  const K = KT, x = document.querySelector("o-lines"), t = K.trang12(), sua = t === "Nháp", d = (sua ? K.s("t12").dong || [] : K.n12().dong).map(q => ({ ...q }));
+  const loi = q => !(q.sl > 0) ? "Nhập số lượng" : q.hsd && !/^\d{2}\/\d{2}\/\d{4}$/.test(q.hsd) ? "HSD dạng 26/11/2027" : "";
+  const ve = () => {
+    const kg = q => q.sl * K.SP[q.sp].kg || 0, sai = d.filter(loi);
+    K.bang(x, ["Sản phẩm", "Số lượng (thùng)|num", "Số lô", "HSD", "Trọng lượng (kg)|num", "Pallet dự kiến|num", "Kiểm tra", ...(sua ? [""] : [])], d.map((q, i) => ({ c: loi(q) ? "kt-sai" : "", o: [
+      sua ? K.chon("sp", q.sp, i, Object.keys(K.SP).map(m => [m, K.ten(m)])) : K.ten(q.sp), sua ? K.o("sl", q.sl ? K.so(q.sl) : "", i, 80, "Số lượng") : K.so(q.sl), sua ? K.o("lo", q.lo, i, 120, "Số lô") : q.lo, sua ? K.o("hsd", q.hsd, i, 110, "HSD") : q.hsd,
+      K.so(kg(q)), String(q.sl > 0 ? Math.ceil(q.sl / K.SP[q.sp].pl) : 0), loi(q) ? K.nhan(loi(q), "danger") : K.nhan("Hợp lệ", "success"), ...(sua ? [K.xoaDong(i)] : [])] })),
+      ["Tổng", K.so(d.reduce((a, q) => a + (q.sl || 0), 0)), "", "", K.so(d.reduce((a, q) => a + kg(q), 0)), String(d.reduce((a, q) => a + (q.sl > 0 ? Math.ceil(q.sl / K.SP[q.sp].pl) : 0), 0)), "", ...(sua ? [""] : [])]);
+    if (sua) { x.insertAdjacentHTML("beforeend", '<button class="kt-them">Thêm dòng</button>'); K.ghi("t12", { dong: d }); }
+    K.dat("Tổng trọng lượng", K.so(d.reduce((a, q) => a + kg(q), 0) / 1000) + " tấn");
+    if (!sua) return K.viec(`<b>Phiếu đang ở trạng thái ${t}</b>Muốn sửa lại từ đầu thì bấm Làm lại.`, [K.lamLai("t12")]);
+    if (!d.length) K.viec("<b>Nhập hàng khách A sắp gửi</b>Khách đã gửi tệp Excel. Bấm Import từ Excel, hoặc nhập tay bằng nút Thêm dòng.", [["Import từ Excel", "MU-INV-070"]]);
+    else if (sai.length) K.viec(`<b>Còn ${sai.length} dòng chưa đủ thông tin</b>Xem cột Kiểm tra và sửa trên dòng.`, [], 1);
+    else K.viec("<b>Đủ dòng sản phẩm</b>Bước tiếp theo là thêm phí dịch vụ.", [["Thêm phí dịch vụ", "MU-INV-071"], K.lamLai("t12")]);
+  };
+  x.onchange = q => { const o = q.target; if (!o.dataset.o) return; d[o.dataset.i][o.dataset.o] = o.dataset.o === "sl" ? K.doi(o.value) || 0 : o.value.trim().toUpperCase(); ve(); };
+  x.onclick = q => { const b = q.target.closest("[data-xoa]"); if (b) { d.splice(b.dataset.xoa, 1); ve(); } if (q.target.closest(".kt-them")) { d.push({ sp: "KA-NC500", sl: 0, lo: "", hsd: "" }); ve(); } };
+  K.ttYc(t, sua ? "Xác nhận|primary,Import từ Excel|go=MU-INV-070,Hủy phiếu" : ""); ve();
+  K.nut({ "Hủy phiếu": huy, "Xác nhận": () => !d.length || d.some(loi) ? OPROTO.toast("Nhập đủ dòng sản phẩm trước khi xác nhận") : K.s("t12").phi ? gui() : K.hoi("Phiếu chưa có dòng phí", "Phí dịch vụ được thêm tay ở tab Phí dịch vụ. Có thể bổ sung sau khi nhận hàng.", [["Thêm phí", () => K.go("MU-INV-071")], ["Xác nhận, thêm phí sau", gui]]) });
+  K.ky([["Nhân viên kho 1", "29/12/2026 08:20", "Tạo phiếu yêu cầu nhập hàng."]]);
+});
+</script>
+
+</body>
+</html>

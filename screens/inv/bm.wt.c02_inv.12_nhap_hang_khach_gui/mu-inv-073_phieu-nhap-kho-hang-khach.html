@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-073 — Phiếu nhập kho – hàng khách gửi</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="5" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-073" view="Form" model="Phiếu nhập kho"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="K1"></o-navbar>
+  <o-control-panel breadcrumb="Phiếu nhập kho,KHY/IN/00018" pager="1 / 12" primary="Mới"></o-control-panel>
+  <o-raw><div class="in-chon"></div></o-raw>
+  <o-form model="Phiếu nhập kho">
+    <o-statusbar buttons="Xác nhận|primary,Hủy" steps="Nháp|done,Sẵn sàng|active,Hoàn tất"></o-statusbar>
+    <o-sheet>
+      <o-smart>[{"icon": "📄", "count": "1", "label": "Yêu cầu nhập", "go": "MU-INV-071"}, {"icon": "▣", "count": "0", "label": "Kiện hàng"}]</o-smart>
+      <o-title value="KHY/IN/00018" sub="Phiếu nhập kho"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Nhập từ" widget="many2one">Khách A</o-field>
+          <o-field label="Chủ hàng" widget="many2one">Khách A</o-field>
+          <o-field label="Loại hoạt động" widget="many2one" required>Kho Hưng Yên: Phiếu nhập kho</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Ngày đã lên lịch" widget="datetime">29/12/2026 14:00</o-field>
+          <o-field label="Chứng từ gốc" widget="char">YCN/2026/00015</o-field>
+          <o-field label="Phiếu cho phần còn thiếu" widget="many2one">Không có</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Hoạt động|active,Thông tin bổ sung,Ghi chú">
+        <o-lines model="Dòng phiếu nhập" readonly>{"columns": ["Sản phẩm", "Số lô", "HSD", "Số lượng yêu cầu|num", "Thực nhận|num", "Đơn vị"], "rows": [["[KA-NC500] Nước cam chai 500 ml, thùng 24", "NC2611A", "26/11/2027", "200", "0", "thùng"], ["[KA-NC500] Nước cam chai 500 ml, thùng 24", "NC2612B", "10/12/2027", "100", "0", "thùng"], ["[KA-BQ200] Bánh quy bơ hộp 200 g, thùng 20", "BQ2611C", "20/11/2027", "120", "0", "thùng"]]}</o-lines>
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": []}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.12.08", "Tạo phiếu nhập kho từ phiếu yêu cầu"], ["INV.12.13", "Xác nhận phiếu nhập kho"], ["INV.12.14", "Tăng tồn của khách, cập nhật phiếu yêu cầu"]], "cn": [["CN-01", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"]], "ai": "Hệ thống; Bộ phận kho", "tb": "Máy tính", "lam": ["Phiếu do hệ thống tạo từ phiếu yêu cầu, trạng thái Sẵn sàng.", "Nhận hàng, xếp pallet, cất hàng trên máy quét.", "Xác nhận xong, mở lại phiếu để xem pallet, lô, trạng thái, vị trí."], "luu_y": ["Chủ hàng là khách A. Không ghi giá trị tồn, không ghi bút toán.", "Hàng hỏng là dòng riêng, số lô thêm đuôi -HONG, trạng thái Damage."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, n = K.n12(), x = document.querySelector("o-lines"), B = ["Nháp", "Sẵn sàng", "Hoàn tất"];
+  K.xemO(["Sẵn sàng", "Hoàn tất"], n.xong ? 1 : 0, k => {
+    const thieu = K.tong(n.dong) - K.tong(n.nhan), con = k && thieu > 0 && n.moi;
+    K.tt(B, B[k + 1], k ? "In phiếu,Trả hàng" : "Xác nhận|primary,Hủy"); K.dat("Phiếu cho phần còn thiếu", con ? "KHY/IN/00019" : "Không có");
+    K.lai(document.querySelector("o-smart"), {}, JSON.stringify([{ icon: "📄", count: "1", label: "Yêu cầu nhập", go: k ? "MU-INV-100" : "MU-INV-071" }, { icon: "▣", count: String(k ? n.kien.length : 0), label: "Kiện hàng" }]));
+    if (k) K.bang(x, ["Kiện", "Sản phẩm", "Số lô", "HSD", "Trạng thái", "Chủ hàng", "Vị trí đích", "Số lượng (thùng)|num"], n.kien.flatMap(p => p.h.map(q => [p.ma, K.ten(q.sp), q.lo, q.hsd, K.nhan(q.tt, K.ban(q.tt)), "Khách A", n.cat[p.ma], K.so(q.sl)])), ["Tổng", "", "", "", "", "", "", K.so(K.tong(n.nhan))]);
+    else K.bang(x, ["Sản phẩm", "Số lô", "HSD", "Số lượng yêu cầu|num", "Thực nhận|num", "Đơn vị"], n.dong.map(q => [K.ten(q.sp), q.lo, q.hsd, K.so(q.sl), "0", "thùng"]));
+    K.ky([...(k ? [["Nhân viên kho 1", "29/12/2026 15:10", "Sẵn sàng → Hoàn tất (từ máy quét). Tăng tồn của khách A, không ghi bút toán." + (con ? ` Tạo phiếu KHY/IN/00019 cho ${K.so(thieu)} thùng còn thiếu.` : "")]] : []), ["Hệ thống", "29/12/2026 08:50", "Tạo từ phiếu yêu cầu YCN/2026/00015. Trạng thái: Sẵn sàng."]]);
+    if (k) K.viec("<b>Phiếu nhập kho đã Hoàn tất</b>Số thực nhận đã ghi về phiếu yêu cầu.", [["Kiểm lại phí", "MU-INV-100"], ["Xem tồn của khách", "MU-INV-068"]]); else K.viec("<b>Xe của khách đã tới</b>Nhận hàng bằng máy quét.", [["Quét nhận hàng", "MU-INV-074"]]);
+  });
+  K.nut({ "Xác nhận": () => K.hoi("Chưa có số thực nhận", "Nhận hàng, xếp pallet và cất hàng trên máy quét trước khi xác nhận.", [["Mở máy quét", () => K.go("MU-INV-074")], ["Đóng"]]) });
+});
+</script>
+
+</body>
+</html>

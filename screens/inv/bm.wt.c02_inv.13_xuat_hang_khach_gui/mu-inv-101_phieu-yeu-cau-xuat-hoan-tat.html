@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-101 — Phiếu yêu cầu xuất hàng – kiểm lại phí, hoàn tất</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="9" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,Lấy tròn pallet|go=MU-INV-080,Lấy lẻ|go=MU-INV-081,Phiếu giao hàng|go=MU-INV-083,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-101" view="Form" model="Phiếu yêu cầu xuất hàng"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-control-panel breadcrumb="Yêu cầu xuất hàng|go=MU-INV-076,YCX/2026/00021" pager="1 / 12" primary="Mới"></o-control-panel>
+  <o-form model="Phiếu yêu cầu xuất hàng">
+    <o-statusbar buttons="Hoàn tất|primary" steps="Nháp|done,Chờ duyệt|done,Đang thực hiện|active,Hoàn tất"></o-statusbar>
+    <o-sheet>
+      <o-smart>[{"icon": "⇄", "count": "1", "label": "Phiếu xuất kho", "go": "MU-INV-079"}]</o-smart>
+      <o-title value="YCX/2026/00021" sub="Phiếu yêu cầu xuất hàng"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Khách thuê kho" widget="many2one" required>Khách A</o-field>
+          <o-field label="Hợp đồng thuê kho" widget="many2one" required>C260001</o-field>
+          <o-field label="Người nhận" widget="char" required>Cửa hàng 1 của khách A</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Giờ nhận yêu cầu" widget="datetime" required>30/12/2026 16:30</o-field>
+          <o-field label="Giờ lấy hàng" widget="datetime" required>30/12/2026 17:30</o-field>
+          <o-field label="Tổng trọng lượng" widget="char">0,45 tấn</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Phí dịch vụ|active,Ghi chú">
+        <o-raw><p class="kt-chu">Số thực xuất từ phiếu xuất kho KHY/OUT/00032</p><div class="kt-so"></div><p class="kt-chu">Phí dịch vụ</p></o-raw>
+        <o-lines model="Dòng phí dịch vụ" readonly>{"columns": ["Mã phí", "Số lượng|num", "Đơn vị", "Đơn giá (đ)|num", "Lấy đơn giá ở", "Thành tiền (đ)|num"], "rows": [["XK02 – Xuất hàng dưới 0,5 tấn", "1", "đơn", "50.000", "Hợp đồng", "50.000"], ["XK03 – Phụ thu gấp, xuất dưới 0,5 tấn", "1", "đơn", "10.000", "Hợp đồng", "10.000"], ["XK04 – Phụ thu ngoài giờ, xuất dưới 0,5 tấn", "1", "đơn", "10.000", "Hợp đồng", "10.000"]]}</o-lines>
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": []}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.13.16", "Giảm tồn của khách, cập nhật phiếu yêu cầu"], ["INV.13.17", "Kiểm lại phí, hoàn tất phiếu yêu cầu xuất"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-08", "Phiếu yêu cầu xuất hàng", "Kho cho thuê > Vận hành > Yêu cầu xuất hàng", "Warehouse Rental > Operations > Outbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Xem bảng so sánh yêu cầu và thực xuất.", "Sửa số lượng phí theo số thực xuất nếu phí tính theo tấn.", "Thêm phí phát sinh: bốc xếp, quấn màng, phụ thu ngoài giờ.", "Bấm Hoàn tất."], "luu_y": ["Phiếu Hoàn tất thì không sửa được phí. Các dòng phí chờ lên bảng kê ở quy trình INV.14."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => KT.chotPhi("t13", { thuc: n => n.lay.map(l => ({ sp: l.sp, lo: l.lo, sl: l.da })), cot: "Thực xuất (thùng)", ma: ["XK01", "XK02", "XK03", "XK04", "XK05", "QM01", "DT01"], luc: "30/12/2026 17:55", luc0: "30/12/2026 17:40", log: "Phiếu xuất kho KHY/OUT/00032 Hoàn tất, ghi số thực xuất về phiếu yêu cầu." }));
+</script>
+
+</body>
+</html>
