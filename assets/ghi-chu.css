@@ -1,0 +1,23 @@
+/* ghi-chu.css — ghi chú dưới màn hình (o-ghi-chu), thanh chuyển màn (o-thanh-demo), mẫu in 01-VT */
+o-ghi-chu{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;width:1366px;max-width:calc(100% - 24px);margin:0 auto 34px;padding:20px 24px;background:#fff;border:1px solid #d0d5db;border-radius:8px;font-size:14px;line-height:1.55;color:#1f2937}
+o-ghi-chu .rong{grid-column:1/-1}o-ghi-chu h3{font-size:15px;margin:0 0 8px}o-ghi-chu ol+h3{margin-top:14px}o-ghi-chu ol,o-ghi-chu ul{margin:0;padding-left:20px}
+o-ghi-chu dl{display:grid;grid-template-columns:130px 1fr;gap:8px 14px;margin:0}o-ghi-chu dt{color:#4b5563}o-ghi-chu dd{margin:0}o-ghi-chu dd small{display:block;color:#4b5563;font-size:13px;margin:0 0 6px}
+o-ghi-chu table{border-collapse:collapse;width:100%}o-ghi-chu th,o-ghi-chu td{border-top:1px solid #d8dadd;padding:6px 8px;text-align:left;vertical-align:top}o-ghi-chu th{border-top:0;color:#4b5563;font-weight:600}o-ghi-chu td:first-child{width:42%}
+.demo-an-ghi-chu o-ghi-chu{display:none}
+o-thanh-demo{display:flex;align-items:center;gap:8px;min-height:44px;padding:5px 14px;background:#23272e;color:#fff;font-size:14px;position:sticky;top:0;z-index:50}o-thanh-demo:empty{display:none}
+o-thanh-demo b{margin-right:auto;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+o-thanh-demo a,o-thanh-demo button,o-thanh-demo select{font:inherit;color:#fff;background:none;border:1px solid #5b6370;border-radius:4px;padding:4px 10px;text-decoration:none;cursor:pointer;white-space:nowrap}
+o-thanh-demo a:hover,o-thanh-demo button:hover{background:#3a404a}o-thanh-demo .tat{color:#8b93a0;cursor:default}o-thanh-demo select{background:#fff;color:#1f2937;max-width:400px;min-width:0}
+o-thanh-demo button[aria-pressed=true]{background:#fff;color:#1f2937}
+.in-chon{display:flex;gap:8px;justify-content:center;align-items:center;padding:14px;background:#eceef1;border-bottom:1px solid #d8dadd;font-size:14px}.in-chon button{font:inherit;padding:6px 14px;border:1px solid #9ca3af;background:#fff;border-radius:4px;cursor:pointer}.in-chon button.on{background:#e6f2f3;border-color:#017e84;font-weight:600}
+.to-in{background:#eceef1;padding:22px}
+.vt{width:210mm;max-width:100%;min-height:270mm;margin:auto;background:#fff;box-shadow:0 2px 10px #0003;padding:12mm 11mm;color:#000;font:15px/1.4 "Times New Roman",Tinos,serif}
+.vt header,.vt .hai{display:flex;justify-content:space-between;gap:20px}.vt header>div:first-child{max-width:52%}.vt .g{text-align:center;font-size:14px}.vt p{margin:3px 0}
+.vt .tua{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;text-align:center;margin:16px 0 14px;align-items:center}.vt .tua>div:last-child{text-align:left;padding-left:26px}.vt h1{font-size:23px;margin:0}.vt .mvp svg{width:170px;margin:auto}.vt .mvp small{font-size:12px}
+.vt table{border-collapse:collapse;width:100%;margin:8px 0 6px;font-size:14px}.vt th,.vt td{border:1.4px solid #000;padding:4px 5px}.vt .c{text-align:center}.vt .n{text-align:right;white-space:nowrap}.vt .cong{font-weight:700}.vt tbody td{height:30px}.vt td small{font-size:13px}
+.vt .ngay{text-align:right;margin-top:12px}.vt .kyten{display:grid;grid-template-columns:1fr 1fr 1fr 1.6fr;text-align:center;gap:6px;min-height:118px}.vt .kyten i{display:block}.vt .kyten .t{display:block;margin-top:52px}
+.vt .mahang{border-top:1px dashed #000;margin-top:18px;padding-top:8px}.vt .mahang>div{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;margin-top:6px}.vt .mahang span{text-align:center;font-size:14px}.vt .mahang code{display:block;font-size:13px}.vt .mahang svg{max-width:210px;margin:auto}
+@media (max-width:1000px){o-ghi-chu{grid-template-columns:1fr}}
+@media screen and (max-width:760px){o-ghi-chu{padding:16px 14px}o-ghi-chu dl{grid-template-columns:1fr;gap:2px}o-ghi-chu dt{margin-top:8px}o-thanh-demo b,o-thanh-demo a span{display:none}o-thanh-demo{overflow-x:auto}o-thanh-demo select{max-width:150px}.vt{padding:5mm;overflow-x:auto}}
+@page{size:A4;margin:0}
+@media print{o-ghi-chu,o-thanh-demo,.in-chon{display:none!important}.to-in{padding:0;background:none}.vt{box-shadow:none;margin:0}body{background:#fff}}

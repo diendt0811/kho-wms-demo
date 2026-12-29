@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-099 — Phiếu nhập kho thành phẩm (mẫu in 01-VT)</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="2" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-screen id="MU-INV-099" view="Report" model="Mẫu in phiếu nhập kho"
+          version="v2" date="29/12/2026" status="draft">
+  <o-navbar that="san-xuat" user="SX"></o-navbar>
+  <o-control-panel breadcrumb="Phiếu nhập TP/BTP|go=MU-INV-047,KSX/IN/00041|go=MU-INV-047,Phiếu nhập kho (01-VT)" primary="In"></o-control-panel>
+  <o-raw><div class="in-chon"></div><div class="to-in"></div></o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.09.01", "Lập phiếu nhập thành phẩm trên lệnh sản xuất"], ["INV.09.04", "Xác nhận phiếu nhập vào kho sản xuất – Thành phẩm"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất", "tb": "Máy tính, máy in A4", "lam": ["In bản Sẵn sàng để có mã vạch số phiếu khi xếp pallet.", "Sau khi phiếu Hoàn tất thì in bản lưu chứng từ."], "luu_y": ["Dùng chung mẫu 01-VT với phiếu nhập nguyên vật liệu, chỉ có số lượng."], "loi": []}</o-ghi-chu>
+<script>
+const K = "Bia lager mẫu keg 30L", L = "11100000901-291226-270627";
+const CHUNG = { so: "KSX/IN/00041", ngay: ["29", "12", "2026"], giao: "Tổ Sản xuất", theo: "lệnh sản xuất số KSX/CKEG/00018 ngày 29 tháng 12 năm 2026 của Tổ Sản xuất", kho: "Kho sản xuất", dd: "Thành phẩm", lap: "Tổ Sản xuất" };
+const dong = tn => [["-SX", "sản xuất", "12"], ["-QC", "QC", "1"], ["-LK", "lưu mẫu", "1"]].map(x => ({ ten: K, phu: "Lô " + x[1] + " " + L + x[0] + ", HSD 27/06/2027", ma: "11100000901", dv: "keg", ct: x[2], tn: tn ? x[2] : "" }));
+const BAN = [["Sẵn sàng (mang đi xếp pallet)", { ...CHUNG, kem: "", cong: ["14", ""], dong: dong(0) }], ["Hoàn tất (lưu chứng từ)", { ...CHUNG, kem: "Lệnh sản xuất", cong: ["14", "14"], dong: dong(1) }]];
+OU.ready(() => {
+  const c = document.querySelector(".in-chon"), t = document.querySelector(".to-in"), xong = ["MU-INV-097"].some(x => document.referrer.toUpperCase().includes(x));
+  const ve = i => { t.innerHTML = Phieu01VT(BAN[i][1]); c.innerHTML = "<span>Bản in khi phiếu ở trạng thái:</span>" + BAN.map((b, k) => `<button class="${k === i ? "on" : ""}" data-i="${k}">${b[0]}</button>`).join(""); };
+  c.addEventListener("click", e => { if (e.target.dataset.i) ve(+e.target.dataset.i); }); ve(xong ? 1 : 0);
+  setTimeout(() => document.querySelector(".o-control-panel .o-btn-primary").addEventListener("click", () => window.print()), 0);
+});
+</script>
+
+</body>
+</html>

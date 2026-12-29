@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-048 — Máy quét – xếp pallet thành phẩm: pallet mới, pallet cũ</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="3" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-screen id="MU-INV-048" view="Mobile" model="Phiếu nhập thành phẩm trên máy quét"
+          version="v5" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.09.02", "Xếp pallet: quét tem pallet mới hoặc pallet cũ, quét sản phẩm xếp lên pallet"], ["INV.09.04", "Để pallet vào vị trí mặt sàn của kho sản xuất"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-04", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"]], "ai": "Tổ Sản xuất", "tb": "Máy quét", "lam": ["Quét số phiếu nhập thành phẩm.", "Quét tem pallet: pallet mới hoàn toàn, hoặc pallet đã có hàng từ trước. Hết tem dán sẵn thì bấm Tạo mã pallet mới.", "Quét mã sản phẩm, nhập số lượng, bấm Xếp lên pallet.", "Bấm Xong pallet. Máy hiện tem ghi đúng hàng trên pallet, bấm In tem nếu cần.", "Đưa pallet tới chỗ để, quét barcode vị trí mặt sàn.", "Còn hàng thì quét pallet tiếp theo. Bia keg làm tiếp bước quét serial vỏ keg."], "luu_y": ["Một pallet xếp được một hay nhiều sản phẩm, một hay nhiều lô.", "Hàng của lô QC, lô lưu mẫu để riêng, không xếp chung pallet."], "loi": [["Không tìm thấy pallet", "Tem không có trên hệ thống. Tạo mã pallet mới và dán lại tem."], ["Lô QC, lô lưu mẫu để riêng", "Bỏ hàng này ra khỏi pallet, để ở chỗ riêng."], ["Không phải vị trí mặt sàn của kho sản xuất", "Quét nhầm tem. Quét tem vị trí dán tại khu thành phẩm của kho sản xuất."]]}</o-ghi-chu>
+<script>
+const so = DL.so;
+const PHIEU = {
+  "KSX/IN/00041": { ma: "1113030901", sp: "Bia lager mẫu keg 30L", lo: DL.L9 + "-SX", hsd: "27/06/2027", con: 12, dv: "keg", goi: 8, keg: 1 },
+  "KSX/IN/00042": { ma: "1113030902", sp: "Bia lager mẫu thùng 24 lon", lo: "11100000902-291226-291227-SX", hsd: "29/12/2027", con: 120, dv: "thùng", goi: 80, keg: 0 } };
+const DAU = () => ({ man: "cho", so: "", d: null, k: -1, dem: 4155, p: [{ ma: "P04153", h: [] }, { ma: "P04154", h: [] },
+  { ma: "P04148", vt: "KSX-G01", cu: 1, h: [{ ten: "Bia đen mẫu keg 30L", lo: "11100000903-281226-260627-SX", hsd: "26/06/2027", sl: 4, dv: "keg" }] }] });
+const hang = p => p.h.map(x => `<div class="lo"><span>${x.ten}<br><small>${x.lo}</small></span><b>${so(x.sl)} ${x.dv}</b></div>`).join("") || "<p>Pallet mới, chưa có hàng.</p>";
+const cua = (s, p) => p.h.some(x => x.lo === s.d.lo);
+MayQuet({
+  dau: DAU,
+  ten: s => s.man === "cho" ? "Mã vạch" : s.k >= 0 ? "Pallet " + s.p[s.k].ma : s.so,
+  buoc: s => [["Phiếu", "Pallet", "Sản phẩm", "Vị trí"], { cho: 0, pallet: 1, hang: 2, nhap: 2, vitri: 3, het: 4 }[s.man]],
+  oquet: s => ({ cho: { nhan: "Quét số phiếu nhập", goi: "KSX/IN/..." }, pallet: { nhan: "Quét tem pallet mới hoặc pallet cũ", goi: "P0..." },
+    hang: s.d && s.d.con ? { nhan: "Quét mã sản phẩm xếp lên pallet", goi: "Mã trên nhãn" } : null, vitri: { nhan: "Quét vị trí mặt sàn", goi: "KSX-G..." } })[s.man] || null,
+  tro: s => s.man === "nhap" ? "sl" : "",
+  man(s) {
+    if (s.man === "cho") return `<div class="mq-cho">${maVach("QUET", 80)}<b>Quét số phiếu nhập</b><span>Mã vạch ở góc phiếu nhập thành phẩm</span></div>`;
+    const d = s.d, p = s.p[s.k], con = `<div class="mq-the ${d.con ? "" : "du"}"><h4>${d.sp}</h4><p>${d.lo}</p><div class="sl">${d.con ? "Chưa xếp" : "Đã xếp hết lô sản xuất"}<b>${d.con ? so(d.con) + " " + d.dv : ""}</b></div></div>`;
+    if (s.man === "nhap") return `<div class="mq-the"><h4>${d.sp}</h4><p>${d.lo}</p><div class="sl">Chưa xếp<b>${so(d.con)} ${d.dv}</b></div></div>
+      <label class="mq-o">Số lượng xếp lên ${p.ma} (${d.dv})<input name="sl" class="dang" value="${Math.min(d.goi, d.con)}" inputmode="numeric" autocomplete="off"></label>`;
+    if (s.man === "hang") return `<div class="mq-the dang"><h4>${p.cu ? "Pallet đang có hàng" : "Pallet mới"} ${p.ma}</h4>${hang(p)}</div>${con}`;
+    if (s.man === "vitri") return `<p style="margin:0 0 8px;font-size:14px">${p.vt ? `Pallet đang ở <b>${p.vt}</b>. Để nguyên chỗ cũ cũng quét lại vị trí.` : "Đặt pallet xuống mặt sàn rồi quét vị trí."}</p><div class="mq-temxem">${DL.tem({ ...p, phieu: s.so })}</div>`;
+    return con + s.p.filter(x => cua(s, x)).map(x => `<div class="mq-the du"><h4>${x.ma}</h4>${hang(x)}<div class="sl">Vị trí<b>${x.vt}</b></div></div>`).join("") +
+      `<div class="mq-the"><h4>Để riêng, không xếp pallet</h4><p>Lô QC 1 ${d.dv}, lô lưu mẫu 1 ${d.dv}</p></div>`;
+  },
+  chan(s) {
+    if (s.man === "pallet") return `<button data-bam="moi">Tạo mã pallet mới</button>`;
+    if (s.man === "nhap") return `<button data-bam="lui">Bỏ qua</button><button class="chinh" data-bam="len">Xếp lên pallet</button>`;
+    if (s.man === "hang") return `<button class="chinh" data-bam="xong" ${s.them ? "" : "disabled"}>Xong pallet</button>`;
+    if (s.man === "vitri") return `<button data-bam="in">${s.p[s.k].cu ? "In lại tem" : "In tem"}</button>${s.d.con ? `<button data-bam="lui">Xếp thêm</button>` : ""}`;
+    if (s.man === "het") return s.d.keg ? `<button class="chinh" data-go="MU-INV-049">Quét serial vỏ keg</button>` : `<button class="chinh" data-bam="khac">Xong, mở phiếu khác</button>`;
+  },
+  viec: s => ({ cho: "<b>Quét số phiếu nhập thành phẩm</b>Thử cả hai phiếu: bia keg cần quét serial vỏ, thùng lon thì không.",
+    pallet: "<b>Quét tem pallet</b>Pallet mới hoàn toàn hoặc pallet đã có hàng đều quét tem. Hết tem dán sẵn thì bấm Tạo mã pallet mới.",
+    hang: s.d && !s.d.con ? "<b>Đã xếp hết lô</b>Bấm Xong pallet." : s.them ? "<b>Xong pallet này chưa?</b>Xếp thêm thì quét tiếp mã sản phẩm. Đủ rồi thì bấm Xong pallet." : "<b>Quét mã sản phẩm</b>Quét sản phẩm đang đưa lên pallet.",
+    nhap: "<b>Nhập số lượng</b>Đếm số lượng xếp lên pallet này. Máy gợi ý theo số thường xếp, sửa lại theo thực tế.",
+    vitri: "<b>Quét vị trí mặt sàn</b>In tem ghi đúng hàng trên pallet nếu cần, đưa pallet tới chỗ để rồi quét barcode vị trí.",
+    het: s.d && s.d.keg ? "<b>Đã xếp hết</b>Bia keg: quét tiếp serial vỏ keg của từng pallet." : "<b>Đã xếp hết</b>Thùng, lon không cần serial. Về máy tính xác nhận phiếu." })[s.man],
+  nhom: s => ({ cho: ["phieu"], pallet: ["pallet"], hang: s.d && s.d.con ? ["hang"] : [], vitri: ["vitri"] })[s.man] || [],
+  ma: s => ({
+    phieu: [{ ma: "KSX/IN/00041", ten: "Phiếu nhập bia keg", mo: "14 keg, lô sản xuất 12", nghi: !!s.so && s.so !== "KSX/IN/00041" }, { ma: "KSX/IN/00042", ten: "Phiếu nhập thùng lon", mo: "122 thùng, lô sản xuất 120", nghi: !!s.so && s.so !== "KSX/IN/00042" }],
+    pallet: [...s.p.map(p => ({ ma: p.ma, ten: p.h.length ? "Đang có hàng" : "Pallet mới", mo: p.h.map(x => `${x.ten}, ${so(x.sl)} ${x.dv}`).join("; ") || "Chưa có hàng" })), { ma: "P09999", ten: "Tem lạ", mo: "Không có trên hệ thống", sai: 1 }],
+    hang: [...Object.entries(PHIEU).map(([k, x]) => ({ ma: x.ma, ten: "Mã sản phẩm", mo: x.sp, nghi: !!s.so && s.so !== k })), { ma: DL.L9 + "-QC", ten: "Tem lô QC", mo: "Để riêng, không xếp pallet", sai: 1 }],
+    vitri: [...DL.vt09(s.man === "vitri" ? s.p[s.k].vt : ""), { ma: "A07-51-2", ten: "Ô kệ", mo: "Thuộc Kho Hưng Yên", sai: 1 }] }),
+  quet(s, ma, m) {
+    if (s.man === "cho") { if (!PHIEU[ma]) return m.loi("Không tìm thấy phiếu " + ma); s.so = ma; s.d = { ...PHIEU[ma] }; s.man = "pallet"; return m.ok("Đã mở phiếu " + ma); }
+    if (s.man === "pallet") { const k = s.p.findIndex(p => p.ma === ma); if (k < 0) return m.loi("Không tìm thấy pallet " + ma);
+      s.k = k; s.them = 0; s.man = "hang"; return m.ok(`Pallet ${ma}, ${s.p[k].h.length ? "đang có hàng" : "pallet mới"}`); }
+    if (s.man === "hang") { 
+      if (/-(QC|LK)$/.test(ma)) return m.loi("Lô QC, lô lưu mẫu để riêng, không xếp lên pallet");
+      if (ma !== s.d.ma) return m.loi("Mã " + ma + " không có trên phiếu này");
+      if (!s.d.con) return m.loi("Đã xếp hết lô sản xuất. Bấm Xong pallet");
+      s.man = "nhap"; return m.ok(s.d.sp); }
+    if (s.man === "vitri") { const p = s.p[s.k]; if (!/^KSX-[GHIV]\d\d$/.test(ma)) return m.loi(ma + " không phải vị trí mặt sàn của kho sản xuất");
+      p.vt = ma; p.cu = 1; s.k = -1; s.man = s.d.con ? "pallet" : "het";
+      if (s.man === "het" && s.d.keg) DL.ghi("inv09", { kien: s.p.filter(DL.cua).map(({ ma, h, vt }) => ({ ma, h, vt })) });
+      return m.ok(`Đã để ${p.ma} tại ${ma}`); }
+    m.loi(s.man === "nhap" ? "Ghi số lượng trước đã" : "Bước này không cần quét");
+  },
+  bam(s, v, g, m) {
+    if (v === "lui") { if (s.man === "nhap" || s.man === "vitri") s.man = "hang"; else if (s.man === "hang") { if (s.them) return m.loi("Bấm Xong pallet trước đã"); s.man = "pallet"; s.k = -1; } else if (s.man === "pallet" && !s.p.some(p => cua(s, p))) Object.assign(s, DAU()); }
+    if (v === "in") DL.in([{ ...s.p[s.k], phieu: s.so }]);
+    if (v === "khac") Object.assign(s, DAU());
+    if (v === "moi") { const ma = "P0" + s.dem++; s.p.push({ ma, h: [] }); m.ok(`Đã tạo mã ${ma}. Dán tem rồi quét tem này`); }
+    if (v === "xong") { s.man = "vitri"; m.ok("Đã xong pallet " + s.p[s.k].ma); }
+    if (v === "len") {
+      const t = m.o("sl").replace(/\./g, ""), sl = Number(t), d = s.d, p = s.p[s.k];
+      if (!/^\d+$/.test(t) || sl < 1 || sl > d.con) return m.loi("Số lượng phải từ 1 đến " + so(d.con) + " " + d.dv);
+      const x = p.h.find(y => y.lo === d.lo); if (x) x.sl += sl; else p.h.push({ ten: d.sp, lo: d.lo, hsd: d.hsd, sl, dv: d.dv });
+      d.con -= sl; s.them = 1; s.man = "hang"; m.ok(`Đã xếp ${so(sl)} ${d.dv} lên ${p.ma}`);
+    }
+  }
+});
+</script>
+
+
+</body>
+</html>

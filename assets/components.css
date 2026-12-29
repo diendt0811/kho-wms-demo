@@ -1,0 +1,155 @@
+/* ============================================================
+   components.css — layout cấp THẺ cho custom elements.
+   odoo19.css lo phần class .o-* (leaf markup); file này lo các
+   thẻ container (o-screen/o-form/o-sheet/o-group...) để không phải
+   dựng div lồng nhau trong screen HTML.
+   ============================================================ */
+
+o-screen        { display: block; }
+o-navbar,
+o-control-panel,
+o-statusbar,
+o-title,
+o-notebook,
+o-chatter,
+o-annotations,
+o-lines,
+o-list,
+o-kanban,
+o-dialog,
+o-settings,
+o-smart,
+o-raw           { display: block; }
+
+/* Sheet: thẻ = tấm giấy trắng của form */
+o-sheet {
+  position: relative; display: block; background: var(--o-card);
+  border: 1px solid var(--o-border); border-radius: 8px;
+  box-shadow: var(--o-shadow); padding: 24px 32px 28px;
+}
+
+/* Group 2 cột giống Odoo; mỗi <o-col> là 1 cột điền dọc */
+o-group { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 48px; margin: 10px 0; }
+o-col   { display: block; }
+
+/* Nhóm có tiêu đề, giống <group string="..."> của Odoo (12/11/2026) */
+o-group[string]::before {
+  content: attr(string); grid-column: 1 / -1;
+  font-size: 13.5px; font-weight: 600; color: var(--o-text);
+  padding: 0 0 5px; margin: 6px 0 8px; border-bottom: 1px solid var(--o-border);
+}
+
+/* notebook: tabs bar do JS chèn, phần lines là thẻ con */
+o-notebook > o-lines { display: block; padding: 14px 2px 4px; }
+
+/* placeholder field trống */
+.o-field-value .ph { color: #b6bac0; font-style: italic; }
+
+/* trước khi upgrade xong thì ẩn để không thấy thẻ thô nhấp nháy */
+o-screen:not([data-o-rendered]) { visibility: hidden; }
+
+/* ═══ Lớp prototype: điều hướng, góp ý, changelog. Không ảnh hưởng PNG giao khách
+   (capture.py đặt window.OCAPTURE=1 nên proto/comments/changelog không render). ═══ */
+
+/* --- điều hướng --- */
+.o-go { cursor: pointer; }
+.o-go-dead { cursor: not-allowed; opacity: .55; text-decoration: line-through dotted; }
+.o-toast {
+  position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%) translateY(8px);
+  background: #1f2937; color: #fff; padding: 8px 16px; border-radius: 6px; font-size: 13px;
+  opacity: 0; pointer-events: none; transition: .18s; z-index: 9000;
+}
+.o-toast.show { opacity: 1; transform: translateX(-50%); }
+.o-proto-banner {
+  position: fixed; top: 0; left: 0; right: 0; background: var(--o-warning-bg);
+  border-bottom: 1px solid var(--o-warning); color: #7a5c00; font-size: 13px;
+  padding: 6px 14px; z-index: 9001;
+}
+
+/* --- góp ý --- */
+body.o-comment-mode { cursor: crosshair; }
+body.o-comment-mode .o-go { cursor: crosshair; }
+.o-cm-layer { position: absolute; inset: 0; pointer-events: none; z-index: 8000; }
+.o-cm-pin {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+  width: 24px; height: 24px; border-radius: 50% 50% 50% 2px;
+  background: #e8590c; color: #fff; font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+.o-cm-pin.done { background: var(--o-success); opacity: .7; }
+.o-cm-pin.orphan { background: #9ca3af; border: 2px dashed #4b5563; }
+.o-cm-pop {
+  position: absolute; z-index: 9002; width: 300px; background: #fff;
+  border: 1px solid var(--o-border-dark); border-radius: 8px; padding: 10px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.18); font-size: 13px;
+}
+.o-cm-pop textarea {
+  width: 100%; min-height: 56px; border: 1px solid var(--o-border); border-radius: 4px;
+  padding: 6px; font: inherit; resize: vertical; box-sizing: border-box;
+}
+.o-cm-bar { display: flex; gap: 6px; justify-content: flex-end; align-items: center; margin-top: 6px; }
+.o-cm-bar select { font: inherit; padding: 3px; margin-right: auto; }
+.o-cm-head { display: flex; gap: 6px; align-items: baseline; margin-bottom: 4px; }
+.o-cm-head .when { color: var(--o-muted); font-size: 11px; }
+.o-cm-head .ref { margin-left: auto; color: var(--o-link); font-size: 11px; }
+.o-cm-body { margin-bottom: 6px; white-space: pre-wrap; }
+.o-cm-sel {
+  font-family: ui-monospace, monospace; font-size: 11px; color: var(--o-muted);
+  background: var(--o-bg); padding: 3px 5px; border-radius: 3px; margin-bottom: 6px; word-break: break-all;
+}
+.o-cm-reply { border-left: 2px solid var(--o-border); padding-left: 8px; margin: 4px 0; }
+.o-cm-toolbar {
+  position: fixed; right: 16px; bottom: 16px; z-index: 9001; display: flex; gap: 6px; align-items: center;
+  background: #fff; border: 1px solid var(--o-border-dark); border-radius: 999px;
+  padding: 5px 8px; box-shadow: 0 3px 12px rgba(0,0,0,.14);
+}
+.o-cm-btn { border: 0; background: transparent; font: inherit; font-size: 13px; cursor: pointer; padding: 4px 8px; border-radius: 999px; }
+.o-cm-btn.on { background: var(--o-brand); color: #fff; }
+.o-cm-btn.ghost { color: var(--o-muted); font-size: 12px; }
+.o-cm-count { background: #e8590c; color: #fff; border-radius: 999px; font-size: 11px; padding: 1px 7px; font-weight: 700; }
+.o-cm-count.zero { display: none; }
+
+/* --- changelog --- */
+.o-cl-tab {
+  position: fixed; right: 0; top: 42%; z-index: 9001; writing-mode: vertical-rl;
+  background: var(--o-brand); color: #fff; font-size: 11px; letter-spacing: 1px;
+  padding: 12px 6px; border-radius: 6px 0 0 6px; cursor: pointer;
+}
+.o-cl-drawer {
+  position: fixed; right: 0; top: 0; bottom: 0; width: 340px; background: #fff; z-index: 9002;
+  border-left: 1px solid var(--o-border-dark); box-shadow: -4px 0 20px rgba(0,0,0,.12);
+  transform: translateX(100%); transition: transform .2s; display: flex; flex-direction: column;
+}
+body.o-cl-open .o-cl-drawer { transform: translateX(0); }
+body.o-cl-open .o-cl-tab { right: 340px; }
+.o-cl-drawer-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 14px; border-bottom: 1px solid var(--o-border);
+}
+.o-cl-drawer-head .x { cursor: pointer; color: var(--o-muted); }
+.o-cl-drawer-body { overflow: auto; padding: 10px 14px; font-size: 13px; }
+.o-cl-entry { border-bottom: 1px solid var(--o-border); padding: 10px 0; }
+.o-cl-head { display: flex; gap: 8px; align-items: baseline; }
+.o-cl-head .v { background: var(--o-brand-light); color: var(--o-brand); font-weight: 700; padding: 1px 7px; border-radius: 3px; }
+.o-cl-head .date, .o-cl-head .by { color: var(--o-muted); font-size: 11px; }
+.o-cl-sum { margin: 5px 0; }
+.o-cl-refs { display: flex; gap: 4px; flex-wrap: wrap; }
+.o-cl-refs .chip { background: var(--o-bg); border: 1px solid var(--o-border); border-radius: 3px; font-size: 11px; padding: 1px 6px; }
+.o-cl-cap { color: var(--o-muted); font-size: 11px; margin-top: 6px; }
+.o-cl-drawer-body img { width: 100%; border: 1px solid var(--o-border); border-radius: 4px; margin-top: 4px; }
+.o-cl-empty { color: var(--o-muted); }
+
+/* o-settings mở rộng: tiêu đề nhóm + field con (09/11/2026) */
+.o-setting-section { font-size: 15px; font-weight: 600; padding: 14px 0 6px; margin-top: 6px; border-bottom: 2px solid var(--o-border); background: #f6f7f9; padding-left: 10px; }
+.o-setting-row .desc { flex: 1; }
+.o-setting-row .o-toggle-none { width: 34px; flex: none; }
+.o-setting-field { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.o-setting-field .lbl { width: 190px; flex: none; font-size: 13px; }
+.o-setting-field .o-field-value { min-width: 320px; border-bottom: 1px solid var(--o-border); padding: 2px 4px; }
+.o-setting-field .o-field-value a { color: var(--o-link); }
+.o-setting-field .caret { float: right; color: var(--o-muted); }
+.o-setting-field.o-required .o-field-value { background: #fffbe6; }
+
+.o-meta-bar { display: none !important; }
+.o-custom-outline { outline: none !important; }

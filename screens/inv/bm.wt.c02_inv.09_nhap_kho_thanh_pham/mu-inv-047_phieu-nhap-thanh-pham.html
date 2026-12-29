@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-047 — Phiếu nhập thành phẩm – chia 3 lô</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="1" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-screen id="MU-INV-047" view="Form" model="Phiếu nhập thành phẩm"
+          version="v2" date="29/12/2026" status="draft">
+  <o-navbar that="san-xuat" user="SX"></o-navbar>
+  <o-control-panel breadcrumb="Phiếu nhập TP/BTP|go=MU-INV-047,KSX/IN/00041" pager="1 / 3" primary="Mới"></o-control-panel>
+  <o-form model="Phiếu nhập thành phẩm">
+    <o-statusbar buttons="Xác nhận|primary,In phiếu nhập kho|go=MU-INV-099,Hủy" steps="Nháp|done,Sẵn sàng|active,Hoàn tất"></o-statusbar>
+    <o-sheet>
+      <o-smart>[{"icon": "⚙", "count": "1", "label": "Lệnh sản xuất"}]</o-smart>
+      <o-title value="KSX/IN/00041" sub="Phiếu nhập thành phẩm"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Lệnh sản xuất" widget="many2one" required>KSX/CKEG/00018</o-field>
+          <o-field label="Loại phiếu" widget="char">Nhập TP/BTP</o-field>
+          <o-field label="Sản phẩm" widget="many2one">[11100000901] Bia lager mẫu keg 30L</o-field>
+          <o-field label="Số lượng nhập" widget="float" required>14 keg</o-field>
+          <o-field label="Vị trí đích" widget="many2one" required>KSX/Tồn kho/Thành phẩm</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Ngày nhập kho" widget="datetime">29/12/2026 15:10</o-field>
+          <o-field label="Số ngày hạn sử dụng" widget="integer">180</o-field>
+          <o-field label="Hạn sử dụng" widget="date">27/06/2027</o-field>
+          <o-field label="Người lập" widget="many2one">Tổ Sản xuất</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Hoạt động chi tiết|active,Các tài sản mượn,Thông tin bổ sung">
+        <o-lines model="Hoạt động chi tiết">{"columns": ["Loại lô", "Số lô", "HSD", "Số lượng|num", "Đơn vị", "Kiện"], "rows": [["Sản xuất", "11100000901-291226-270627-SX", "27/06/2027", "12", "keg", ""], ["QC", "11100000901-291226-270627-QC", "27/06/2027", "1", "keg", ""], ["Lưu mẫu", "11100000901-291226-270627-LK", "27/06/2027", "1", "keg", ""]], "footer": ["Tổng", "", "", "14", "keg", ""]}</o-lines>
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": [{"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:10", "body": "Tạo từ lệnh KSX/CKEG/00018. Chia 14 keg cho 3 lô.", "log": true}]}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.09.01", "Lập phiếu nhập thành phẩm trên lệnh sản xuất"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất", "tb": "Máy tính", "lam": ["Mở lệnh sản xuất đã chiết hoặc đóng gói xong, bấm Nhập kho TP.", "Nhập số lượng. HSD tự tính theo số ngày hạn sử dụng, sửa được.", "Chia số lượng cho 3 lô: sản xuất (-SX), QC (-QC), lưu mẫu (-LK)."], "luu_y": ["Tổng 3 lô phải bằng số lượng nhập.", "Hệ thống đề xuất số lô theo mã thành phẩm, ngày nhập kho và HSD."], "loi": []}</o-ghi-chu>
+
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-050 — Máy quét – gửi lô QC, lô lưu mẫu sang Kho QC</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="7" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-screen id="MU-INV-050" view="Mobile" model="Phiếu gửi mẫu trên máy quét"
+          version="v3" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.09.06", "Gửi lô QC và lô lưu mẫu sang kho QC"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-10", "Phiếu chuyển kho nội bộ", "Tồn kho > Nội bộ & sản xuất > Nội bộ", "Inventory > Internal & Manufacturing > Internal"]], "ai": "Tổ Sản xuất", "tb": "Máy quét", "lam": ["Bấm Tạo phiếu Gửi mẫu.", "Quét mã sản phẩm.", "Quét tem lô QC, bia keg thì quét thêm QR vỏ keg.", "Làm tương tự với lô lưu mẫu, rồi bấm Gửi sang Kho QC.", "Giao mẫu cho Bộ phận QC/QA."], "luu_y": ["Hai lô gửi cùng một lần.", "FQC Đạt hoặc Chấp nhận thì Tổ Sản xuất lập phiếu chuyển lô sản xuất sang Kho Hưng Yên."], "loi": [["Lô sản xuất đang Pending", "Quét nhầm lô. Chỉ gửi lô có đuôi -QC và -LK."], ["Vỏ không thuộc lô này", "Kiểm tra lại vỏ keg đang cầm thuộc lô nào."]]}</o-ghi-chu>
+<script>
+const LO = "11100000901-291226-270627", SP = "1113030901";
+MayQuet({
+  dau: () => ({ man: "cho", sp: 0, i: -1, so: "", l: [{ ma: LO + "-QC", ten: "Lô QC", ke: "KEG000113", vo: "" }, { ma: LO + "-LK", ten: "Lô lưu mẫu", ke: "KEG000114", vo: "" }] }),
+  ten: s => s.man === "cho" ? "Mã vạch" : s.so,
+  buoc: s => [["Tạo phiếu", "Sản phẩm", "Lô, vỏ keg", "Gửi"], s.man === "cho" ? 0 : s.man === "xong" ? 3 : s.sp ? 2 : 1],
+  oquet: s => (s.man !== "quet" || s.l.every(x => x.vo) ? null : !s.sp ? { nhan: "Quét mã sản phẩm", goi: "Mã trên nhãn keg" } : s.i >= 0 && !s.l[s.i].vo ? { nhan: "Quét QR serial vỏ keg", goi: "KEG..." } : { nhan: "Quét tem lô", goi: "Số lô -QC hoặc -LK" }),
+  man(s) {
+    if (s.man === "cho") return `<div class="mq-the"><h4>Gửi mẫu</h4><p>Từ Kho sản xuất / Thành phẩm</p><p>Đến Kho QC</p></div><p style="font-size:14px">Mỗi lần gửi gồm lô QC và lô lưu mẫu của cùng một lần nhập kho.</p>`;
+    if (s.man === "xong") return `<div class="mq-the du"><h4>Đã gửi mẫu</h4><p>Phiếu ${s.so} chờ Kho QC nhận</p></div>` + s.l.map(x => `<div class="mq-the"><h4>${x.ten}</h4><p>${x.ma}</p><div class="sl">Số lượng<b>1 keg</b></div><p>Vỏ ${x.vo}</p></div>`).join("");
+    return `<div class="mq-the ${s.sp ? "" : "dang"}"><h4>${s.sp ? "Bia lager mẫu keg 30L" : "Chưa quét sản phẩm"}</h4><p>${s.sp ? SP : "Quét mã vạch trên nhãn keg"}</p></div>` +
+      s.l.map((x, i) => `<div class="mq-the ${x.vo ? "du" : i === s.i ? "dang" : ""}"><h4>${x.ten}</h4>${i === s.i || x.vo ? `<p>${x.ma}</p>` : ""}<div class="sl">${x.vo ? "Vỏ " + x.vo : i === s.i ? "Quét serial vỏ keg" : "Chưa quét"}<span><b>${x.vo ? 1 : 0}</b> / 1 keg</span></div></div>`).join("");
+  },
+  chan(s) {
+    if (s.man === "cho") return `<button class="chinh" data-bam="tao">Tạo phiếu Gửi mẫu</button>`;
+    if (s.man === "quet") return `<button class="chinh" data-bam="gui" ${s.l.every(x => x.vo) ? "" : "disabled"}>Gửi sang Kho QC</button>`;
+    return `<button class="chinh" data-go="MU-INV-097">Về phiếu nhập</button>`;
+  },
+  viec: s => s.man === "cho" ? "<b>Tạo phiếu Gửi mẫu</b>Làm sau khi phiếu nhập thành phẩm đã Hoàn tất."
+    : s.man === "xong" ? "<b>Giao mẫu cho QC</b>QC quét số phiếu để nhận, cất lô lưu mẫu, rồi làm FQC trên lô QC. FQC Đạt hoặc Chấp nhận thì lô sản xuất được chuyển sang Kho Hưng Yên."
+    : !s.sp ? "<b>Quét mã sản phẩm</b>Mã vạch trên nhãn keg."
+    : s.i >= 0 && !s.l[s.i].vo ? "<b>Quét serial vỏ keg</b>Quét QR trên vỏ của " + s.l[s.i].ten.replace("Lô", "lô") + ". Thùng, lon không có bước này."
+    : s.l.every(x => x.vo) ? "<b>Đủ 2 lô</b>Bấm Gửi sang Kho QC." : "<b>Quét tem lô</b>Quét lô QC và lô lưu mẫu, thứ tự nào cũng được.",
+  nhom: s => s.man === "quet" && !s.l.every(x => x.vo) ? ["hang"] : [],
+  ma(s) {
+    const cho = s.i >= 0 && !s.l[s.i].vo ? s.l[s.i] : null, q = s.man === "quet" && s.sp;
+    return { phieu: s.so ? [{ ma: s.so, ten: "Phiếu Gửi mẫu", mo: "Kho QC quét để nhận" }] : "Chưa có. Bấm Tạo phiếu Gửi mẫu thì có số phiếu.",
+      pallet: "Không dùng. Lô QC, lô lưu mẫu để riêng, không xếp pallet.",
+      hang: [{ ma: SP, ten: "Mã sản phẩm", mo: "Bia lager mẫu keg 30L", nghi: !!s.sp }, ...s.l.map(x => ({ ma: x.ma, ten: "Tem " + x.ten.replace("Lô", "lô"), mo: "1 keg, Pending", nghi: !q || !!cho || !!x.vo })),
+        { ma: LO + "-SX", ten: "Tem lô sản xuất", mo: "12 keg, Pending", sai: 1 }, ...s.l.map(x => ({ ma: x.ke, ten: "Vỏ keg 30L", mo: "Vỏ của " + x.ten.replace("Lô", "lô"), nghi: x !== cho }))],
+      vitri: "Không quét. Kho QC cất mẫu khi nhận." };
+  },
+  quet(s, ma, m) {
+    if (s.man === "cho") return m.loi("Bấm Tạo phiếu Gửi mẫu trước");
+    if (s.man === "xong") return m.loi("Phiếu đã gửi, không quét thêm được");
+    if (ma === SP) { s.sp = 1; return m.ok("Bia lager mẫu keg 30L"); }
+    if (!s.sp) return m.loi("Quét mã sản phẩm trước");
+    if (s.i >= 0 && !s.l[s.i].vo) {
+      if (ma === s.l[s.i].ke) { s.l[s.i].vo = ma; return m.ok("Đã ghi " + s.l[s.i].ten.replace("Lô", "lô") + ", vỏ " + ma); }
+      if (/^KEG/.test(ma)) return m.loi("Vỏ " + ma + " không thuộc " + s.l[s.i].ten.replace("Lô", "lô"));
+    }
+    if (ma === LO + "-SX") return m.loi("Lô sản xuất đang Pending, chưa được chuyển. Chỉ gửi lô QC, lô lưu mẫu");
+    const i = s.l.findIndex(x => x.ma === ma);
+    if (i < 0) return m.loi(/^KEG/.test(ma) ? "Quét tem lô trước" : "Không tìm thấy lô " + ma);
+    if (s.l[i].vo) return m.loi(s.l[i].ten + " đã quét đủ");
+    s.i = i; m.ok(s.l[i].ten);
+  },
+  bam(s, v, g, m) {
+    if (v === "lui" && s.man === "quet") { if (s.i >= 0 && !s.l[s.i].vo) s.i = -1; else if (!s.l.some(x => x.vo)) { s.man = "cho"; s.sp = 0; } }
+    if (v === "tao") { s.man = "quet"; s.so = "KSX/GM/00009"; m.ok("Đã tạo phiếu " + s.so); }
+    if (v === "gui") { s.man = "xong"; m.ok("Đã gửi 2 lô sang Kho QC"); }
+  }
+});
+</script>
+
+
+</body>
+</html>

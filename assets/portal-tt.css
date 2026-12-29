@@ -1,0 +1,59 @@
+/* portal-tt.css — khung giao diện Portal (website Odoo) cho mockup Track & Trace (MU-INV-002, 003, 006, 007, 009) */
+.pt-wrap{background:#eef0f3;padding:24px 10px;display:flex;justify-content:center;gap:36px;align-items:flex-start}
+.pt-cap{text-align:center;font-weight:600;color:#495057;margin:0 0 8px;font-size:13px}
+.pt-win{width:1180px;background:#fff;border:1px solid #d0d5db;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:14px;color:#212529;position:relative}
+.pt-bar{height:34px;background:#e9ecef;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:12px;color:#6c757d}
+.pt-bar i{width:11px;height:11px;border-radius:50%;background:#ced4da;display:inline-block}
+.pt-bar span{background:#fff;border-radius:6px;padding:3px 12px;margin-left:14px;flex:1}
+.pt-hd{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 56px;background:#f8f9fa;border-bottom:1px solid #e9ecef}
+.pt-logo{font-weight:800;font-size:22px;color:#714B67;letter-spacing:.5px}
+.pt-user{color:#495057}
+.pt-main{padding:28px 56px 36px;min-height:520px}
+.pt-ft{background:#f1f3f5;padding:18px 56px;font-size:12px;color:#6c757d;display:flex;justify-content:space-between}
+.pt-h1{font-size:24px;font-weight:700;margin:0 0 4px}
+.pt-sub{color:#6c757d;margin:0 0 14px}
+.pt-bc{font-size:13px;color:#6c757d;margin-bottom:12px}.pt-bc a{color:#017e84}
+.pt-search{display:flex;max-width:720px;margin-bottom:18px}
+.pt-search .in{flex:1;border:1px solid #ced4da;border-radius:6px 0 0 6px;padding:9px 12px;background:#fff}
+.pt-search .b1{background:#714B67;color:#fff;padding:9px 16px}
+.pt-search .b2{background:#2b2d42;color:#fff;padding:9px 16px;border-radius:0 6px 6px 0}
+.pt-sec{margin:18px 0 10px;background:#f3eef2;border-left:5px solid #714B67;padding:8px 12px;font-weight:700;font-size:15px;color:#4a2f43;text-transform:uppercase;letter-spacing:.3px;border-radius:0 6px 6px 0;display:flex;justify-content:space-between;align-items:center}
+.pt-sec .lk{text-transform:none;letter-spacing:0;font-size:13px}
+.pt-kv{display:grid;grid-template-columns:180px 1fr 180px 1fr;gap:6px 18px;padding:2px 12px}
+.pt-kv span:nth-child(odd){color:#6c757d}
+.lk{color:#017e84;font-weight:600;cursor:pointer}
+table.pt-t{width:100%;border-collapse:collapse;margin-top:8px;font-size:13.5px}
+table.pt-t th{text-align:left;font-weight:700;border-bottom:2px solid #dee2e6;padding:7px 8px;background:#fafbfc}
+table.pt-t td{border-bottom:1px solid #eef0f2;padding:7px 8px;vertical-align:top}
+table.pt-t .n{text-align:right;white-space:nowrap}
+table.pt-t .c{text-align:center}
+table.pt-t tr.tot td{font-weight:700;border-top:2px solid #dee2e6}
+.pt-btn{display:inline-block;border-radius:6px;padding:9px 18px;font-weight:600}
+.bp{background:#714B67;color:#fff}.bs{background:#fff;border:1px solid #ced4da;color:#212529}
+.pt-note{font-size:12px;color:#6c757d;margin-top:6px}
+.pt-ov{position:absolute;inset:34px 0 0 0;background:rgba(33,37,41,.45);display:flex;align-items:center;justify-content:center}
+.pt-modal{width:760px;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pt-modal .mh{padding:14px 18px;border-bottom:1px solid #e9ecef;font-weight:700;font-size:16px;display:flex;justify-content:space-between}
+.pt-modal .mb{padding:4px 18px 14px}.pt-modal .mf{padding:12px 18px;border-top:1px solid #e9ecef}
+/* điện thoại */
+.ph{width:390px;border:10px solid #1f2328;border-radius:44px;background:#fff;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:14px;color:#212529}
+.ph .sb{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:600}
+.ph .url{margin:0 10px 6px;background:#f1f3f5;border-radius:8px;padding:5px 10px;font-size:11px;color:#6c757d;text-align:center}
+.ph .hd{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#f8f9fa;border-bottom:1px solid #e9ecef}
+.ph .hd .pt-logo{font-size:18px}
+.ph .bd{padding:12px}
+.ph .pt-search{flex-wrap:wrap;gap:8px}.ph .pt-search .in{flex:1 1 100%;border-radius:6px}
+.ph .pt-search .b1,.ph .pt-search .b2{flex:1;text-align:center;border-radius:6px}
+.ph .pt-sec{font-size:13px;margin:14px -12px 8px;border-radius:0}
+.ph .kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed #e9ecef;font-size:13px}
+.ph .kv span:first-child{color:#6c757d;white-space:nowrap}.ph .kv span:last-child{text-align:right}
+.ph .ln{border:1px solid #e3e6ea;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:12.5px}
+.ph .ln b{display:block;margin-bottom:4px;font-size:13px}
+.ph .ln .no{display:inline-block;min-width:22px;height:20px;border-radius:10px;background:#714B67;color:#fff;font-size:11px;text-align:center;line-height:20px;margin-right:6px;padding:0 5px}
+.ph .ln .g{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;color:#495057}.ph .ln .g em{font-style:normal;color:#212529;font-weight:600;text-align:right}
+.ph .tag{display:inline-block;background:#fdecea;color:#c92a2a;border-radius:10px;padding:0 8px;font-size:11px;margin-left:6px}
+.ph .ck{padding:7px 0;border-bottom:1px dashed #e9ecef;font-size:13px}.ph .ck .v{display:block;text-align:right;font-weight:600}
+.ph .btn{display:block;text-align:center;border-radius:8px;padding:11px;font-weight:600}
+.ph .back{color:#017e84;font-weight:600;font-size:13px;margin-bottom:8px;display:block}
+.ph .kv .lk{color:#017e84}
+.pt-wrap.grid2{flex-wrap:wrap;max-width:900px;margin:0 auto;row-gap:28px}

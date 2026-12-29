@@ -1,0 +1,38 @@
+/* dev.css — khung giao diện theo hệ thống dev (Odoo 18), chỉ áp cho màn có <o-navbar that="..."> */
+.o-webclient:has(o-navbar[that]){overflow:visible;background:#f8f9fa;color:#374151;font-size:14px;
+  & .o-navbar{background:#fff;border:0;height:46px;padding:0 16px;gap:0;border-radius:8px 8px 0 0}
+  & .o-navbar-apps{width:22px;height:26px}& .o-navbar-apps svg{width:20px;height:22px}
+  & .o-navbar-brand{font-size:17px;font-weight:400;margin:0 12px 0 9px}
+  & .o-navbar-menu{gap:0}& .o-navbar-menu>span,& .o-nav-dropdown>summary{font-size:14px;color:#1f2937;padding:5px 9px;border-radius:4px;white-space:nowrap}
+  & .o-nav-dropdown>summary::after{content:none}& .o-nav-dropdown[open]>summary{background:#e7e9ed}
+  & .o-nav-submenu{min-width:220px;max-height:76vh;overflow:auto;padding:6px 0;font-size:14px}
+  & .o-nav-submenu b{display:block;padding:6px 18px 3px;color:#111827;font-weight:600}
+  & .o-nav-submenu a{display:block;padding:5px 18px;color:#374151;cursor:pointer;white-space:nowrap}& .o-nav-submenu .lui a{padding-left:32px}& .o-nav-submenu .lui .lui a{padding-left:46px}
+  & .o-nav-submenu a:hover,& .o-nav-submenu a:focus{background:#f1f3f5}& .o-nav-submenu a[data-go]{color:#017e84;font-weight:600}
+  & .o-navbar-right{gap:20px}& .dem{position:relative;display:flex}
+  & .dem::after{content:attr(data-n);position:absolute;top:-9px;left:11px;background:#d23f3a;color:#fff;border-radius:9px;font-size:11px;line-height:16px;padding:0 5px}
+  & .cty{color:#1f2937}& .o-navbar-right .o-avatar{border-radius:4px;background:#a3324a;width:27px;height:27px}
+  & .o-control-panel{display:flex;align-items:center;gap:8px;padding:8px 16px 14px;border-bottom:1px solid #d8dadd;background:#fff}
+  & .o-cp-row{flex:1}& .o-cp-row+.o-cp-row{order:-1;flex:none;margin:0}& .o-cp-row+.o-cp-row .o-icon{display:none}
+  & .o-control-panel .o-btn-primary{height:33px;padding:0 10px;border-radius:4px;font-size:14px}
+  &:has(o-form) .o-control-panel .o-btn-primary{background:#fff;color:#714b67;border-color:#714b67}
+  & .o-breadcrumb{flex-wrap:wrap;gap:0 5px;font-size:14px;line-height:1.25;min-width:150px}
+  & .o-breadcrumb .current{flex-basis:100%;font-weight:400;font-size:15px}& .o-breadcrumb .current::after{content:"⚙";margin-left:6px}
+  & .o-breadcrumb .sep:has(+.current){display:none}
+  & .o-searchview{border-radius:4px;border-color:#7ab8bb;min-height:33px;margin:auto;flex:0 1 440px}
+  & .o-facet{background:#e7e9ed;border:0}& .o-pager{font-size:14px;color:#374151}& .o-pager b{font-weight:400}
+  & .o-pager .nav{background:#e7e9ed;border-radius:4px;padding:7px 10px;letter-spacing:9px;margin-left:8px}
+  & .o-view-switcher span.active{background:#e6f2f3;color:#111;outline:1px solid #017e84}
+  & .o-smart,& o-smart{margin:auto}& .o-button-box{display:flex;float:none;margin:0;border:1px solid #d8dadd;border-radius:4px;box-shadow:none}
+  & .o-smart-btn{min-width:0;padding:4px 14px;border:0;border-left:1px solid #d8dadd;display:flex;align-items:center;gap:9px}& .o-smart-btn:first-child{border-left:0}
+  & .o-smart-btn>span:last-child{display:flex;flex-direction:column-reverse}& .o-smart-btn small{font-size:13px;color:#374151}& .o-smart-btn b{font-size:13px;font-weight:400;line-height:1.1}
+  & .o-smart-btn .o-icon{color:#714b67;font-size:17px}
+  & .o-form-statusbar{background:none;border:0;padding:8px 16px;gap:4px}
+  & .o-form-statusbar .o-btn{height:33px;padding:0 10px;border-radius:4px;font-size:14px}& .o-form-statusbar .o-btn-secondary{background:#e7e9ed;border-color:#e7e9ed;color:#374151}
+  & .o-step{background:#e7e9ed;border-color:#fff;color:#4b5563;font-size:14px;padding:6px 18px 6px 24px}& .o-step.done{background:#e7e9ed;color:#4b5563}
+  & .o-step.active{background:#e6f2f3;color:#000;font-weight:500;border:1px solid #017e84}
+  & .o-form-bg{background:none;padding:0 16px 16px}& .o-form-layout{flex-direction:column;align-items:stretch;gap:10px}& .o-form-main{width:100%;max-width:none}
+  & .o-sheet,& o-sheet{border-radius:0;box-shadow:none;border:1px solid #d8dadd;max-width:none}
+  & .o-chatter{width:auto}& .o-chatter-box{border:0;background:none;box-shadow:none}
+}
+@media print{.o-webclient:has(o-navbar[that]){background:#fff}}

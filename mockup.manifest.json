@@ -1,0 +1,146 @@
+{
+ "du_an": {
+  "ten": "Kho WMS – bản demo giao diện",
+  "huong_dan": true,
+  "nhom": [
+   {
+    "ten": "INV.01 Nhập kho nguyên vật liệu",
+    "ids": [
+     "MU-PUR-013",
+     "MU-INV-038",
+     "MU-INV-098",
+     "MU-INV-039",
+     "MU-INV-040",
+     "MU-INV-041",
+     "MU-INV-046",
+     "MU-INV-042",
+     "MU-INV-043",
+     "MU-INV-044",
+     "MU-INV-045"
+    ]
+   },
+   {
+    "ten": "INV.09 Nhập kho thành phẩm",
+    "ids": [
+     "MU-INV-047",
+     "MU-INV-099",
+     "MU-INV-048",
+     "MU-INV-049",
+     "MU-INV-096",
+     "MU-INV-097",
+     "MU-INV-050"
+    ]
+   }
+  ]
+ },
+ "screens": [
+  {
+   "id": "MU-PUR-013",
+   "name": "Đơn mua hàng đã xác nhận",
+   "file": "screens/pur/bm.wt.c02_inv.01_nhap_kho_nvl/mu-pur-013_don-mua-hang.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-038",
+   "name": "Phiếu nhập kho – Sẵn sàng",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-038_phieu-nhap-kho-san-sang.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-098",
+   "name": "Phiếu nhập kho (mẫu in 01-VT)",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-098_phieu-nhap-kho-01vt.html",
+   "view": "Report"
+  },
+  {
+   "id": "MU-INV-039",
+   "name": "Máy quét – nhận hàng: mã hàng, số lượng, lô, HSD",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-039_may-quet-nhan-hang.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-040",
+   "name": "Máy quét – xếp pallet, tạo mã kiện",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-040_may-quet-xep-pallet.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-041",
+   "name": "Tem pallet (mẫu in)",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-041_tem-pallet.html",
+   "view": "Report"
+  },
+  {
+   "id": "MU-INV-046",
+   "name": "Kiện hàng (pallet)",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-046_kien-hang.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-042",
+   "name": "Phiếu kiểm tra QC – kết quả của phiếu nhập",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-042_ket-qua-qc.html",
+   "view": "List"
+  },
+  {
+   "id": "MU-INV-043",
+   "name": "Máy quét – cất hàng vào ô kệ, khu hàng lỗi, xác nhận",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-043_may-quet-cat-hang.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-044",
+   "name": "Phiếu nhập kho – Hoàn tất",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-044_phieu-nhap-kho-hoan-tat.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-045",
+   "name": "Tồn theo vị trí sau nhập kho",
+   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-045_ton-theo-vi-tri.html",
+   "view": "List"
+  },
+  {
+   "id": "MU-INV-047",
+   "name": "Phiếu nhập thành phẩm – chia 3 lô",
+   "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-047_phieu-nhap-thanh-pham.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-099",
+   "name": "Phiếu nhập kho thành phẩm (mẫu in 01-VT)",
+   "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-099_phieu-nhap-kho-thanh-pham-01vt.html",
+   "view": "Report"
+  },
+  {
+   "id": "MU-INV-048",
+   "name": "Máy quét – xếp pallet thành phẩm: pallet mới, pallet cũ",
+   "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-048_may-quet-xep-pallet-thanh-pham.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-049",
+   "name": "Máy quét – serial vỏ keg vào pallet",
+   "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-049_may-quet-serial-vo-keg.html",
+   "view": "Mobile"
+  },
+  {
+   "id": "MU-INV-096",
+   "name": "Phiếu nhập thành phẩm – đủ pallet, chờ xác nhận",
+   "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-096_phieu-nhap-thanh-pham-cho-xac-nhan.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-097",
+   "name": "Phiếu nhập thành phẩm – Hoàn tất, lô Pending",
+   "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-097_phieu-nhap-thanh-pham-hoan-tat.html",
+   "view": "Form"
+  },
+  {
+   "id": "MU-INV-050",
+   "name": "Máy quét – gửi lô QC, lô lưu mẫu sang Kho QC",
+   "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-050_may-quet-gui-mau-kho-qc.html",
+   "view": "Mobile"
+  }
+ ]
+}

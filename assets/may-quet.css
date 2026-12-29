@@ -1,0 +1,80 @@
+/* may-quet.css — khung máy quét cầm tay (o-may-quet), thanh bước quy trình (o-luong), tem in mã vạch */
+o-luong{display:flex;flex-wrap:wrap;gap:4px 11px;align-items:center;width:1366px;max-width:calc(100% - 24px);margin:14px auto -10px;font-size:13px}
+o-luong>b{margin-right:4px}
+o-luong a{display:flex;align-items:center;gap:6px;padding:5px 2px;color:#4b5563;cursor:pointer;text-decoration:none;border-bottom:2px solid transparent}
+o-luong a i{font-style:normal;font-size:11px;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;border:1px solid #9ca3af}
+o-luong a.qua i{background:#d6dbe1;border-color:#d6dbe1}
+o-luong a.on{color:#4d3047;font-weight:600;border-color:#714b67}o-luong a.on i{background:#714b67;border-color:#714b67;color:#fff}
+o-may-quet{display:flex;justify-content:center;align-items:flex-start;gap:56px;padding:30px 24px 38px;background:#eceef1;color:#1f2937}
+o-may-quet button{font:inherit;color:inherit;cursor:pointer}
+o-may-quet button:focus-visible,o-may-quet input:focus-visible{outline:3px solid #017e84;outline-offset:1px}
+.o-webclient:has(o-may-quet){overflow:visible}
+.mq-may{position:sticky;top:10px;background:#24272b;border-radius:30px;padding:34px 13px 40px;flex:none}
+.mq-may .cb{position:absolute;top:190px;width:7px;height:74px;background:#f2c200}
+.mq-may .cb.t{left:-6px;border-radius:5px 0 0 5px}.mq-may .cb.p{right:-6px;border-radius:0 5px 5px 0}
+.mq-kinh{width:360px;height:clamp(460px,calc(100vh - 100px),680px);background:#f6f7f9;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;font-size:16px;line-height:1.35}
+.mq-tt{display:flex;justify-content:space-between;padding:3px 12px;font-size:12px;background:#4d3047;color:#fff}
+.mq-dau{display:flex;align-items:center;background:#714b67;color:#fff;min-height:52px}
+.mq-dau b{flex:1;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mq-dau button{background:none;border:0;min-height:52px;padding:0 14px;font-size:14px}.mq-dau button:first-child{font-size:30px;padding-bottom:6px}
+.mq-bao{display:none;padding:10px 14px;font-weight:600}.mq-bao.ok{display:block;background:#1e7b3a;color:#fff}.mq-bao.loi{display:block;background:#b42318;color:#fff}
+.mq-than{flex:1;overflow:auto;padding:12px}
+.mq-chan{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid #d8dadd}.mq-chan:empty{display:none}
+.mq-chan button{flex:1;min-height:52px;border-radius:6px;border:1px solid #9ca3af;background:#fff;font-weight:600}
+.mq-chan button.chinh{background:#714b67;border-color:#714b67;color:#fff}.mq-chan button:disabled{background:#e5e7eb;border-color:#e5e7eb;color:#6b7280;cursor:not-allowed}
+.mq-cho{text-align:center;padding:52px 14px 30px}.mq-cho svg{width:190px;height:80px!important;margin:0 auto 18px}.mq-cho b{display:block;font-size:21px;margin-bottom:6px}.mq-cho span{color:#4b5563}
+.mq-the{background:#fff;border:1px solid #d8dadd;border-radius:6px;padding:11px 12px;margin-bottom:9px}
+.mq-the.dang{border:2px solid #017e84}.mq-the.du{background:#edf7f0;border-color:#a9d5b7}.mq-the.hong{background:#fdf0ee;border-color:#e6aca5}
+.mq-the h4{margin:0 0 3px;font-size:16px}.mq-the p{margin:2px 0;font-size:14px;color:#4b5563}
+.mq-the .sl{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px;font-size:14px}.mq-the .sl b{font-size:20px;font-variant-numeric:tabular-nums}
+.mq-the .lo{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e5e7eb;padding-top:6px;margin-top:6px;font-size:14px}
+.mq-the button.nho{border:0;background:none;color:#01646a;font-weight:600;padding:6px 0;min-height:36px}
+.mq-o{display:block;margin-bottom:11px;font-size:14px;font-weight:600}.mq-o input,.go input{display:block;width:100%;min-height:50px;margin-top:4px;padding:0 12px;font:600 19px "Segoe UI",Roboto,sans-serif;border:1px solid #858b95;border-radius:6px;background:#fff;color:#1f2937}
+.mq-o input.dang{border:2px solid #017e84}
+.go{display:flex;gap:8px;margin-bottom:12px}.go input{margin:0;min-width:0;font-size:16px}.go button{padding:0 16px;border:0;border-radius:6px;background:#017e84;color:#fff;font-weight:600}
+.mq-tren{background:#fff;border-bottom:1px solid #d8dadd;padding:8px 12px}.mq-tren:empty{display:none}
+.mq-buoc{display:flex;list-style:none;margin:0 0 8px;padding:0;gap:3px;font-size:12px}.mq-buoc li{flex:1;text-align:center;border-top:4px solid #d6dbe1;padding-top:3px;color:#4b5563}
+.mq-buoc li.qua{border-color:#a9d5b7}.mq-buoc li.on{border-color:#714b67;color:#4d3047;font-weight:700}.mq-buoc:last-child{margin:0}
+.mq-oq label{display:block;font-weight:700;font-size:15px;margin-bottom:4px}.mq-oq .go{margin:0}.mq-oq .go input{border:2px solid #714b67;background:#fbf7fa url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='20'%3E%3Cpath d='M1 1v18M5 1v18M8 1v18M13 1v18M16 1v18M21 1v18' stroke='%23714b67' stroke-width='2'/%3E%3C/svg%3E") no-repeat 11px center;padding-left:44px;font-size:15px;min-height:46px}
+.mq-oq .go button{background:#714b67}.mq-oq small{color:#4b5563;font-size:12px;overflow-wrap:anywhere}.mq-o small{display:block;font-weight:400;color:#4b5563;margin-top:3px}
+.mq-dich{background:#e0f1f2;border:2px solid #017e84;border-radius:6px;padding:14px;text-align:center;margin-bottom:10px}.mq-dich b{display:block;font-size:36px;line-height:1.2;font-variant-numeric:tabular-nums}
+.mq-dich.hong{background:#fdecea;border-color:#b42318}
+.mq-nhan{display:inline-block;border-radius:4px;padding:1px 8px;font-size:13px;font-weight:600;background:#e5e7eb}.mq-nhan.dat{background:#cfead8;color:#155c2b}.mq-nhan.kdat{background:#f8d5d0;color:#8f1c12}
+.mq-ban{width:640px}.mq-ban .viec{font-size:16px;line-height:1.5;margin-bottom:20px;min-height:70px}.mq-ban .viec b{display:block;font-size:19px;margin-bottom:3px}
+.mq-ban h3{font-size:14px;margin:0 0 8px}.mq-ban h3 small{font-weight:400;color:#4b5563;margin-left:6px}
+.mq-nhom{border:1px solid #d3d7dd;border-radius:6px;padding:8px 10px 10px;margin-bottom:9px;background:#f4f5f7}
+.mq-nhom h4{margin:0 0 7px;font-size:14px;color:#4b5563;display:flex;justify-content:space-between;align-items:center}.mq-nhom h4 em{font-style:normal;font-size:12px;background:#714b67;color:#fff;border-radius:4px;padding:2px 9px}
+.mq-nhom .ds{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.mq-nhom .nho{margin:0}
+.mq-nhom:not(.on) .mq-tem{background:#f9fafb}.mq-nhom:not(.on) .mv rect{fill:#6b7280}.mq-nhom:not(.on) .mq-tem>button:first-child{padding:6px 8px}
+.mq-nhom.on{border:2px solid #714b67;background:#fbf4f9;box-shadow:0 3px 14px rgba(113,75,103,.22)}.mq-nhom.on h4{color:#4d3047;font-size:15px}
+.mq-nhom.on .mq-tem{border-color:#714b67}.mq-nhom.on .mq-tem.nghi{border-color:#c9ced6;background:#f4f5f7}.mq-tem.nghi .mv rect{fill:#9ca3af}.mq-tem.nghi b{color:#4b5563}
+.mq-tem.dai{grid-column:span 2}.mq-tem code{overflow-wrap:anywhere}
+.mq-chon{display:flex;gap:11px;align-items:flex-start;width:100%;border:0;background:none;padding:0;text-align:left}
+.mq-chon i{flex:none;width:26px;height:26px;margin-top:1px;border:2px solid #6b7280;border-radius:5px;background:#fff;display:grid;place-items:center;font:700 18px/1 "Segoe UI",sans-serif;color:#fff}.mq-chon.co i{background:#017e84;border-color:#017e84}
+.mq-tem{background:#fff;border:1px solid #c9ced6;border-radius:4px;display:flex;flex-direction:column}
+.mq-tem>button:first-child{border:0;background:none;padding:10px 10px 8px;text-align:left;flex:1;width:100%;display:flex;flex-direction:column}.mq-tem:hover{border-color:#017e84}
+.mq-tem.sai,.mq-nhom.on .mq-tem.sai{background:#f7f7f7;border-style:dashed;border-color:#9ca3af}
+.mq-tem code{display:block;text-align:center;font-size:12px;margin:2px 0 6px}.mq-tem b,.mq-tem span{display:block;font-size:13px}.mq-tem span{color:#4b5563}
+.mq-tem .phu{border:0;border-top:1px solid #e5e7eb;background:none;color:#01646a;font-weight:600;padding:8px;font-size:13px}
+.mq-ban .lai{margin-top:16px;border:1px solid #9ca3af;background:#fff;border-radius:4px;padding:7px 12px}.mq-ban .nho{color:#4b5563;font-size:13px}
+.mv{display:block;width:100%}.mv rect{fill:#111}
+.tem-in{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:26px;background:#eceef1}
+.tem-in section{background:#fff;border:1px solid #9ca3af;padding:18px 22px;color:#111}.tem-in .so{font-size:44px;font-weight:700;line-height:1.1;text-align:center;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.tem-in table{width:100%;border-collapse:collapse;font-size:14px}.tem-in td,.tem-in th{border-top:1px solid #9ca3af;padding:6px 4px;text-align:left}.tem-in .n{text-align:right}
+.tem-in p{margin:8px 0 0;font-size:13px;display:flex;justify-content:space-between}
+/* Mở trên chính máy quét: ẩn vỏ máy, dùng hết màn hình */
+@media (max-width:760px){
+  .o-webclient:has(o-may-quet){width:100%;margin:0;border:0;border-radius:0}
+  body:has(o-may-quet) o-luong,.mq-tt,.mq-may .cb{display:none}
+  o-may-quet{display:block;padding:0}.mq-may{padding:0;border-radius:0}.mq-kinh{width:100%;height:100dvh;border-radius:0}
+  .mq-ban{width:auto;padding:18px 14px 30px}.mq-nhom .ds{grid-template-columns:1fr 1fr}
+}
+@media print{o-luong,.o-navbar,.o-control-panel,.o-meta-bar,.o-annotations,o-annotations{display:none!important}.o-webclient{width:auto;margin:0;border:0;box-shadow:none}.tem-in{background:none;padding:0}.tem-in section{break-inside:avoid}}
+/* Tem pallet hiện ngay trên máy quét, và khi in tem A6 */
+.mq-temxem section{background:#fff;border:1px solid #6b7280;padding:12px;color:#111}.mq-temxem .so{font-size:32px;font-weight:700;text-align:center;line-height:1.2}
+.mq-temxem table{width:100%;border-collapse:collapse;font-size:12px}.mq-temxem th,.mq-temxem td{border-top:1px solid #9ca3af;padding:5px 3px;text-align:left;vertical-align:top}.mq-temxem .n{text-align:right;white-space:nowrap}
+.mq-temxem p{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;margin:6px 0 0}.mq-temxem .lo,.tem-in .lo{overflow-wrap:anywhere}
+.tem-chu{display:flex;gap:12px;justify-content:center;align-items:center;padding:12px;background:#eceef1;font-size:14px}.tem-chu button{font:inherit;padding:5px 12px;border:1px solid #9ca3af;background:#fff;border-radius:4px;cursor:pointer}
+.tem-chu button[aria-pressed="true"]{background:#714b67;border-color:#714b67;color:#fff}
+.chi-in{display:none}
+@media print{body.dang-in-tem>*:not(.chi-in){display:none!important}body.dang-in-tem .chi-in{display:block!important}.chi-in section{border:0!important;width:148mm;height:104mm;break-after:page}.chi-in section:last-child{break-after:auto}}

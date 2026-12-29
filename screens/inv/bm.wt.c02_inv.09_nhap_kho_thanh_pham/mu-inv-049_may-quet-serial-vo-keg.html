@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-049 — Máy quét – serial vỏ keg vào pallet</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="4" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-screen id="MU-INV-049" view="Mobile" model="Phiếu nhập thành phẩm trên máy quét"
+          version="v4" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.09.03", "Keg: quét tem pallet, quét serial từng vỏ keg vào pallet"]], "cn": [["CN-09", "Tab Các tài sản mượn trên phiếu kho", "Mở từ phiếu nhập thành phẩm", ""], ["CN-14", "Quản lý serial vỏ keg theo pallet", "Dùng trong ứng dụng Mã vạch", ""]], "ai": "Tổ Sản xuất", "tb": "Máy quét", "lam": ["Quét tem pallet.", "Quét QR từng vỏ keg trên pallet đó.", "Hết pallet này thì quét tem pallet tiếp theo.", "Keg của lô QC, lô lưu mẫu: quét tem lô rồi quét vỏ, không gắn pallet.", "Đủ serial thì mở phiếu trên máy tính để xác nhận."], "luu_y": ["Số serial phải bằng số keg nhập kho.", "Khi chuyển kho, xuất bán chỉ cần quét tem pallet là có đủ serial các vỏ trên pallet.", "Bước này áp dụng khi vỏ đã gắn serial. Giai đoạn đầu từ 28/02/2027 vỏ keg theo dõi theo số lượng nên thay bằng quét lô và nhập số lượng."], "loi": [["Vỏ đã quét ở pallet khác", "Kiểm tra lại vỏ. Quét nhầm chỗ thì mở pallet kia và bấm Gỡ."], ["Vỏ khác loại", "Vỏ không đúng dung tích của sản phẩm. Lấy vỏ này ra."], ["Pallet đã đủ vỏ", "Số vỏ quét đã bằng số keg khai trên pallet. Đếm lại số keg."]]}</o-ghi-chu>
+<script>
+const LO = "11100000901-291226-270627", K = n => "KEG000" + (100 + n), day = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => K(a + i));
+// vo: serial đang nằm thật trên từng pallet, dùng cho phần tem bên phải
+const NOI = () => { let n = 1; const lay = c => { const v = day(n, n + c - 1); n += c; return v; };
+  return [...DL.n09().kien.map(p => ({ ma: p.ma, ten: "Pallet " + p.ma, can: DL.cua(p), vo: lay(DL.cua(p)), da: [] })), { ma: LO + "-QC", ten: "Lô QC", can: 1, vo: day(13, 13), da: [] }, { ma: LO + "-LK", ten: "Lô lưu mẫu", can: 1, vo: day(14, 14), da: [] }]; };
+const tong = s => s.n.reduce((a, x) => a + x.da.length, 0), chua = x => x.vo.filter(v => !x.da.includes(v));
+MayQuet({
+  dau: () => ({ n: NOI(), i: -1 }),
+  ten: s => s.i < 0 ? "KSX/IN/00041" : s.n[s.i].ten,
+  buoc: s => [["Quét tem pallet hoặc lô", "Quét từng vỏ keg"], s.i < 0 ? 0 : 1],
+  oquet: s => (s.i >= 0 ? { nhan: "Quét QR serial vỏ keg", goi: "KEG..." } : s.n.some(x => x.da.length < x.can) ? { nhan: "Quét tem pallet hoặc tem lô", goi: "P0... hoặc số lô" } : null),
+  man(s) {
+    if (s.i >= 0) { const x = s.n[s.i]; return `<div class="mq-dich">Đã quét<b>${x.da.length} / ${x.can}</b>vỏ keg</div>
+      ${x.da.length ? `<div class="mq-the"><h4>Serial vừa quét</h4>${[...x.da].reverse().map(v => `<div class="lo"><span>${v}</span><button class="nho" data-bam="go:${v}">Gỡ</button></div>`).join("")}</div>` : `<p style="text-align:center">Quét QR trên từng vỏ keg.</p>`}`; }
+    return `<div class="mq-the ${tong(s) === 14 ? "du" : "dang"}"><h4>Bia lager mẫu keg 30L</h4><div class="sl">Serial vỏ keg<span><b>${tong(s)}</b> / 14</span></div></div>
+      ${s.n.map(x => `<div class="mq-the ${x.da.length === x.can ? "du" : ""}"><h4>${x.ten}</h4>${x.ma[0] === "P" ? "" : `<p>${x.ma}</p>`}<div class="sl">Đã quét<span><b>${x.da.length}</b> / ${x.can}</span></div></div>`).join("")}`;
+  },
+  chan: s => s.i >= 0 ? `<button class="chinh" data-bam="lui">${s.n[s.i].da.length === s.n[s.i].can ? "Xong, quét chỗ khác" : "Tạm dừng"}</button>`
+    : `<button class="chinh" data-go="MU-INV-096" ${tong(s) === 14 ? "" : "disabled"}>${tong(s) === 14 ? "Xem phiếu để xác nhận" : "Còn thiếu " + (14 - tong(s)) + " serial"}</button>`,
+  viec: s => s.i >= 0 ? `<b>Quét serial ${s.n[s.i].ten.replace("Pallet", "vỏ keg trên pallet").replace("Lô", "vỏ keg của lô")}</b>Quét từng vỏ. Quét nhầm thì bấm Gỡ.`
+    : tong(s) === 14 ? "<b>Đã đủ serial</b>Số serial bằng số keg nhập kho. Mở phiếu trên máy tính để xác nhận." : "<b>Quét tem pallet</b>Quét tem pallet trước, sau đó quét các vỏ keg trên pallet đó. Keg của lô QC, lưu mẫu thì quét tem lô.",
+  nhom: s => s.i >= 0 ? s.n[s.i].da.length < s.n[s.i].can ? ["hang"] : [] : [...new Set(s.n.filter(x => x.da.length < x.can).map(x => x.ma[0] === "P" ? "pallet" : "hang"))].slice(0, 1),
+  them: s => ["pallet", "hang"],
+  ma(s) {
+    const x = s.n[s.i], da = s.n.flatMap(y => y.da), dau = x && chua(x)[0], lo = n => n.ma[0] !== "P";
+    return { phieu: [{ ma: "KSX/IN/00041", ten: "Phiếu nhập bia keg", mo: "Đã mở" }],
+      pallet: s.n.filter(n => !lo(n)).map(n => ({ ma: n.ma, ten: "Tem pallet", mo: `Đã quét ${n.da.length} / ${n.can} vỏ`, nghi: n.da.length >= n.can })),
+      hang: [...s.n.filter(lo).map(n => ({ ma: n.ma, ten: "Tem " + n.ten.replace("Lô", "lô"), mo: `Đã quét ${n.da.length} / ${n.can} vỏ`, nghi: !!x || n.da.length >= n.can })),
+        ...s.n.flatMap(n => n.vo.map(v => ({ ma: v, ten: "Vỏ keg 30L", mo: da.includes(v) ? "Đã quét" : "Trên " + n.ten.replace("Pallet", "pallet").replace("Lô", "lô"), nghi: n !== x || da.includes(v), nut: v === dau && chua(x).length > 2 ? [{ bam: "het", ten: "Quét liền " + chua(x).length + " vỏ" }] : [] }))),
+        { ma: "KEG000250", ten: "Vỏ keg 20L", mo: "Khác loại vỏ", sai: 1 }],
+      vitri: DL.vt09() };
+  },
+  quet(s, ma, m) {
+    const t = s.n.findIndex(x => x.ma === ma);
+    if (t >= 0) { s.i = t; return m.ok(s.n[t].ten); }
+    if (!/^KEG/.test(ma)) return m.loi("Mã " + ma + " không thuộc phiếu này");
+    if (s.i < 0) return m.loi("Quét tem pallet hoặc tem lô trước");
+    const cu = s.n.find(x => x.da.includes(ma)), x = s.n[s.i];
+    if (cu) return m.loi(ma + " đã quét ở " + cu.ten);
+    if (ma === "KEG000250") return m.loi(ma + " là vỏ 20L, sản phẩm này dùng vỏ 30L");
+    if (!s.n.some(y => y.vo.includes(ma))) return m.loi("Không tìm thấy vỏ keg " + ma);
+    if (x.da.length >= x.can) return m.loi(x.ten + " đã đủ " + x.can + " vỏ");
+    x.da.push(ma); m.ok(ma + (x.da.length === x.can ? ", đã đủ " + x.can + " vỏ" : ""));
+  },
+  bam(s, v, g, m) {
+    if (v === "lui") s.i = -1;
+    if (v === "go") { const x = s.n[s.i]; x.da = x.da.filter(k => k !== g); m.ok("Đã gỡ " + g); }
+    if (v === "het") { const x = s.n[s.i]; for (const k of chua(x)) if (x.da.length < x.can) x.da.push(k); m.ok("Đã đủ " + x.can + " vỏ"); }
+  }
+});
+</script>
+
+
+</body>
+</html>

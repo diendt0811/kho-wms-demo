@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-042 — Phiếu kiểm tra QC – kết quả của phiếu nhập</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.01 Nhập kho" active="7" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận hàng|go=MU-INV-039,Quét xếp pallet|go=MU-INV-040,Tem pallet|go=MU-INV-041,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Phiếu hoàn tất|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<o-screen id="MU-INV-042" view="List" model="Phiếu kiểm tra QC"
+          version="v4" date="29/12/2026" status="draft">
+  <o-navbar that="chat-luong" user="QC"></o-navbar>
+  <o-control-panel breadcrumb="Phiếu nhập kho|go=MU-INV-038,Phiếu kiểm tra QC" search="Phiếu nhập kho: KHY/IN/00012" pager="1-3 / 3" views="list|active"></o-control-panel>
+  <o-list model="Phiếu kiểm tra QC">{"columns": ["#", "Số phiếu", "Phiếu nhập kho", "Sản phẩm", "Số lô", "SL lô (kg)|num", "Người kiểm tra", "Ngày kết luận", "Kết luận", "Lý do"], "rows": [["", {"v": "IQC-0001", "w": "link"}, {"v": "KHY/IN/00012", "w": "link", "go": "MU-INV-038"}, "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", {"v": "2.000", "w": "num"}, "Nhân viên QC 1", "29/12/2026 13:40", {"v": "Đạt", "w": "badge:success"}, ""], ["", {"v": "IQC-0002", "w": "link"}, {"v": "KHY/IN/00012", "w": "link", "go": "MU-INV-038"}, "[33100000901] Malt Pilsner bao 25 kg", "ML2611B", {"v": "1.000", "w": "num"}, "Nhân viên QC 1", "29/12/2026 13:55", {"v": "Đạt", "w": "badge:success"}, ""], ["", {"v": "IQC-0003", "w": "link"}, {"v": "KHY/IN/00012", "w": "link", "go": "MU-INV-038"}, "[33200000902] Hoa bia viên Cascade 5 kg", "HB2610C", {"v": "180", "w": "num"}, "Nhân viên QC 1", "29/12/2026 14:05", {"v": "Đạt", "w": "badge:success"}, ""]]}</o-list>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.01.06", "Nhập lô không đạt vào khu hàng lỗi, chờ trả NCC"], ["INV.01.07", "Cất hàng vào ô kệ"]], "cn": [["CN-06", "Phiếu kiểm tra QC", "Chất lượng > Kiểm soát chất lượng > Phiếu kiểm tra QC", "Quality > Quality Control > QC Checks"]], "ai": "Bộ phận QC/QA", "tb": "Máy tính", "lam": ["QC lấy mẫu kiểm tra và ghi kết luận cho phiếu nhập kho.", "Đạt hoặc Chấp nhận: kho cất toàn bộ hàng của phiếu vào ô kệ, mặt sàn.", "Không đạt: kho đưa toàn bộ hàng của phiếu vào khu hàng lỗi KHY04."], "luu_y": ["Kết luận áp dụng cho cả phiếu nhập kho, không tách theo lô hay pallet.", "Màn này là kết quả của quy trình QC.01, kho chỉ xem.", "Trong bản demo, bấm nút Đạt hoặc Không đạt phía trên danh sách để xem thử hai trường hợp."], "loi": []}</o-ghi-chu>
+
+<script>
+DL.bang("o-list", null, DL.n01().nhan.map((n, i) => { const p = DL.SP[n.sp], d = DL.dat(n.lo); return ["", { v: "IQC-000" + (i + 1), w: "link" }, { v: "KHY/IN/00012", w: "link", go: "MU-INV-038" }, `[${p.ma}] ${p.ten}`, n.lo, { v: DL.so(n.sl), w: "num" }, "Nhân viên QC 1",
+  "29/12/2026 " + ["13:40", "13:55", "14:05"][i % 3], { v: d ? "Đạt" : "Không đạt", w: "badge:" + (d ? "success" : "danger") }, d ? "" : i ? "Theo kết luận của phiếu" : "Độ ẩm vượt tiêu chuẩn"]; }));
+(() => { const c = document.createElement("div"), d = DL.dat(); c.className = "tem-chu";
+  c.innerHTML = `<span>Bản demo, chọn kết quả QC của phiếu KHY/IN/00012:</span><button data-qc="1" aria-pressed="${d}">Đạt</button><button data-qc="0" aria-pressed="${!d}">Không đạt</button>`;
+  c.addEventListener("click", x => { const b = x.target.closest("[data-qc]"); if (b) { DL.ghi("inv01", { qc: +b.dataset.qc, cat: null }); location.reload(); } });
+  document.querySelector("o-list").before(c); })();
+document.querySelector("o-control-panel").setAttribute("pager", `1-${DL.n01().nhan.length} / ${DL.n01().nhan.length}`);
+</script>
+
+</body>
+</html>

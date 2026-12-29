@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-045 — Tồn theo vị trí sau nhập kho</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.01 Nhập kho" active="10" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận hàng|go=MU-INV-039,Quét xếp pallet|go=MU-INV-040,Tem pallet|go=MU-INV-041,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Phiếu hoàn tất|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<o-screen id="MU-INV-045" view="List" model="Tồn theo vị trí"
+          version="v4" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="KH"></o-navbar>
+  <o-control-panel breadcrumb="Tồn theo vị trí" search="Phiếu nhập: KHY/IN/00012,Nhóm theo: Khu vực" pager="1-4 / 4" views="list|active"></o-control-panel>
+  <o-list model="Tồn theo vị trí">{"columns": ["Vị trí", "Kiện", "Sản phẩm", "Số lô", "HSD", "Trạng thái lô", "SL tồn|num", "SL khả dụng|num", "Đơn vị"], "rows": [{"group": "KHY01 – Nguyên vật liệu (4)", "span": 6, "agg": [{"v": "3.180", "w": "num"}, {"v": "3.180", "w": "num"}, ""], "rows": [["A07-51-2", {"v": "P04149", "w": "link", "go": "MU-INV-046"}, "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", "30/11/2027", {"v": "Đạt", "w": "badge:success"}, {"v": "1.000", "w": "num"}, {"v": "1.000", "w": "num"}, "kg"], ["A07-51-2", {"v": "P04150", "w": "link", "go": "MU-INV-046"}, "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", "30/11/2027", {"v": "Đạt", "w": "badge:success"}, {"v": "1.000", "w": "num"}, {"v": "1.000", "w": "num"}, "kg"], ["A07-52-2", {"v": "P04151", "w": "link", "go": "MU-INV-046"}, "[33100000901] Malt Pilsner bao 25 kg", "ML2611B", "15/12/2027", {"v": "Đạt", "w": "badge:success"}, {"v": "1.000", "w": "num"}, {"v": "1.000", "w": "num"}, "kg"], ["A07-52-2", {"v": "P04151", "w": "link", "go": "MU-INV-046"}, "[33200000902] Hoa bia viên Cascade 5 kg", "HB2610C", "31/10/2028", {"v": "Đạt", "w": "badge:success"}, {"v": "180", "w": "num"}, {"v": "180", "w": "num"}, "kg"]]}]}</o-list>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.01.09", "Phiếu nhập kho Hoàn tất"]], "cn": [["CN-12", "Tồn theo vị trí", "Tồn kho > Báo cáo > Chuẩn hệ thống (Odoo 18) > Tồn theo vị trí", "Inventory > Reporting > Odoo Standard > Stock by Location"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Xem hàng vừa nhập đang ở ô kệ nào, pallet nào, lô nào.", "Bấm mã kiện để xem hàng trên pallet."], "luu_y": ["Lô không đạt vẫn có trong tồn kho nhưng số khả dụng bằng 0, sản xuất không lấy được."], "loi": []}</o-ghi-chu>
+
+<script>
+(() => { const d = DL.n01(), n = v => ({ v: DL.so(v), w: "num" }), nhom = [["KHY01 – Nguyên vật liệu", 1], ["KHY04 – Hàng lỗi", 0]].map(([ten, tot]) => {
+    const r = d.kien.filter(p => (d.cat[p.ma] !== "KHY04") == tot).flatMap(p => p.h.map(x => ({ x, p }))); if (!r.length) return null; const s = r.reduce((a, q) => a + q.x.sl, 0);
+    return { group: `${ten} (${r.length})`, span: 6, agg: [n(s), n(tot ? s : 0), ""], rows: r.map(({ x, p }) => [d.cat[p.ma], { v: p.ma, w: "link", go: "MU-INV-046" }, `[${x.sp}] ${x.ten}`, x.lo, x.hsd, tot ? { v: "Đạt", w: "badge:success" } : { v: "Không đạt, khóa", w: "badge:danger" }, n(x.sl), n(tot ? x.sl : 0), "kg"]) }; }).filter(Boolean);
+  DL.bang("o-list", null, nhom); const c = nhom.reduce((a, g) => a + g.rows.length, 0); document.querySelector("o-control-panel").setAttribute("pager", `1-${c} / ${c}`); })();
+</script>
+
+</body>
+</html>

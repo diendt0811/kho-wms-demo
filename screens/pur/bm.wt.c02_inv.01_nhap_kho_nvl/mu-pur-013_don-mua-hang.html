@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-PUR-013 — Đơn mua hàng đã xác nhận</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.01 Nhập kho" active="1" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận hàng|go=MU-INV-039,Quét xếp pallet|go=MU-INV-040,Tem pallet|go=MU-INV-041,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Phiếu hoàn tất|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<o-screen id="MU-PUR-013" view="Form" model="Đơn mua hàng"
+          version="v2" date="29/12/2026" status="draft">
+  <o-navbar that="mua-hang" user="MH"></o-navbar>
+  <o-control-panel breadcrumb="Đơn mua hàng,PO/26/12/00231" pager="1 / 12" primary="Mới"></o-control-panel>
+  <o-form model="Đơn mua hàng">
+    <o-statusbar buttons="Nhận sản phẩm|primary|go=MU-INV-038,Gửi đơn mua hàng qua email,Tạo hóa đơn,In PO,Hủy" steps="RFQ|done,RFQ đã gửi|done,Đơn mua hàng|active"></o-statusbar>
+    <o-sheet>
+      <o-smart>[{"icon":"⇄","count":"1","label":"Phiếu nhập kho","go":"MU-INV-038"}]</o-smart>
+      <o-title value="PO/26/12/00231" sub="Đơn mua hàng"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Nhà cung cấp" widget="many2one" required>Nhà cung cấp A</o-field>
+          <o-field label="Mã nhà cung cấp" widget="char">BG-1226</o-field>
+          <o-field label="Tiền tệ" widget="many2one">VND</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Ngày xác nhận" widget="datetime">26/12/2026 09:15</o-field>
+          <o-field label="Ngày nhận hàng dự kiến" widget="date">29/12/2026</o-field>
+          <o-field label="Giao hàng đến" widget="many2one">Kho Hưng Yên: Phiếu nhập kho</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Sản phẩm|active,Thông tin khác">
+        <o-lines model="Dòng đơn mua" readonly>{"columns": ["#", "Sản phẩm", "Ngày dự kiến", "Số lượng|num", "Đã nhận|num", "Đơn vị", "Đơn giá|num", "Thuế", "Thành tiền|num"], "rows": [["1", "[33100000901] Malt Pilsner bao 25 kg", "29/12/2026", "3.000", "0", "kg", "18.000", "GTGT 8%", "54.000.000"], ["2", "[33200000902] Hoa bia viên Cascade 5 kg", "29/12/2026", "200", "0", "kg", "450.000", "GTGT 8%", "90.000.000"]], "footer": ["", "Tổng chưa thuế", "", "", "", "", "", "", "144.000.000"]}</o-lines>
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": [{"avatar": "HT", "who": "Hệ thống", "when": "26/12/2026 09:15", "body": "Đơn mua hàng đã xác nhận. Phiếu nhập kho KHY/IN/00012 được tạo tự động.", "log": true}]}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.01.01", "Tạo phiếu nhập kho từ PO"], ["INV.01.04", "Làm việc với NCC khi số lượng không khớp"]], "cn": [["CN-01", "Đơn mua hàng", "Mua hàng > Đơn hàng > Đơn mua hàng", "Purchase > Orders > Purchase Orders"], ["CN-02", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"]], "ai": "Phòng Mua hàng", "tb": "Máy tính", "lam": ["Xác nhận đơn mua hàng. Hệ thống tự tạo phiếu nhập kho ở trạng thái Sẵn sàng.", "Bấm nút Phiếu nhập kho ở phía trên để mở phiếu."], "luu_y": ["Nhà cung cấp giao thừa và công ty đồng ý nhận thì sửa số lượng trên đơn mua hàng này.", "Giao thiếu thì không sửa đơn, phần thiếu được theo dõi trên phiếu nhập tạo thêm."], "loi": []}</o-ghi-chu>
+
+
+</body>
+</html>
