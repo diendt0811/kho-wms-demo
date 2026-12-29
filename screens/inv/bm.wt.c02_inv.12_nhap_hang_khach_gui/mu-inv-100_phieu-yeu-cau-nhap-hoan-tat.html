@@ -41,7 +41,7 @@
         </o-col>
       </o-group>
       <o-notebook tabs="Phí dịch vụ|active,Ghi chú">
-        <o-raw><p class="kt-chu">Số thực nhận từ phiếu nhập kho KHY/IN/00018</p><div class="kt-so"></div><p class="kt-chu">Phí dịch vụ</p></o-raw>
+        <o-raw><p class="kt-chu">Số thực nhận, cộng các phiếu nhập kho đã đóng lệnh</p><div class="kt-so"></div><p class="kt-chu">Phí dịch vụ</p></o-raw>
         <o-lines model="Dòng phí dịch vụ" readonly>{"columns": ["Mã phí", "Số lượng|num", "Đơn vị", "Đơn giá (đ)|num", "Lấy đơn giá ở", "Thành tiền (đ)|num"], "rows": [["NK01 – Nhập hàng từ 4 tấn", "4,35", "tấn", "45.000", "Hợp đồng", "195.750"], ["BX01 – Bốc xếp hàng nhập", "4,35", "tấn", "28.000", "Hợp đồng", "121.800"]]}</o-lines>
       </o-notebook>
     </o-sheet>
@@ -50,7 +50,7 @@
 </o-screen>
 <o-ghi-chu>{"buoc": [["INV.12.15", "Tăng tồn của khách, cập nhật phiếu yêu cầu"], ["INV.12.16", "Kiểm lại phí, hoàn tất phiếu yêu cầu nhập"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Xem bảng so sánh yêu cầu và thực nhận.", "Sửa số lượng ở dòng phí tô vàng theo số tấn thực nhận.", "Thêm phí phát sinh: quấn màng, dán tem, phụ thu ngoài giờ.", "Bấm Hoàn tất."], "luu_y": ["Còn phiếu nhập chưa đóng lệnh thì làm xong hoặc hủy phiếu đó rồi mới Hoàn tất.", "Hàng hỏng vẫn tính vào số thực nhận.", "Phiếu Hoàn tất thì không sửa được phí. Các dòng phí chờ lên bảng kê ở quy trình INV.14."], "loi": []}</o-ghi-chu>
 <script>
-OU.ready(() => KT.chotPhi("t12", { thuc: n => n.nhan, cot: "Thực nhận (thùng)", ma: ["NK01", "NK02", "NK03", "NK04", "BX01", "QM01", "DT01"], luc: "29/12/2026 15:30", luc0: "29/12/2026 15:10", log: "Phiếu nhập kho KHY/IN/00018 Hoàn tất, ghi số thực nhận về phiếu yêu cầu." }));
+OU.ready(() => KT.chotPhi("t12", { thuc: n => n.tat, cot: "Thực nhận (thùng)", ma: ["NK01", "NK02", "NK03", "NK04", "BX01", "QM01", "DT01"], luc: "29/12/2026 15:30", luc0: "29/12/2026 15:10", log: "Phiếu nhập kho KHY/IN/00018 Hoàn tất, ghi số thực nhận về phiếu yêu cầu." }));
 </script>
 
 </body>

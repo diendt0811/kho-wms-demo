@@ -52,7 +52,7 @@ MayQuet({
     return { phieu: s.so ? [{ ma: s.so, ten: "Phiếu Gửi mẫu", mo: "Kho QC quét để nhận" }] : "Chưa có. Bấm Tạo phiếu Gửi mẫu thì có số phiếu.",
       pallet: "Không dùng. Lô QC, lô lưu mẫu để riêng, không xếp pallet.",
       hang: [{ ma: SP, ten: "Mã sản phẩm", mo: "Bia lager mẫu keg 30L", nghi: !!s.sp }, ...s.l.map(x => ({ ma: x.ma, ten: "Tem " + x.ten.replace("Lô", "lô"), mo: "1 keg, Pending", nghi: !q || !!cho || !!x.vo })),
-        { ma: LO + "-SX", ten: "Tem lô sản xuất", mo: "12 keg, Pending", sai: 1 }, ...s.l.map(x => ({ ma: x.ke, ten: "Vỏ keg 30L", mo: "Vỏ của " + x.ten.replace("Lô", "lô"), nghi: x !== cho }))],
+        { ma: LO + "-SX", ten: "Tem lô sản xuất", mo: DL.dau09() + " keg, Pending", sai: 1 }, ...s.l.map(x => ({ ma: x.ke, ten: "Vỏ keg 30L", mo: "Vỏ của " + x.ten.replace("Lô", "lô"), nghi: x !== cho }))],
       vitri: "Không quét. Kho QC cất mẫu khi nhận." };
   },
   quet(s, ma, m) {

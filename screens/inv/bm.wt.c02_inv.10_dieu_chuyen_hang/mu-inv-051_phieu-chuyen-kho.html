@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-051 — Phiếu chuyển kho</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.10 Điều chuyển hàng" active="1" steps="Lập phiếu chuyển kho|go=MU-INV-051,In phiếu soạn hàng|go=MU-INV-053,Soạn và bốc hàng|go=MU-INV-052,Đóng lệnh chuyển đi|go=MU-INV-051,Nhận và cất hàng|go=MU-INV-054,Đóng lệnh nhận hàng|go=MU-INV-105,Tồn sau chuyển|go=MU-INV-104,Đổi vị trí trong kho|go=MU-INV-103"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-051" view="Form" model="Phiếu chuyển kho nội bộ"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
+  <o-control-panel breadcrumb="Nội bộ,KHY/INT/00021" pager="1 / 12" primary="Mới"></o-control-panel>
+  <o-raw><div class="in-chon"></div><div class="in-chon xk-tuyen"></div></o-raw>
+  <o-form model="Phiếu chuyển kho">
+    <o-statusbar buttons="Gửi phiếu|primary,Hủy" steps="Nháp|active,Sẵn sàng,Chờ đóng lệnh,Hoàn tất"></o-statusbar>
+    <o-sheet>
+      <o-title value="KHY/INT/00021" sub="Phiếu chuyển kho nội bộ"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Loại hoạt động" widget="many2one" required>Kho Hưng Yên: Chuyển đi Hà Nội</o-field>
+          <o-field label="Kho đi" widget="many2one">Kho Hưng Yên</o-field>
+          <o-field label="Kho đến" widget="many2one">Kho Hà Nội</o-field>
+          <o-field label="Phiếu trước" widget="many2one">Không có</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Ngày đã lên lịch" widget="datetime">30/12/2026 14:00</o-field>
+          <o-field label="Đi qua" widget="char">Kho đi đường, tuyến Hà Nội</o-field>
+          <o-field label="Phiếu nhận hàng" widget="many2one">Chưa tạo</o-field>
+          <o-field label="Phiếu cho phần còn lại" widget="many2one">Không có</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Hoạt động|active,Các tài sản mượn,Thông tin bổ sung,Ghi chú">
+        <o-raw><div class="kt-bao" hidden></div></o-raw>
+        <o-lines model="Hoạt động" readonly>{"columns": ["Sản phẩm", "Tồn có thể chuyển|num", "Số lượng chuyển|num", "Đơn vị"], "rows": [["[11100000903] Bia đen mẫu keg 30L", "18", "14", "keg"], ["[11100000904] Bia đen mẫu thùng 24 lon", "170", "40", "thùng"]]}</o-lines>
+        <o-raw><div class="xk-vo"></div></o-raw>
+
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": []}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.10.01", "Phát sinh nhu cầu chuyển hàng"], ["INV.10.03", "Lập phiếu chuyển kho"], ["INV.10.04", "Giữ hàng, chỉ ô kệ cần lấy"], ["INV.10.08", "Admin kho xuất đóng lệnh chuyển đi"], ["INV.10.09", "Chuyển tồn sang Kho đi đường, tạo phiếu nhận"]], "cn": [["CN-10", "Phiếu chuyển kho nội bộ", "Tồn kho > Nội bộ & sản xuất > Nội bộ", "Inventory > Internal & Manufacturing > Internal"], ["CN-11", "Phiếu kho nội bộ theo phân hệ", "Menu Phiếu kho nội bộ trong từng phân hệ", "Internal Transfers menu in each module"]], "ai": "Bộ phận lập phiếu; Admin kho xuất", "tb": "Máy tính", "lam": ["Chọn tuyến. Kho đi, kho đến, loại hoạt động tự điền.", "Nhập sản phẩm, số lượng rồi bấm Gửi phiếu.", "Hệ thống giữ hàng theo FIFO, ghi vị trí, pallet, lô cần lấy.", "Thủ kho soạn và bốc hàng xong thì phiếu sang Chờ đóng lệnh.", "Admin kho xuất đối chiếu rồi bấm Đóng lệnh. Tồn chuyển sang Kho đi đường, kho nhận có phiếu nhận hàng."], "luu_y": ["Đi Hà Nội, Đà Nẵng, Quảng Ninh qua Kho đi đường: đóng lệnh ở cả hai đầu.", "Kho sản xuất và Kho Hưng Yên chuyển thẳng: chỉ đóng lệnh một lần ở kho nhận.", "Chuyển được nhiều lần. Phần chưa chuyển nằm ở phiếu mới.", "Đổi vị trí trong cùng kho không cần phiếu này, thủ kho làm trên máy quét.", "Không sinh bút toán."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, x = document.querySelector("o-lines"), TT = { t10h: ["Nháp", "Sẵn sàng", "Chờ đóng lệnh", "Hoàn tất"], t10t: ["Nháp", "Sẵn sàng", "Chờ nhận", "Chờ đóng lệnh", "Hoàn tất"] };
+  let k, dong; const nay = () => { const s = K.s(k); return k === "t10h" ? s.dl ? 3 : s.di ? 2 : s.gui ? 1 : 0 : s.xong ? 4 : s.xn ? 3 : s.sx ? 2 : s.gui ? 1 : 0; };
+  const ton = (n, sp) => XK.cong(n.ton.filter(p => p.sp === sp && !p.khoa), p => p.sl);
+  const xem = d => K.xemO(TT[k], d, i => {
+    const n = XK.n(k), T = XK.TUYEN[k], qua = k === "t10h", soan = i > 1, xong = i === TT[k].length - 1, con = soan && n.con.length > 0, lai = XK.lamLai(k, "MU-INV-051");
+    XK.dauPhieu(n.so, "Nội bộ", n.lan > 1 ? XK.ma(k, n.lan - 1) : "", con ? n.soMoi : ""); K.lai(document.querySelector("o-luong"), { active: soan ? 4 : 1 });
+    K.dat("Loại hoạt động", T.loai); K.dat("Kho đi", T.di); K.dat("Kho đến", T.den); K.dat("Đi qua", qua ? "Kho đi đường, tuyến Hà Nội" : "Chuyển thẳng"); K.dat("Phiếu nhận hàng", qua ? i > 2 ? n.soNhan : "Chưa tạo" : "Nhận trên chính phiếu này");
+    K.tt(TT[k], TT[k][i], i ? i === 1 ? "In phiếu soạn hàng|primary|go=MU-INV-053,Hủy" : qua && i === 2 ? "Đóng lệnh|primary,In phiếu chuyển kho|go=MU-INV-053" : "In phiếu chuyển kho|go=MU-INV-053" : "Gửi phiếu|primary,Hủy"); XK.bangVo(soan ? n.lay : []);
+    if (!i) { dong = n.dong.map(q => ({ ...q })); K.bang(x, ["Sản phẩm", "Tồn có thể chuyển|num", "Số lượng chuyển|num", "Đơn vị"], dong.map((q, j) => [XK.ten(q.sp), XK.so(ton(n, q.sp)), K.o("sl", XK.so(q.sl), j, 90, "Số lượng"), XK.SP[q.sp].dv])); } else XK.bangLay(x, n, soan);
+    x.onchange = q => { const t = q.target, v = XK.doi(t.value), j = t.dataset.i; if (j == null) return; if (!(v > 0 && Number.isInteger(v))) { t.value = XK.so(dong[j].sl); return OPROTO.toast("Số lượng phải lớn hơn 0"); } if (v > ton(n, dong[j].sp)) { t.value = XK.so(dong[j].sl); return OPROTO.toast(`Tồn chỉ còn ${XK.dv(ton(n, dong[j].sp), dong[j].sp)}`); } dong[j].sl = v; t.value = XK.so(v); };
+    K.bao(i ? "" : qua ? "Tuyến này qua Kho đi đường: kho xuất đóng lệnh chuyển đi, kho nhận đóng lệnh nhận hàng." : "Tuyến này chuyển thẳng: kho nhận kiểm đếm và đóng lệnh một lần.", "xanh");
+    K.ky([...(xong && qua ? [["Hệ thống", "30/12/2026 14:20", `Chuyển tồn sang Kho đi đường. Tạo phiếu nhận ${n.soNhan} cho Kho Hà Nội.`], ["Admin kho xuất", "30/12/2026 14:20", "Đóng lệnh chuyển đi: Chờ đóng lệnh → Hoàn tất."]] : xong ? [["Admin kho nhận", "30/12/2026 15:10", "Đóng lệnh: Chờ đóng lệnh → Hoàn tất. Giảm tồn Kho sản xuất, tăng tồn Kho Hưng Yên."]] : []), ...(!qua && i > 2 ? [["Thủ kho nhận", "30/12/2026 15:00", "Đã kiểm đếm, cất hàng: Chờ nhận → Chờ đóng lệnh."]] : []), ...(soan ? [["Thủ kho xuất", "30/12/2026 14:00", (qua ? "Đã bốc hàng lên xe, chờ admin kho xuất đóng lệnh." : "Đã soạn hàng, giao cho kho nhận.") + (con ? ` Tạo phiếu ${n.soMoi} cho ${XK.chu(n.con)} còn lại.` : "")]] : []), ...(i ? [["Hệ thống", "30/12/2026 13:05", "Đã giữ hàng theo FIFO, pallet lẻ trước."]] : [])]);
+    if (!i) K.viec("<b>Lập phiếu chuyển kho</b>Chọn tuyến, sửa số lượng nếu cần, rồi bấm Gửi phiếu.", [["Đổi vị trí trong cùng kho", "MU-INV-103"]]);
+    else if (i === 1) K.viec(n.lan > 1 ? `<b>Phiếu chuyển lần ${n.lan}</b>Còn phải chuyển ${XK.chu(n.dong)}.` : "<b>Phiếu Sẵn sàng, đã giữ hàng</b>Thủ kho mở phiếu trên máy quét. Cần cầm phiếu giấy thì in phiếu soạn hàng.", [["Quét soạn hàng", "MU-INV-052"], ["In phiếu soạn hàng", "MU-INV-053"], lai]);
+    else if (qua && i === 2) K.viec("<b>Admin kho xuất đóng lệnh chuyển đi</b>Đối chiếu số lượng, lô với hàng trên xe, rồi bấm Đóng lệnh trên phiếu.");
+    else if (qua) K.viec("<b>Hàng đang ở Kho đi đường</b>" + (con ? `Còn ${XK.chu(n.con)} ở phiếu ${n.soMoi}. ` : "") + `Kho Hà Nội nhận hàng theo phiếu ${n.soNhan}.`, [["Kho nhận quét nhận hàng", "MU-INV-054"], ["Xem tồn", "MU-INV-104"], lai]);
+    else if (i === 2) K.viec("<b>Chờ kho nhận</b>Kho Hưng Yên quét pallet để nhận, cất hàng." + (con ? ` Còn ${XK.chu(n.con)} ở phiếu ${n.soMoi}.` : ""), [["Kho nhận quét nhận hàng", "MU-INV-054"], lai]);
+    else if (!xong) K.viec("<b>Chờ admin kho nhận đóng lệnh</b>Tuyến chuyển thẳng đóng lệnh ở kho nhận.", [["Mở phiếu nhận hàng", "MU-INV-105"]]);
+    else K.viec("<b>Đã chuyển xong</b>Tồn hai kho đã cập nhật.", [["Xem tồn", "MU-INV-104"], ["Mở phiếu nhận hàng", "MU-INV-105"], lai]);
+  });
+  const C = document.querySelector(".xk-tuyen"), tuyen = m => { k = m; C.innerHTML = "<span>Tuyến:</span>" + Object.entries(XK.TUYEN).map(([q, t]) => `<button class="${q === k ? "on" : ""}" data-t="${q}">${t.ten}</button>`).join(""); xem(nay()); };
+  C.onclick = q => { const t = q.target.dataset.t; if (t) { K.ghi("t10", { tuyen: t === "t10t" ? "t" : "h" }); tuyen(t); } }; tuyen(XK.tuyen());
+  K.nut({ "Gửi phiếu": () => { K.ghi(k, { dong, gui: 1 }); xem(1); }, "Đóng lệnh": () => { const n = XK.n(k); K.ghi(k, { gui: 1, sx: 1, di: 1, dl: 1, lay: n.lay, doi: n.doi }); xem(3); }, "Hủy": () => OPROTO.toast("Hủy phiếu thì hàng đang giữ được trả về tồn. Bản demo không chạy bước này") });
+});
+</script>
+
+</body>
+</html>

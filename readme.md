@@ -41,6 +41,27 @@ Giao diện quản lý kho theo vị trí, pallet, lô trên web và máy quét,
 | MU-INV-097 | [Phiếu nhập thành phẩm – Hoàn tất, lô Pending](screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-097_phieu-nhap-thanh-pham-hoan-tat.html) |
 | MU-INV-050 | [Máy quét – gửi lô QC, lô lưu mẫu sang Kho QC](screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-050_may-quet-gui-mau-kho-qc.html) |
 
+### INV.05 Xuất kho bán hàng (INV)
+
+| Mã | Màn hình |
+|---|---|
+| MU-INV-055 | [Phiếu xuất kho bán hàng](screens/inv/bm.wt.c02_inv.05_xuat_kho_ban_hang/mu-inv-055_phieu-xuat-kho-ban-hang.html) |
+| MU-INV-056 | [Phiếu soạn hàng, phiếu xuất kho (mẫu in)](screens/inv/bm.wt.c02_inv.05_xuat_kho_ban_hang/mu-inv-056_phieu-soan-hang-phieu-xuat-kho.html) |
+| MU-INV-057 | [Máy quét – soạn hàng xuất bán](screens/inv/bm.wt.c02_inv.05_xuat_kho_ban_hang/mu-inv-057_may-quet-soan-hang-xuat-ban.html) |
+| MU-INV-058 | [Tồn theo vị trí – trước và sau xuất bán](screens/inv/bm.wt.c02_inv.05_xuat_kho_ban_hang/mu-inv-058_ton-sau-xuat-ban.html) |
+
+### INV.10 Điều chuyển hàng (INV)
+
+| Mã | Màn hình |
+|---|---|
+| MU-INV-051 | [Phiếu chuyển kho](screens/inv/bm.wt.c02_inv.10_dieu_chuyen_hang/mu-inv-051_phieu-chuyen-kho.html) |
+| MU-INV-053 | [Phiếu soạn hàng, phiếu chuyển kho (mẫu in)](screens/inv/bm.wt.c02_inv.10_dieu_chuyen_hang/mu-inv-053_phieu-soan-hang-phieu-chuyen-kho.html) |
+| MU-INV-052 | [Máy quét – soạn hàng, bốc hàng chuyển kho](screens/inv/bm.wt.c02_inv.10_dieu_chuyen_hang/mu-inv-052_may-quet-soan-hang-chuyen-kho.html) |
+| MU-INV-054 | [Máy quét – kho nhận kiểm đếm, cất hàng](screens/inv/bm.wt.c02_inv.10_dieu_chuyen_hang/mu-inv-054_may-quet-nhan-hang-chuyen-kho.html) |
+| MU-INV-105 | [Phiếu nhận hàng chuyển kho](screens/inv/bm.wt.c02_inv.10_dieu_chuyen_hang/mu-inv-105_phieu-nhan-hang-chuyen-kho.html) |
+| MU-INV-104 | [Tồn theo vị trí – trước và sau chuyển kho](screens/inv/bm.wt.c02_inv.10_dieu_chuyen_hang/mu-inv-104_ton-sau-chuyen-kho.html) |
+| MU-INV-103 | [Máy quét – thủ kho đổi vị trí trong kho](screens/inv/bm.wt.c02_inv.10_dieu_chuyen_hang/mu-inv-103_may-quet-doi-vi-tri.html) |
+
 ### INV.12 Nhập hàng khách gửi (INV)
 
 | Mã | Màn hình |

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-103 — Máy quét – thủ kho đổi vị trí trong kho</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.10 Điều chuyển hàng" active="8" steps="Lập phiếu chuyển kho|go=MU-INV-051,In phiếu soạn hàng|go=MU-INV-053,Soạn và bốc hàng|go=MU-INV-052,Đóng lệnh chuyển đi|go=MU-INV-051,Nhận và cất hàng|go=MU-INV-054,Đóng lệnh nhận hàng|go=MU-INV-105,Tồn sau chuyển|go=MU-INV-104,Đổi vị trí trong kho|go=MU-INV-103"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-103" view="Mobile" model="Đổi vị trí trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.10.02", "Thủ kho tự đổi vị trí trong cùng kho"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"]], "ai": "Thủ kho", "tb": "Máy quét", "lam": ["Mở chức năng đổi vị trí, quét vị trí đang để hàng.", "Quét pallet.", "Chuyển cả pallet: chọn khu vực mới. Giá kệ thì quét vị trí trống. Mặt sàn thì quét vị trí, rồi quét lại pallet. Chỉ chuyển một phần: quét lô, nhập số lượng, quét pallet nhận, rồi chọn khu vực.", "Bấm Xác nhận. Tồn đổi ngay."], "luu_y": ["Thủ kho tự làm, admin kho không phải lập phiếu và không đóng lệnh.", "Ví dụ pallet malt ở tầng 7 đưa xuống tầng 1.", "Sang kho khác thì phải lập phiếu chuyển kho."], "loi": [["Vị trí đã có pallet", "Giá kệ mỗi vị trí một pallet. Quét vị trí trống khác."], ["Vị trí thuộc kho khác", "Lập phiếu chuyển kho."], ["Chỉ dồn hàng cùng lô", "Quét pallet cùng lô hoặc pallet trống."], ["Vị trí không thuộc khu đang chọn", "Quét lại vị trí, hoặc bấm Đổi khu vực."]]}</o-ghi-chu>
+<script>
+DoiViTri();
+OU.ready(() => KT.viec("<b>Đổi vị trí trong cùng kho</b>Ví dụ đưa pallet P04131 từ A07-65-7 (tầng 7) xuống A07-65-1 (tầng 1).", KT.s("t10v").p ? [XK.lamLai("t10v", "MU-INV-103")] : []));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-054 — Máy quét – kho nhận kiểm đếm, cất hàng</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.10 Điều chuyển hàng" active="5" steps="Lập phiếu chuyển kho|go=MU-INV-051,In phiếu soạn hàng|go=MU-INV-053,Soạn và bốc hàng|go=MU-INV-052,Đóng lệnh chuyển đi|go=MU-INV-051,Nhận và cất hàng|go=MU-INV-054,Đóng lệnh nhận hàng|go=MU-INV-105,Tồn sau chuyển|go=MU-INV-104,Đổi vị trí trong kho|go=MU-INV-103"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-054" view="Mobile" model="Phiếu nhận hàng trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.10.10", "Nhận hàng, kiểm đếm"], ["INV.10.12", "Cất hàng"], ["INV.10.13", "Xác nhận phiếu nhận hàng"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-04", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"], ["CN-05", "Quy tắc lưu kho", "Tồn kho > Cài đặt > Lưu kho & cung ứng > Quy tắc lưu kho", "Inventory > Settings > Storage & Replenishment > Putaway Rules"], ["CN-09", "Tab Các tài sản mượn trên phiếu kho", "Mở từ phiếu chuyển kho, phiếu xuất kho", "Borrowed Assets tab on the transfer"], ["CN-14", "Quản lý serial vỏ keg theo pallet", "Dùng trong ứng dụng Mã vạch và trên phiếu chuyển kho, phiếu xuất kho", "Keg serials by package"]], "ai": "Thủ kho kho nhận", "tb": "Máy quét", "lam": ["Quét số phiếu nhận hàng.", "Hàng còn nguyên trên pallet: quét pallet. Bia keg rời: quét serial từng vỏ. Thùng, lon: quét số lô, nhập số lượng.", "Thiếu so với phiếu thì bấm Đếm xong, báo thiếu. Admin kho xuất xử lý rồi mới cất hàng.", "Cất hàng ở Kho Hưng Yên: chọn khu vực. Giá kệ quét pallet, rồi quét vị trí. Mặt sàn quét vị trí, rồi quét từng pallet. Kho Hà Nội quét mã khu Thành phẩm.", "Kiểm tra lại, bấm Xác nhận."], "luu_y": ["Kho Hà Nội, Đà Nẵng, Quảng Ninh không chia ô kệ, không theo dõi pallet, chỉ có khu Thành phẩm và khu CCDC.", "Bia keg để mặt sàn, một vị trí nhiều pallet. Giá kệ mỗi vị trí một pallet.", "Thủ kho xác nhận thì tồn chưa tăng."], "loi": [["Kho xuất chưa đóng lệnh chuyển đi", "Nhờ admin kho xuất đóng lệnh, sau đó mới nhận được."], ["Nhiều hơn phiếu", "Đếm lại. Nếu đúng là thừa thì báo kho xuất, không nhận vượt."], ["Đang chờ admin kho xuất xử lý chênh lệch", "Kho xuất xử lý trên phiếu xong thì quét lại số phiếu."], ["Bia keg để ở mặt sàn", "Quét vị trí mặt sàn, ví dụ G05, G06."], ["Quét sai thứ tự", "Giá kệ quét pallet trước, rồi vị trí. Mặt sàn quét vị trí trước, rồi pallet."], ["Vị trí không thuộc khu đang chọn", "Quét lại vị trí, hoặc bấm Đổi khu vực."]]}</o-ghi-chu>
+<script>
+NhanChuyen();
+OU.ready(() => KT.viec(`<b>Tuyến ${XK.TUYEN[XK.tuyen()].ten}</b>Thủ kho kho nhận làm bước này. Muốn xem tuyến khác thì đổi ở phiếu chuyển kho.`, [["Đổi tuyến", "MU-INV-051"]]));
+</script>
+
+</body>
+</html>

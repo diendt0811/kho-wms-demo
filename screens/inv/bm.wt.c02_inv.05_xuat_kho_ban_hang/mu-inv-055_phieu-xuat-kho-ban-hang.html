@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-055 — Phiếu xuất kho bán hàng</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.05 Xuất kho bán hàng" active="1" steps="Phiếu xuất kho|go=MU-INV-055,In phiếu soạn hàng|go=MU-INV-056,Quét soạn hàng|go=MU-INV-057,In phiếu xuất kho|go=MU-INV-056,Giao hàng và đóng lệnh|go=MU-INV-055,Tồn sau xuất|go=MU-INV-058"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-055" view="Form" model="Phiếu xuất kho bán hàng"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
+  <o-control-panel breadcrumb="Phiếu xuất kho bán hàng,KHY/OUT/00041" pager="1 / 12" primary="Mới"></o-control-panel>
+  <o-raw><div class="in-chon"></div></o-raw>
+  <o-form model="Phiếu xuất kho">
+    <o-statusbar buttons="In phiếu soạn hàng|primary|go=MU-INV-056,Chọn lại lô,Hủy" steps="Nháp|done,Sẵn sàng|active,Chờ xuất,Hoàn tất"></o-statusbar>
+    <o-sheet>
+      <o-smart>[{"icon": "📄", "count": "1", "label": "Đơn bán hàng"}]</o-smart>
+      <o-title value="KHY/OUT/00041" sub="Phiếu xuất kho bán hàng"></o-title>
+      <o-group>
+        <o-col>
+          <o-field label="Địa chỉ giao hàng" widget="many2one">Đại lý mẫu 1</o-field>
+          <o-field label="Loại hoạt động" widget="many2one" required>Kho Hưng Yên: Phiếu xuất kho bán hàng</o-field>
+          <o-field label="Phiếu trước" widget="many2one">Không có</o-field>
+        </o-col>
+        <o-col>
+          <o-field label="Ngày đã lên lịch" widget="datetime">30/12/2026 10:00</o-field>
+          <o-field label="Chứng từ gốc" widget="char">S00412</o-field>
+          <o-field label="Phiếu cho phần còn lại" widget="many2one">Không có</o-field>
+        </o-col>
+      </o-group>
+      <o-notebook tabs="Hoạt động chi tiết|active,Các tài sản mượn,Thông tin bổ sung,Ghi chú">
+        <o-raw><div class="kt-bao" hidden></div></o-raw>
+        <o-lines model="Hoạt động chi tiết" readonly>{"columns": ["Vị trí", "Kiện", "Sản phẩm", "Số lô", "HSD", "Cách lấy", "Giữ|num", "Đã lấy|num", "Đơn vị"], "rows": [["G05", "P04101", "[11100000901] Bia lager mẫu keg 30L", "11100000901-151226-130627", "13/06/2027", "Pallet lẻ, lấy hết", "3", "0", "keg"]]}</o-lines>
+        <o-raw><div class="xk-vo"></div></o-raw>
+
+      </o-notebook>
+    </o-sheet>
+    <o-chatter>{"followers": 2, "messages": []}</o-chatter>
+  </o-form>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.05.01", "Tạo phiếu xuất kho từ đơn bán hàng"], ["INV.05.02", "Giữ hàng, chỉ vị trí, pallet, lô cần lấy"], ["INV.05.03", "In phiếu soạn hàng, giao thủ kho"], ["INV.05.12", "Xếp hàng lên xe, giao hàng, ký phiếu xuất kho"], ["INV.05.13", "Admin kho xác nhận, đóng lệnh xuất kho"], ["INV.05.14", "Phiếu xuất kho Hoàn tất"]], "cn": [["CN-13", "Phiếu xuất kho bán hàng", "Tồn kho > Xuất kho > Phiếu xuất kho bán hàng", "Inventory > Deliveries > Sales Deliveries"], ["CN-09", "Tab Các tài sản mượn trên phiếu kho", "Mở từ phiếu chuyển kho, phiếu xuất kho", "Borrowed Assets tab on the transfer"]], "ai": "Hệ thống; Admin kho", "tb": "Máy tính", "lam": ["Đơn bán hàng được duyệt thì hệ thống tạo phiếu xuất kho và giữ hàng theo FIFO.", "Admin kho kiểm tra phiếu, in phiếu soạn hàng giao cho thủ kho.", "Thủ kho quét soạn hàng xong thì phiếu sang Chờ xuất. Admin kho in phiếu xuất kho.", "Xếp hàng lên xe, giao hàng, người giao và người nhận ký phiếu xuất kho.", "Admin kho đối chiếu phiếu đã ký, bấm Đóng lệnh. Lúc này mới trừ tồn."], "luu_y": ["Trong cùng một lô, giữ pallet lẻ trước, pallet tròn sau. Lô chưa có kết quả QC thì bỏ qua.", "Muốn xuất lô gần hết hạn trước thì bấm Chọn lại lô, trước khi in phiếu soạn hàng.", "Chờ xuất: hàng đã lấy xuống nhưng tồn chưa trừ.", "Xuất được nhiều lần. Phần còn lại nằm ở phiếu mới, đóng lệnh phiếu này không cần chờ phiếu sau. Khách không lấy nữa thì hủy phiếu mới.", "Hóa đơn lập theo số lượng thực xuất."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, x = document.querySelector("o-lines"), B = ["Nháp", "Sẵn sàng", "Chờ xuất", "Hoàn tất"], LL = "11100000902-181226-151127";
+  const xem = d => K.xemO(B.slice(1), d, k => {
+    const n = XK.n("t05"), con = k > 0 && n.con.length > 0, thieu = !k && n.dong.some(q => XK.cong(n.giu.filter(l => l.sp === q.sp), l => l.sl) < q.sl), lo2 = n.ton.some(p => p.lo === LL) && n.dong.some(q => q.sp === "T1");
+    K.tt(B, B[k + 1], ["In phiếu soạn hàng|primary|go=MU-INV-056,Chọn lại lô,Hủy", "Đóng lệnh|primary,In phiếu xuất kho|go=MU-INV-056,Hủy", "In phiếu xuất kho|go=MU-INV-056,Trả hàng"][k]); K.lai(document.querySelector("o-luong"), { active: k ? 5 : 1 });
+    XK.dauPhieu(n.so, "Phiếu xuất kho bán hàng", n.lan > 1 ? XK.ma("t05", n.lan - 1) : "", con ? n.soMoi : ""); XK.bangLay(x, n, k > 0); XK.bangVo(k ? n.lay : []);
+    K.bao(k ? "" : thieu ? "Tồn không đủ cho cả phiếu. Hệ thống giữ số đang có, phần thiếu xuất ở phiếu sau." : n.uu ? `Admin kho đã chọn xuất lô ${LL} trước.` : lo2 ? `Hệ thống giữ theo nhập trước xuất trước. Lô 11100000902-051226-051227 nhập trước nhưng chưa có kết quả QC nên bỏ qua.` : "", thieu ? "vang" : "xanh");
+    K.ky([...(k > 1 ? [["Hệ thống", "30/12/2026 11:40", "Giảm tồn theo vị trí, pallet, lô. Ghi giá vốn theo số thực xuất. Ghi vỏ keg sang tài sản khách đang giữ."], ["Admin kho", "30/12/2026 11:40", "Đã nhận phiếu xuất kho có chữ ký. Đóng lệnh: Chờ xuất → Hoàn tất."]] : []), ...(k ? [["Thủ kho", "30/12/2026 09:30", "Soạn hàng xong: Sẵn sàng → Chờ xuất, chưa trừ tồn." + (con ? ` Tạo phiếu ${n.soMoi} cho ${XK.chu(n.con)} còn lại.` : "")]] : []), ["Hệ thống", "30/12/2026 08:15", n.lan > 1 ? `Tạo cho phần còn lại của phiếu ${XK.ma("t05", n.lan - 1)}. Đã giữ hàng.` : "Tạo từ đơn bán hàng S00412 đã duyệt. Đã giữ hàng."]]);
+    const lai = XK.lamLai("t05", "MU-INV-055");
+    if (k > 1) K.viec("<b>Đã đóng lệnh, tồn đã trừ</b>" + (con ? `Còn ${XK.chu(n.con)} ở phiếu ${n.soMoi}. Có hàng thì xuất tiếp, khách không lấy nữa thì hủy phiếu mới.` : "Kế toán lập hóa đơn theo số thực xuất."), [...(con ? [["Xuất tiếp phiếu " + n.soMoi, () => { XK.tiep("t05"); K.go("MU-INV-055"); }], ["Hủy phiếu " + n.soMoi, () => K.hoi("Hủy phiếu " + n.soMoi, `Khách không lấy ${XK.chu(n.con)} còn lại. Hàng đang giữ cho phiếu này được trả về tồn.`, [["Hủy phiếu", () => K.viec(`<b>Đã hủy phiếu ${n.soMoi}</b>Đơn bán hàng dừng ở số đã giao.`, [["Xem tồn", "MU-INV-058"], lai])], ["Đóng"]])]] : []), ["Xem tồn", "MU-INV-058"], lai]);
+    else if (k) K.viec("<b>In phiếu xuất kho, giao hàng, nhận phiếu đã ký rồi Đóng lệnh</b>Hàng đang ở khu chờ xuất, tồn chưa trừ.", [["In phiếu xuất kho", "MU-INV-056"]]);
+    else K.viec(n.lan > 1 ? `<b>Phiếu xuất lần ${n.lan}</b>Còn phải xuất ${XK.chu(n.dong)}. Làm như phiếu trước.` : "<b>Admin kho in phiếu soạn hàng, giao cho thủ kho</b>Đơn đặt 15 keg và 50 thùng. Phiếu chỉ sẵn vị trí, pallet, lô cần lấy.", [["In phiếu soạn hàng", "MU-INV-056"], ["Quét soạn hàng", "MU-INV-057"], ...(n.lan > 1 ? [lai] : [])]);
+  });
+  const c = K.s("t05"); xem(c.xong ? 2 : c.cx ? 1 : 0);
+  K.nut({ "Đóng lệnh": () => { const n = XK.n("t05"); K.ghi("t05", { lay: n.lay, doi: n.doi, cx: 1, xong: 1 }); xem(2); },
+    "Chọn lại lô": () => K.hoi("Chọn lại lô cho Bia lager mẫu thùng 24 lon", `<p>Theo FIFO hệ thống giữ lô 11100000902-101226-101227, HSD 10/12/2027.</p><p>Lô ${LL} nhập sau nhưng hết hạn sớm hơn: HSD 15/11/2027.</p>`, [["Xuất lô hết hạn trước", () => { K.ghi("t05", { uu: { T1: LL }, lay: 0, doi: 0, cx: 0, xong: 0 }); xem(0); }], ["Giữ theo FIFO", () => { K.ghi("t05", { uu: 0, lay: 0, doi: 0, cx: 0, xong: 0 }); xem(0); }], ["Đóng"]]),
+    "Hủy": () => OPROTO.toast("Hủy phiếu thì hàng đang giữ được trả về tồn. Bản demo không chạy bước này") });
+});
+</script>
+
+</body>
+</html>

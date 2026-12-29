@@ -80,3 +80,8 @@ o-may-quet button:focus-visible,o-may-quet input:focus-visible{outline:3px solid
 .tem-chu button[aria-pressed="true"]{background:#714b67;border-color:#714b67;color:#fff}
 .chi-in{display:none}
 @media print{body.dang-in-tem>*:not(.chi-in){display:none!important}body.dang-in-tem .chi-in{display:block!important}.chi-in section{border:0!important;width:148mm;height:104mm;break-after:page}.chi-in section:last-child{break-after:auto}}
+/* Chọn khu vực trước khi để pallet (o-cat-hang) */
+.mq-dem{margin:0 0 10px;font-size:14px}.mq-dich.nho b{font-size:24px}
+.mq-khu{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;margin-bottom:10px;padding:14px 16px;border:2px solid #017e84;border-radius:8px;background:#fff;text-align:left;font-size:14px;color:#4b5563}
+.mq-khu svg{flex:none;width:76px;color:#017e84}.mq-khu span{flex:1}.mq-khu span b{display:block;font-size:20px;color:#1f2937}.mq-khu em{display:inline-block;margin-left:10px;vertical-align:middle;font-style:normal;font-weight:600;font-size:13px;background:#017e84;color:#fff;border-radius:4px;padding:1px 9px}
+.mq-khu:active{background:#e0f1f2}.mq-khu:disabled{border:1px dashed #9ca3af;background:#f4f5f7;cursor:not-allowed}.mq-khu:disabled svg{color:#9ca3af}

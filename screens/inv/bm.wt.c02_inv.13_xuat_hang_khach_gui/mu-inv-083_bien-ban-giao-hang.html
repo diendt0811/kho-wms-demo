@@ -26,10 +26,11 @@
 </o-screen>
 <o-ghi-chu>{"buoc": [["INV.13.09", "In phiếu soạn hàng"], ["INV.13.16", "In biên bản giao hàng, giao hàng cho khách"]], "cn": [["CN-17", "Phiếu xuất kho", "Tồn kho > Xuất kho", "Inventory > Deliveries"]], "ai": "Admin kho", "tb": "Máy tính, máy in A4", "lam": ["Trước khi soạn: in phiếu soạn hàng giao cho thủ kho. Phiếu có mã vạch, vị trí, pallet, lô, số cần lấy, số còn lại trên pallet.", "Phiếu ở Chờ xuất: in biên bản giao hàng 2 bản.", "Giao hàng, hai bên kiểm đếm và ký. Thủ kho xác nhận trên máy quét."], "luu_y": ["Biên bản giao hàng ghi số thực giao, không có đơn giá.", "Phiếu soạn hàng xếp pallet lẻ lên trước. Cột Cất lại vào để ghi tay khi máy quét hỏng."], "loi": []}</o-ghi-chu>
 <script>
+KT.doiSo("t13");
 OU.ready(() => {
-  const K = KT, n = K.n13(), TON = K.ton(1), C = document.querySelector(".in-chon"), T = document.querySelector(".to-in"), B = ["Phiếu soạn hàng", "Biên bản giao hàng"], lay = Object.values(n.lay.filter(l => l.da > 0).reduce((g, l) => { const k = l.sp + l.lo; g[k] = { ...l, da: l.da + (g[k] ? g[k].da : 0) }; return g; }, {}));
+  const K = KT, n = K.n13(), TON = K.ton13(), C = document.querySelector(".in-chon"), T = document.querySelector(".to-in"), B = ["Phiếu soạn hàng", "Biên bản giao hàng"], lay = Object.values(n.lay.filter(l => l.da > 0).reduce((g, l) => { const k = l.sp + l.lo; g[k] = { ...l, da: l.da + (g[k] ? g[k].da : 0) }; return g; }, {}));
   const bang = (cot, dong) => `<table><thead><tr>${cot.map(c => `<th>${c.replace("|num", "")}</th>`).join("")}</tr></thead><tbody>${dong.map(d => `<tr>${d.map((v, i) => `<td class="${/num/.test(cot[i]) ? "n" : ""}">${K.e(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-  const dau = t => `<div class="dau2"><div><b>CÔNG TY MẪU</b><br>Kho Hưng Yên</div><div>${maVach("KHY/OUT/00032", 42)}<small>KHY/OUT/00032</small></div></div><h1>${t}</h1><p style="text-align:center"><i>Ngày 30 tháng 12 năm 2026</i></p>`;
+  const dau = t => `<div class="dau2"><div><b>CÔNG TY MẪU</b><br>Kho Hưng Yên</div><div>${maVach(KT.so13(), 42)}<small>${KT.so13()}</small></div></div><h1>${t}</h1><p style="text-align:center"><i>Ngày 30 tháng 12 năm 2026</i></p>`;
   const ky = a => `<div class="kyten">${a.map(t => `<div><b>${t}</b><i>(Ký, họ tên)</i></div>`).join("")}</div>`;
   const ve = i => {
     K.lai(document.querySelector("o-luong"), { active: i ? 7 : 5 });

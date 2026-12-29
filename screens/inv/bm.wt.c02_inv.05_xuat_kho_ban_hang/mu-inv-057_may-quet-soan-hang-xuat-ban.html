@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-057 — Máy quét – soạn hàng xuất bán</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.05 Xuất kho bán hàng" active="3" steps="Phiếu xuất kho|go=MU-INV-055,In phiếu soạn hàng|go=MU-INV-056,Quét soạn hàng|go=MU-INV-057,In phiếu xuất kho|go=MU-INV-056,Giao hàng và đóng lệnh|go=MU-INV-055,Tồn sau xuất|go=MU-INV-058"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-057" view="Mobile" model="Phiếu xuất kho trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.05.04", "Đi lấy hàng theo phiếu soạn hàng"], ["INV.05.05", "Tròn pallet: quét pallet"], ["INV.05.06", "Ghi toàn bộ hàng trên pallet vào phiếu xuất"], ["INV.05.07", "Keg lẻ: quét serial từng vỏ keg"], ["INV.05.08", "Thùng / lon lẻ: quét pallet, quét sản phẩm hoặc lô, nhập số lượng"], ["INV.05.09", "Cất lại pallet còn hàng"], ["INV.05.10", "Đối chiếu hàng đã quét với phiếu"], ["INV.05.11", "Xác nhận số lượng thực có, xuất tiếp phần còn lại sau"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-04", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"], ["CN-09", "Tab Các tài sản mượn trên phiếu kho", "Mở từ phiếu chuyển kho, phiếu xuất kho", "Borrowed Assets tab on the transfer"], ["CN-13", "Phiếu xuất kho bán hàng", "Tồn kho > Xuất kho > Phiếu xuất kho bán hàng", "Inventory > Deliveries > Sales Deliveries"], ["CN-14", "Quản lý serial vỏ keg theo pallet", "Dùng trong ứng dụng Mã vạch và trên phiếu chuyển kho, phiếu xuất kho", "Keg serials by package"]], "ai": "Thủ kho", "tb": "Máy quét", "lam": ["Quét số phiếu trên phiếu soạn hàng.", "Đến vị trí máy chỉ, quét pallet. Lấy hết pallet thì quét một lần là xong, không quét từng keg, không nhập số lượng.", "Lấy một phần, bia keg: quét serial từng vỏ keg.", "Lấy một phần, thùng và lon: quét mã hàng hoặc số lô, nhập số lượng.", "Pallet còn hàng thì cất lại: chọn khu vực. Giá kệ thì quét vị trí cũ hoặc vị trí trống. Mặt sàn thì quét vị trí, rồi quét lại pallet.", "Đủ hàng thì bấm Chuyển chờ xuất. Chưa đủ thì bấm Xuất số thực có."], "luu_y": ["Pallet lẻ lấy trước, pallet tròn lấy sau.", "Vỏ keg chưa gắn serial (giai đoạn đầu từ 28/02/2027) thì bấm Vỏ chưa có serial và nhập số lượng.", "Xuất nhiều lần: yêu cầu 50, mới lấy 20 thì hệ thống tạo phiếu mới 30 để xuất tiếp.", "Cất lại xong thì vị trí pallet đổi ngay. Số lượng tồn chỉ giảm khi admin kho đóng lệnh."], "loi": [["Lấy pallet lẻ trước", "Lấy pallet máy đang chỉ trước, sau đó mới mở pallet tròn."], ["Lô chưa có kết quả QC", "Để nguyên pallet, lấy pallet máy chỉ."], ["Serial nằm trên pallet khác", "Keg để nhầm pallet. Đưa về đúng pallet rồi quét keg khác."], ["Vị trí đã có pallet", "Giá kệ mỗi vị trí một pallet. Quét vị trí trống khác."], ["Phiếu đang giữ hàng ở pallet khác", "Quét đúng pallet máy đang chỉ. Muốn đổi lô thì nhờ admin kho chọn lại lô trên phiếu."], ["Vị trí không thuộc khu đang chọn", "Quét lại vị trí, hoặc bấm Đổi khu vực."]]}</o-ghi-chu>
+<script>
+SoanHang({ k: "t05", luu: { cx: 1 }, chot: "Chuyển chờ xuất", thieu: "Xuất số thực có", bao: "Phiếu ở trạng thái Chờ xuất",
+  khoa: () => KT.s("t05").xong ? "Phiếu này đã Hoàn tất" : KT.s("t05").cx ? "Phiếu đã soạn xong, đang Chờ xuất" : "",
+  phieu: n => ["Đại lý mẫu 1, đơn bán hàng S00412", "Giờ giao 30/12/2026 10:00" + (n.lan > 1 ? ", xuất lần " + n.lan : "")],
+  xong: (s, n, con) => `<b>Chờ xuất</b><span>Đã soạn ${XK.chu(s.t, l => l.da)}, để ở khu chờ xuất.${con.length ? `<br>Đã tạo phiếu ${n.soMoi} cho ${XK.chu(con)} còn lại.` : ""}<br>Tồn chưa trừ.</span>`,
+  nut: `<button class="chinh" data-go="MU-INV-056">In phiếu xuất kho</button>`, viecCuoi: "<b>Phiếu đang Chờ xuất</b>Admin kho in phiếu xuất kho, giao hàng, nhận phiếu đã ký rồi đóng lệnh." });
+OU.ready(() => KT.viec("<b>Thủ kho lấy hàng theo phiếu soạn hàng</b>Lấy hết pallet thì chỉ quét pallet. Lấy lẻ thì keg quét serial, thùng nhập số lượng."));
+</script>
+
+</body>
+</html>

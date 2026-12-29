@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-052 — Máy quét – soạn hàng, bốc hàng chuyển kho</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.10 Điều chuyển hàng" active="3" steps="Lập phiếu chuyển kho|go=MU-INV-051,In phiếu soạn hàng|go=MU-INV-053,Soạn và bốc hàng|go=MU-INV-052,Đóng lệnh chuyển đi|go=MU-INV-051,Nhận và cất hàng|go=MU-INV-054,Đóng lệnh nhận hàng|go=MU-INV-105,Tồn sau chuyển|go=MU-INV-104,Đổi vị trí trong kho|go=MU-INV-103"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-052" view="Mobile" model="Phiếu chuyển kho trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.10.05", "Soạn hàng"], ["INV.10.06", "Chuyển số lượng thực có, chuyển tiếp phần còn lại sau"], ["INV.10.07", "Bốc hàng lên xe, xác nhận phiếu chuyển đi"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-04", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"], ["CN-09", "Tab Các tài sản mượn trên phiếu kho", "Mở từ phiếu chuyển kho, phiếu xuất kho", "Borrowed Assets tab on the transfer"], ["CN-14", "Quản lý serial vỏ keg theo pallet", "Dùng trong ứng dụng Mã vạch và trên phiếu chuyển kho, phiếu xuất kho", "Keg serials by package"]], "ai": "Thủ kho kho xuất", "tb": "Máy quét", "lam": ["Quét số phiếu.", "Đến vị trí máy chỉ, quét vị trí rồi quét pallet.", "Lấy hết pallet thì quét một lần. Keg lẻ quét serial, thùng lẻ quét lô và nhập số lượng.", "Pallet còn hàng thì cất lại: chọn khu vực. Giá kệ thì quét vị trí. Mặt sàn thì quét vị trí, rồi quét lại pallet.", "Đi Hà Nội: bốc hàng lên xe, quét mã Kho đi đường, bấm Xác nhận chuyển đi.", "Chuyển thẳng: giao hàng cho kho nhận."], "luu_y": ["Qua Kho đi đường thì chỉ bốc hàng, không bốc pallet. Pallet trống giữ lại Kho Hưng Yên.", "Chuyển thẳng thì chở cả pallet.", "Không đủ hàng thì chuyển số thực có, hệ thống tạo phiếu mới cho phần còn lại."], "loi": [["Sai vị trí", "Đến đúng vị trí máy đang chỉ."], ["Lấy pallet lẻ trước", "Lấy pallet máy đang chỉ, sau đó mới mở pallet tròn."], ["Sai mã Kho đi đường", "Quét mã của tuyến đi Hà Nội: DD-HN."], ["Vị trí đã có pallet", "Giá kệ mỗi vị trí một pallet. Quét vị trí trống khác."], ["Vị trí không thuộc khu đang chọn", "Quét lại vị trí, hoặc bấm Đổi khu vực."]]}</o-ghi-chu>
+<script>
+const TK = XK.tuyen(), QUA = TK === "t10h";
+SoanHang({ k: TK, quetO: 1, boc: QUA ? 1 : 0, luu: QUA ? { sx: 1, di: 1 } : { sx: 1, di: 0 }, chot: QUA ? "Bốc hàng lên xe" : "Giao cho kho nhận", thieu: "Chuyển số thực có", bao: QUA ? "Đã xác nhận chuyển đi" : "Phiếu ở trạng thái Chờ nhận",
+  khoa: () => { const c = KT.s(TK); return c.dl || c.xong ? "Phiếu này đã Hoàn tất" : c.sx ? "Phiếu này đã soạn xong" : ""; },
+  phieu: n => [XK.TUYEN[TK].ten, "Giờ xe chạy 30/12/2026 14:00" + (n.lan > 1 ? ", chuyển lần " + n.lan : "")],
+  xong: (s, n, con) => `<b>${QUA ? "Chờ đóng lệnh" : "Chờ kho nhận"}</b><span>${QUA ? "Hàng đã lên xe" : "Hàng đã giao cho Kho Hưng Yên"}: ${XK.chu(s.t, l => l.da)}.${con.length ? `<br>Đã tạo phiếu ${n.soMoi} cho ${XK.chu(con)} còn lại.` : ""}<br>${QUA ? "Tồn chưa đổi. Admin kho xuất đóng lệnh thì tồn mới sang Kho đi đường." : "Tồn chưa đổi. Kho nhận kiểm đếm, đóng lệnh thì tồn mới đổi."}</span>`,
+  nut: QUA ? `<button class="chinh" data-go="MU-INV-051">Mở phiếu để đóng lệnh</button>` : `<button class="chinh" data-go="MU-INV-054">Kho nhận quét nhận hàng</button>`, viecCuoi: QUA ? "<b>Chuyển admin kho xuất đóng lệnh</b>" : "<b>Kho nhận quét nhận hàng</b>Tuyến này không đóng lệnh ở kho xuất." });
+OU.ready(() => KT.viec(`<b>Tuyến ${XK.TUYEN[TK].ten}</b>Muốn xem tuyến khác thì đổi ở phiếu chuyển kho.`, [["Đổi tuyến", "MU-INV-051"]]));
+</script>
+
+</body>
+</html>

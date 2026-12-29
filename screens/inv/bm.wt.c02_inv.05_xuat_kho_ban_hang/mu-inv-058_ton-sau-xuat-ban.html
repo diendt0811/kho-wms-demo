@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-058 — Tồn theo vị trí – trước và sau xuất bán</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.05 Xuất kho bán hàng" active="6" steps="Phiếu xuất kho|go=MU-INV-055,In phiếu soạn hàng|go=MU-INV-056,Quét soạn hàng|go=MU-INV-057,In phiếu xuất kho|go=MU-INV-056,Giao hàng và đóng lệnh|go=MU-INV-055,Tồn sau xuất|go=MU-INV-058"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-058" view="List" model="Tồn theo vị trí"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
+  <o-control-panel breadcrumb="Tồn theo vị trí"></o-control-panel>
+  <o-raw><div class="in-chon"></div></o-raw>
+  <o-raw><div class="kt-so"></div><div class="xk-vo"></div></o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.05.14", "Phiếu xuất kho Hoàn tất"]], "cn": [["CN-12", "Tồn theo vị trí", "Tồn kho > Báo cáo > Chuẩn hệ thống (Odoo 18) > Tồn theo vị trí", "Inventory > Reporting > Odoo Standard > Stock by Location"]], "ai": "Admin kho; Thủ kho", "tb": "Máy tính", "lam": ["Mở báo cáo Tồn theo vị trí.", "So sánh trước khi xuất và sau khi đóng lệnh. Dòng tô xanh là dòng đã thay đổi."], "luu_y": ["Mỗi mặt hàng chỉ còn một pallet lẻ.", "Vỏ keg đã giao nằm ở tài sản khách đang giữ, thu hồi theo quy trình INV.03."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const n = XK.n("t05"), s = KT.s("t05");
+  KT.xemO(["Trước khi xuất", "Chờ xuất, chưa đóng lệnh", "Sau khi đóng lệnh"], s.xong || !Object.keys(s).length ? 2 : s.cx ? 1 : 0, i => {
+    XK.bangTon(XK.tru(n.ton, [i > 1 ? { lay: n.lay, doi: n.doi } : { doi: i ? n.doi : {} }]).map(p => ["Kho Hưng Yên", p])); XK.bangVo(i > 1 ? n.lay : []);
+    KT.viec(i > 1 ? "<b>Tồn đã trừ sau khi đóng lệnh</b>Bảng dưới là vỏ keg đại lý đang giữ." : i ? "<b>Tồn chưa trừ</b>Mới đổi vị trí của pallet còn hàng. Admin kho đóng lệnh thì mới trừ." : "<b>Tồn trước khi xuất</b>Pallet P04107 chờ kết quả QC nên không xuất được.", [["Mở phiếu xuất kho", "MU-INV-055"]]);
+  }, "Xem tồn:");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-104 — Tồn theo vị trí – trước và sau chuyển kho</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.10 Điều chuyển hàng" active="7" steps="Lập phiếu chuyển kho|go=MU-INV-051,In phiếu soạn hàng|go=MU-INV-053,Soạn và bốc hàng|go=MU-INV-052,Đóng lệnh chuyển đi|go=MU-INV-051,Nhận và cất hàng|go=MU-INV-054,Đóng lệnh nhận hàng|go=MU-INV-105,Tồn sau chuyển|go=MU-INV-104,Đổi vị trí trong kho|go=MU-INV-103"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-104" view="List" model="Tồn theo vị trí"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
+  <o-control-panel breadcrumb="Tồn theo vị trí"></o-control-panel>
+  <o-raw><div class="in-chon"></div><div class="in-chon xk-tuyen"></div></o-raw>
+  <o-raw><div class="kt-so"></div><div class="xk-vo"></div></o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.10.09", "Chuyển tồn sang Kho đi đường, tạo phiếu nhận"], ["INV.10.15", "Cập nhật tồn kho"]], "cn": [["CN-12", "Tồn theo vị trí", "Tồn kho > Báo cáo > Chuẩn hệ thống (Odoo 18) > Tồn theo vị trí", "Inventory > Reporting > Odoo Standard > Stock by Location"]], "ai": "Admin kho; Thủ kho", "tb": "Máy tính", "lam": ["Mở báo cáo Tồn theo vị trí.", "So sánh các thời điểm. Dòng tô xanh là dòng đã thay đổi."], "luu_y": ["Hàng trên đường nằm ở Kho đi đường, không mất khỏi tồn của công ty.", "Kho Hà Nội chỉ có khu, không có ô kệ và pallet."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const C = document.querySelector(".xk-tuyen"); let k;
+  const ve = () => {
+    const n = XK.n(k), s = KT.s(k), qua = k === "t10h", Q = XK.TUYEN[k], T = qua ? ["Trước khi chuyển", "Đang đi đường", "Kho nhận đã đóng lệnh"] : ["Trước khi chuyển", "Kho nhận đã đóng lệnh"], cuoi = T.length - 1, trong = !Object.keys(s).length;
+    C.innerHTML = "<span>Tuyến:</span>" + Object.entries(XK.TUYEN).map(([q, t]) => `<button class="${q === k ? "on" : ""}" data-t="${q}">${t.ten}</button>`).join("");
+    KT.xemO(T, s.xong || trong && !KT.s("t10v").p ? cuoi : qua && s.dl ? 1 : 0, i => {
+      const di = XK.tru(n.ton, i ? [{ lay: n.lay, doi: n.doi }] : []), cho = [...n.truoc.flatMap(t => (t.nhan || []).filter(l => l.da < l.sl)), ...(i === cuoi ? n.thieu.map(l => ({ ...l, da: 0 })) : [])].map(l => ({ ...l, ma: "", vt: "Chờ xử lý chênh lệch", sl: l.sl - l.da }));
+      XK.bangTon([...di.map(p => [Q.di, p]), ...XK.v().map(p => ["Kho Hưng Yên", p]), ...(qua && i === 1 ? XK.gop(n.lay).map(g => ["Kho đi đường", { ...g, ma: "", vt: XK.DD, sl: g.da, moi: 1 }]) : []), ...cho.map(p => [qua ? "Kho đi đường" : Q.di, p]), ...XK.den(k, i === cuoi).map(p => [Q.den, qua ? { ...p, ma: "" } : p])]);
+      KT.viec(i === cuoi ? `<b>${Q.den} đã tăng tồn</b>Tổng tồn của công ty không đổi.` : i ? "<b>Hàng đang ở Kho đi đường</b>Kho Hưng Yên đã giảm, Kho Hà Nội chưa tăng." : "<b>Tồn trước khi chuyển</b>Pallet malt P04131, P04132 dùng cho phần đổi vị trí trong kho.", [["Mở phiếu chuyển kho", "MU-INV-051"], ["Đổi vị trí trong kho", "MU-INV-103"]]);
+    }, "Xem tồn:");
+  };
+  C.onclick = q => { const t = q.target.dataset.t; if (t) { KT.ghi("t10", { tuyen: t === "t10t" ? "t" : "h" }); k = t; ve(); } }; k = XK.tuyen(); ve();
+});
+</script>
+
+</body>
+</html>

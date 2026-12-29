@@ -49,6 +49,11 @@
 </o-screen>
 <o-ghi-chu>{"buoc": [["INV.09.01", "Lập phiếu nhập thành phẩm trên lệnh sản xuất"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất", "tb": "Máy tính", "lam": ["Mở lệnh sản xuất đã chiết hoặc đóng gói xong, bấm Nhập kho TP.", "Nhập số lượng. HSD tự tính theo số ngày hạn sử dụng, sửa được.", "Chia số lượng cho 3 lô: sản xuất (-SX), QC (-QC), lưu mẫu (-LK)."], "luu_y": ["Tổng 3 lô phải bằng số lượng nhập.", "Hệ thống đề xuất số lô theo mã thành phẩm, ngày nhập kho và HSD."], "loi": []}</o-ghi-chu>
 
+<script>
+DL.doi09();
+(() => { const n = DL.sx09(), l = DL.lan09(), L = DL.L9, r = (a, b, c) => [a, L + b, "27/06/2027", String(c), "keg", ""]; if (l < 2) return;
+  DL.bang("o-lines", null, [r("Sản xuất", "-SX", n)], ["Tổng", "", "", String(n), "keg", ""]); DL.kyLuc(0, `Phần còn lại của phiếu ${DL.so09(l - 1)}: ${n} keg lô sản xuất. Lô QC, lô lưu mẫu đã lấy ở lần đầu.`); document.querySelectorAll('o-field[label="Số lượng nhập"]').forEach(x => { x.textContent = n + " keg"; }); })();
+</script>
 
 </body>
 </html>

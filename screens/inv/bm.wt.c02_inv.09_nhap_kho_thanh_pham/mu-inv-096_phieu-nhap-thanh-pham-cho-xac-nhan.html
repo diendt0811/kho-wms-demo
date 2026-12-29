@@ -53,15 +53,17 @@
 <o-ghi-chu>{"buoc": [["INV.09.04", "Thủ kho xác nhận phiếu nhập thành phẩm"], ["INV.09.05", "Admin kho đóng lệnh nhập kho"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Thủ kho; Admin kho", "tb": "Máy tính hoặc máy quét", "lam": ["Thủ kho kiểm tra số lượng 3 lô, mã pallet, vị trí, số serial vỏ keg rồi bấm Thủ kho xác nhận.", "Admin kho kiểm tra lại, bấm Đóng lệnh."], "luu_y": ["Thủ kho xác nhận thì tồn chưa tăng. Đóng lệnh mới tăng tồn.", "Đóng lệnh được khi chưa có kết quả FQC.", "Mới nhập một phần thì khi thủ kho xác nhận, hệ thống tạo phiếu mới cho phần còn lại.", "Bia keg thiếu serial thì chưa xác nhận được."], "loi": []}</o-ghi-chu>
 
 <script>
+DL.doi09();
 (() => { const d = DL.n09().kien, L = DL.L9, r = (loai, lo, kien, sl, vt = "KSX-H01") => { const s = String(sl); return [loai, L + lo, "27/06/2027", kien, vt, s, "keg", s]; };
-  DL.bang("o-lines", null, [...d.map(p => r("Sản xuất", "-SX", p.ma, DL.cua(p), p.vt)), r("QC", "-QC", "Để riêng", 1), r("Lưu mẫu", "-LK", "Để riêng", 1)]); DL.dem("Kiện hàng", d.length);
-  DL.kyLuc(0, `Xếp ${d.length} pallet ${d.map(p => p.ma).join(", ")}. Quét đủ 14 serial vỏ keg (từ máy quét).`); })();
+  DL.bang("o-lines", null, [...d.map(p => r("Sản xuất", "-SX", p.ma, DL.cua(p), p.vt)), ...(DL.lan09() > 1 ? [] : [r("QC", "-QC", "Để riêng", 1), r("Lưu mẫu", "-LK", "Để riêng", 1)])], ["Tổng", "", "", "", "", String(DL.tong09()), "keg", String(DL.tong09())]); DL.dem("Kiện hàng", d.length);
+  DL.kyLuc(0, `Xếp ${d.length} pallet ${d.map(p => p.ma).join(", ")}. Quét đủ ${DL.tong09()} serial vỏ keg (từ máy quét).`); })();
 OU.ready(() => {
   const K = KT, s = K.s("inv09"), B = ["Nháp", "Sẵn sàng", "Chờ đóng lệnh", "Hoàn tất"], n = DL.n09().kien;
+  const con = DL.con09(), moi = DL.so09(DL.lan09() + 1); 
   const xem = i => K.xemO(B.slice(1, 3), i, k => {
     K.tt(B, B[k + 1], (k ? "Đóng lệnh|primary" : "Thủ kho xác nhận|primary") + ",In phiếu nhập kho|go=MU-INV-099,Hủy"); K.lai(document.querySelector("o-luong"), { active: 5 + k }); K.lai(document.querySelector("o-navbar"), { user: k ? "AD" : "TK" });
-    K.ky([...(k ? [["Thủ kho", "29/12/2026 15:46", "Xác nhận: Sẵn sàng → Chờ đóng lệnh. Chưa tăng tồn."]] : []), ["Tổ Sản xuất", "29/12/2026 15:42", `Xếp ${n.length} pallet ${n.map(p => p.ma).join(", ")}. Quét đủ 14 serial vỏ keg (từ máy quét).`], ["Tổ Sản xuất", "29/12/2026 15:10", "Tạo từ lệnh KSX/CKEG/00018. Chia 14 keg cho 3 lô."]]);
-    K.viec(k ? "<b>Admin kho đóng lệnh</b>Thủ kho đã xác nhận, tồn chưa tăng. Kiểm tra rồi bấm Đóng lệnh trên phiếu." : "<b>Thủ kho kiểm lại hàng, xác nhận phiếu</b>Đối chiếu số lượng 3 lô, pallet, vị trí, serial rồi bấm Thủ kho xác nhận.");
+    K.ky([...(k ? [["Thủ kho", "29/12/2026 15:46", "Xác nhận: Sẵn sàng → Chờ đóng lệnh. Chưa tăng tồn." + (con ? ` Tạo phiếu ${moi} cho ${con} keg còn lại.` : "")]] : []), ["Tổ Sản xuất", "29/12/2026 15:42", `Xếp ${n.length} pallet ${n.map(p => p.ma).join(", ")}. Quét đủ ${DL.tong09()} serial vỏ keg (từ máy quét).`], ["Tổ Sản xuất", "29/12/2026 15:10", DL.lan09() > 1 ? `Phần còn lại của phiếu ${DL.so09(DL.lan09() - 1)}: ${DL.sx09()} keg.` : `Tạo từ lệnh KSX/CKEG/00018. Yêu cầu ${DL.sx09() + 2} keg, chia 3 lô.`]]);
+    K.viec(k ? "<b>Admin kho đóng lệnh</b>Thủ kho đã xác nhận, tồn chưa tăng. Kiểm tra rồi bấm Đóng lệnh trên phiếu." : "<b>Thủ kho kiểm lại hàng, xác nhận phiếu</b>" + (con ? `Mới nhập một phần. Xác nhận thì hệ thống tạo phiếu ${moi} cho ${con} keg còn lại.` : "Đối chiếu số lượng, pallet, vị trí, serial rồi bấm Thủ kho xác nhận."));
   });
   K.nut({ "Thủ kho xác nhận": () => { DL.ghi("inv09", { xn: 1, xong: 0 }); xem(1); }, "Đóng lệnh": () => { DL.ghi("inv09", { xn: 1, xong: 1 }); K.go("MU-INV-097"); } }); xem(s.xn && !s.xong ? 1 : 0);
 });

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-056 — Phiếu soạn hàng, phiếu xuất kho (mẫu in)</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.05 Xuất kho bán hàng" active="2" steps="Phiếu xuất kho|go=MU-INV-055,In phiếu soạn hàng|go=MU-INV-056,Quét soạn hàng|go=MU-INV-057,In phiếu xuất kho|go=MU-INV-056,Giao hàng và đóng lệnh|go=MU-INV-055,Tồn sau xuất|go=MU-INV-058"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-056" view="Report" model="Mẫu in phiếu xuất kho"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
+  <o-control-panel breadcrumb="Phiếu xuất kho bán hàng|go=MU-INV-055,KHY/OUT/00041|go=MU-INV-055,Mẫu in" primary="In"></o-control-panel>
+  <o-raw><div class="in-chon"></div><div class="to-in"></div></o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.05.03", "In phiếu soạn hàng, giao thủ kho"], ["INV.05.12", "Xếp hàng lên xe, giao hàng, ký phiếu xuất kho"]], "cn": [["CN-13", "Phiếu xuất kho bán hàng", "Tồn kho > Xuất kho > Phiếu xuất kho bán hàng", "Inventory > Deliveries > Sales Deliveries"]], "ai": "Admin kho", "tb": "Máy tính, máy in A4", "lam": ["Phiếu ở Sẵn sàng: in phiếu soạn hàng giao cho thủ kho.", "Phiếu ở Chờ xuất: in phiếu xuất kho.", "Giao hàng xong, người giao và người nhận ký phiếu xuất kho, chuyển lại admin kho."], "luu_y": ["Phiếu xuất kho ghi số thực xuất, không có đơn giá, thành tiền.", "Cột Cất lại vào trên phiếu soạn hàng để ghi tay khi máy quét hỏng."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, n = XK.n("t05"), C = document.querySelector(".in-chon"), T = document.querySelector(".to-in"), B = ["Phiếu soạn hàng", "Phiếu xuất kho 02-VT"], s = K.s("t05"), KHO = "Kho Hưng Yên";
+  K.lai(document.querySelector("o-control-panel"), { breadcrumb: `Phiếu xuất kho bán hàng|go=MU-INV-055,${n.so}|go=MU-INV-055,Mẫu in` });
+  const vt = () => { const g = XK.gop(n.lay), dh = sp => XK.so(XK.cong(n.dong.filter(d => d.sp === sp), d => d.sl)), thay = new Set();
+    return `<p style="text-align:right;margin:0"><b>Mẫu số 02 - VT</b></p>` + XK.dau("PHIẾU XUẤT KHO", n.so, KHO) + `<p>Người nhận hàng: Đại lý mẫu 1</p><p>Lý do xuất kho: Xuất bán theo đơn bán hàng S00412${n.lan > 1 ? ", lần " + n.lan : ""}</p><p>Xuất tại kho: ${KHO}</p>` +
+      XK.bang(["STT", "Tên hàng", "Mã số", "Số lô, HSD", "Đơn vị", "Yêu cầu|num", "Thực xuất|num"], g.map((l, i) => { const m = thay.has(l.sp); thay.add(l.sp); return [i + 1, XK.SP[l.sp].ten, XK.SP[l.sp].ma, `${l.lo}, ${l.hsd}`, XK.SP[l.sp].dv, m ? "" : dh(l.sp), XK.so(l.da)]; })) +
+      `<p>Vỏ keg đi kèm: ${XK.so(XK.cong(g.filter(l => XK.SP[l.sp].keg), l => l.da))} vỏ</p><p>Chứng từ gốc kèm theo: đơn bán hàng S00412</p>` + XK.ky(["Người lập biểu", "Người nhận hàng", "Thủ kho", "Kế toán trưởng", "Giám đốc"]); };
+  const ve = i => {
+    K.lai(document.querySelector("o-luong"), { active: i ? 4 : 2 }); C.innerHTML = "<span>Mẫu in:</span>" + B.map((b, k) => `<button class="${k === i ? "on" : ""}" data-i="${k}">${b}</button>`).join("");
+    T.innerHTML = `<article class="vt pg">` + (i ? vt() : XK.inSoan(n, KHO, ["Giao cho: Đại lý mẫu 1. Đơn bán hàng: S00412", "Giờ giao: 10:00"])) + "</article>";
+    const som = i && Object.keys(s).length && !s.cx;
+    if (i) K.viec(som ? "<b>Hàng chưa soạn xong</b>Phiếu ở Chờ xuất thì mới in phiếu xuất kho." : "<b>In phiếu xuất kho, giao hàng, hai bên ký</b>Admin kho nhận phiếu đã ký rồi đóng lệnh.", [som ? ["Quét soạn hàng", "MU-INV-057"] : ["Mở phiếu để đóng lệnh", "MU-INV-055"]], som); else K.viec("<b>In phiếu soạn hàng, giao cho thủ kho</b>Thủ kho quét mã vạch trên phiếu để mở trên máy quét.", [["Quét soạn hàng", "MU-INV-057"]]);
+  };
+  C.onclick = q => { if (q.target.dataset.i) ve(+q.target.dataset.i); }; ve(s.cx ? 1 : 0);
+  setTimeout(() => document.querySelector(".o-control-panel .o-btn-primary").addEventListener("click", () => window.print()), 0);
+});
+</script>
+
+</body>
+</html>

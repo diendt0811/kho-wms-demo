@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-053 — Phiếu soạn hàng, phiếu chuyển kho (mẫu in)</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.10 Điều chuyển hàng" active="2" steps="Lập phiếu chuyển kho|go=MU-INV-051,In phiếu soạn hàng|go=MU-INV-053,Soạn và bốc hàng|go=MU-INV-052,Đóng lệnh chuyển đi|go=MU-INV-051,Nhận và cất hàng|go=MU-INV-054,Đóng lệnh nhận hàng|go=MU-INV-105,Tồn sau chuyển|go=MU-INV-104,Đổi vị trí trong kho|go=MU-INV-103"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-053" view="Report" model="Mẫu in phiếu chuyển kho"
+          version="v1" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
+  <o-control-panel breadcrumb="Nội bộ|go=MU-INV-051,KHY/INT/00021|go=MU-INV-051,Mẫu in" primary="In"></o-control-panel>
+  <o-raw><div class="in-chon"></div><div class="to-in"></div></o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.10.05", "Soạn hàng"], ["INV.10.07", "Bốc hàng lên xe, xác nhận phiếu chuyển đi"]], "cn": [["CN-10", "Phiếu chuyển kho nội bộ", "Tồn kho > Nội bộ & sản xuất > Nội bộ", "Inventory > Internal & Manufacturing > Internal"]], "ai": "Admin kho xuất", "tb": "Máy tính, máy in A4", "lam": ["Cần cầm phiếu giấy khi soạn hàng: in phiếu soạn hàng.", "Hàng lên xe: in phiếu chuyển kho đi theo xe.", "Các bên ký khi giao và khi nhận."], "luu_y": ["Phiếu chuyển kho ghi số thực chuyển, không có đơn giá."], "loi": []}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT, k = XK.tuyen(), n = XK.n(k), Q = XK.TUYEN[k], C = document.querySelector(".in-chon"), T = document.querySelector(".to-in"), B = ["Phiếu soạn hàng", "Phiếu chuyển kho"], s = K.s(k);
+  K.lai(document.querySelector("o-control-panel"), { breadcrumb: `Nội bộ|go=MU-INV-051,${n.so}|go=MU-INV-051,Mẫu in` });
+  const ck = () => { const g = XK.gop(n.lay); return XK.dau("PHIẾU CHUYỂN KHO", n.so, Q.di) + `<p>Kho xuất: ${Q.di}</p><p>Kho nhận: ${Q.den}</p><p>Đi qua: ${k === "t10h" ? "Kho đi đường, tuyến Hà Nội" : "Chuyển thẳng"}</p>` + XK.bang(["STT", "Mã hàng", "Tên hàng", "Số lô", "HSD", "Đơn vị", "Số chuyển|num", "Số nhận|num"], g.map((l, i) => [i + 1, XK.SP[l.sp].ma, XK.SP[l.sp].ten, l.lo, l.hsd, XK.SP[l.sp].dv, XK.so(l.da), ""])) + `<p>Vỏ keg đi kèm: ${XK.so(XK.cong(g.filter(l => XK.SP[l.sp].keg), l => l.da))} vỏ</p>` + XK.ky(["Người đề xuất", "Thủ kho xuất", "Bảo vệ", "Người vận chuyển", "Người nhận hàng"]); };
+  const ve = i => { C.innerHTML = "<span>Mẫu in:</span>" + B.map((b, j) => `<button class="${j === i ? "on" : ""}" data-i="${j}">${b}</button>`).join(""); T.innerHTML = `<article class="vt pg">` + (i ? ck() : XK.inSoan(n, Q.di, ["Tuyến: " + Q.ten, "Giờ xe chạy: 14:00"])) + "</article>";
+    K.viec(i ? "<b>In phiếu chuyển kho đi theo xe</b>Kho nhận ghi số nhận và ký." : "<b>In phiếu soạn hàng khi cần cầm phiếu giấy</b>Không bắt buộc, thủ kho mở phiếu trên máy quét cũng được.", [i ? ["Mở phiếu chuyển kho", "MU-INV-051"] : ["Quét soạn hàng", "MU-INV-052"]]); };
+  C.onclick = q => { if (q.target.dataset.i) ve(+q.target.dataset.i); }; ve(s.sx ? 1 : 0);
+  setTimeout(() => document.querySelector(".o-control-panel .o-btn-primary").addEventListener("click", () => window.print()), 0);
+});
+</script>
+
+</body>
+</html>

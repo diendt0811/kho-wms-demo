@@ -24,10 +24,11 @@
 </o-screen>
 <o-ghi-chu>{"buoc": [["INV.09.01", "Lập phiếu nhập thành phẩm trên lệnh sản xuất"], ["INV.09.06", "Tăng tồn, ghi bút toán, tạo phiếu FQC"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất; Admin kho", "tb": "Máy tính, máy in A4", "lam": ["In bản Sẵn sàng để có mã vạch số phiếu khi xếp pallet.", "Sau khi phiếu Hoàn tất thì in bản lưu chứng từ."], "luu_y": ["Dùng chung mẫu 01-VT với phiếu nhập nguyên vật liệu, chỉ có số lượng."], "loi": []}</o-ghi-chu>
 <script>
+DL.doi09();
 const K = "Bia lager mẫu keg 30L", L = "11100000901-291226-270627";
-const CHUNG = { so: "KSX/IN/00041", ngay: ["29", "12", "2026"], giao: "Tổ Sản xuất", theo: "lệnh sản xuất số KSX/CKEG/00018 ngày 29 tháng 12 năm 2026 của Tổ Sản xuất", kho: "Kho sản xuất", dd: "Thành phẩm", lap: "Tổ Sản xuất" };
-const dong = tn => [["-SX", "sản xuất", "12"], ["-QC", "QC", "1"], ["-LK", "lưu mẫu", "1"]].map(x => ({ ten: K, phu: "Lô " + x[1] + " " + L + x[0] + ", HSD 27/06/2027", ma: "11100000901", dv: "keg", ct: x[2], tn: tn ? x[2] : "" }));
-const BAN = [["Sẵn sàng (mang đi xếp pallet)", { ...CHUNG, kem: "", cong: ["14", ""], dong: dong(0) }], ["Hoàn tất (lưu chứng từ)", { ...CHUNG, kem: "Lệnh sản xuất", cong: ["14", "14"], dong: dong(1) }]];
+const CHUNG = { so: DL.so09(), ngay: ["29", "12", "2026"], giao: "Tổ Sản xuất", theo: "lệnh sản xuất số KSX/CKEG/00018 ngày 29 tháng 12 năm 2026 của Tổ Sản xuất", kho: "Kho sản xuất", dd: "Thành phẩm", lap: "Tổ Sản xuất" };
+const dong = tn => [["-SX", "sản xuất", String(DL.sx09()), String(DL.sx09() - DL.con09())], ...(DL.lan09() > 1 ? [] : [["-QC", "QC", "1", "1"], ["-LK", "lưu mẫu", "1", "1"]])].map(x => ({ ten: K, phu: "Lô " + x[1] + " " + L + x[0] + ", HSD 27/06/2027", ma: "11100000901", dv: "keg", ct: x[2], tn: tn ? x[3] : "" }));
+const BAN = [["Sẵn sàng (mang đi xếp pallet)", { ...CHUNG, kem: "", cong: [String(DL.yc09()), ""], dong: dong(0) }], ["Hoàn tất (lưu chứng từ)", { ...CHUNG, kem: "Lệnh sản xuất", cong: [String(DL.yc09()), String(DL.tong09())], dong: dong(1) }]];
 OU.ready(() => {
   const c = document.querySelector(".in-chon"), t = document.querySelector(".to-in"), xong = ["MU-INV-097"].some(x => document.referrer.toUpperCase().includes(x));
   const ve = i => { t.innerHTML = Phieu01VT(BAN[i][1]); c.innerHTML = "<span>Bản in khi phiếu ở trạng thái:</span>" + BAN.map((b, k) => `<button class="${k === i ? "on" : ""}" data-i="${k}">${b[0]}</button>`).join(""); };

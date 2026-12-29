@@ -11,11 +11,13 @@
 <link rel="stylesheet" href="../../../assets/may-quet.css">
 <link rel="stylesheet" href="../../../assets/dev.css">
 <link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
 <script src="../../../components/registry.js"></script>
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
 <o-luong ten="INV.09 Nhập kho thành phẩm" active="7" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Thủ kho xác nhận|go=MU-INV-096,Đóng lệnh|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<div class="kt-viec"></div>
 <o-screen id="MU-INV-097" view="Form" model="Phiếu nhập thành phẩm"
           version="v6" date="29/12/2026" status="draft">
   <o-navbar that="san-xuat" user="AD"></o-navbar>
@@ -51,9 +53,14 @@
 <o-ghi-chu>{"buoc": [["INV.09.06", "Tăng tồn, ghi bút toán, tạo phiếu FQC"]], "cn": [["CN-06", "Phiếu kiểm tra QC", "Chất lượng > Kiểm soát chất lượng > Phiếu kiểm tra QC", "Quality > Quality Control > QC Checks"], ["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Hệ thống; Admin kho xem", "tb": "Hệ thống tự chạy, xem trên máy tính", "lam": ["Đóng lệnh xong, hệ thống tăng tồn tại kho sản xuất, ghi bút toán, tạo phiếu FQC.", "Tổ Sản xuất làm tiếp bước gửi mẫu cho Kho QC."], "luu_y": ["Lô ở trạng thái Pending bị khóa xuất bán và chuyển kho. Riêng lô QC, lô lưu mẫu được gửi sang Kho QC.", "Kết quả FQC của lô QC áp dụng cho lô sản xuất."], "loi": []}</o-ghi-chu>
 
 <script>
+DL.doi09();
 (() => { const d = DL.n09().kien, L = DL.L9, r = (loai, lo, kien, sl, vt = "KSX-H01") => { const s = String(sl); return [loai, L + lo, "27/06/2027", kien, vt, s, "keg", "Pending"]; };
-  DL.bang("o-lines", null, [...d.map(p => r("Sản xuất", "-SX", p.ma, DL.cua(p), p.vt)), r("QC", "-QC", "Để riêng", 1), r("Lưu mẫu", "-LK", "Để riêng", 1)]); DL.dem("Kiện hàng", d.length);
-  DL.kyLuc(2, `Xếp ${d.length} pallet ${d.map(p => p.ma).join(", ")}. Quét đủ 14 serial vỏ keg (từ máy quét).`); })();
+  DL.bang("o-lines", null, [...d.map(p => r("Sản xuất", "-SX", p.ma, DL.cua(p), p.vt)), ...(DL.lan09() > 1 ? [] : [r("QC", "-QC", "Để riêng", 1), r("Lưu mẫu", "-LK", "Để riêng", 1)])], ["Tổng", "", "", "", "", String(DL.tong09()), "keg", ""]); DL.dem("Kiện hàng", d.length);
+  DL.kyLuc(2, `Xếp ${d.length} pallet ${d.map(p => p.ma).join(", ")}. Quét đủ ${DL.tong09()} serial vỏ keg (từ máy quét).`); })();
+if (DL.lan09() > 1) DL.kyLuc(3, `Phần còn lại của phiếu ${DL.so09(DL.lan09() - 1)}: ${DL.sx09()} keg.`);
+if (DL.lan09() > 1) DL.kyLuc(0, "Đóng lệnh: Chờ đóng lệnh → Hoàn tất. Tăng tồn, ghi bút toán. Dùng chung phiếu FQC-0001 vì cùng lô.");
+OU.ready(() => { const K = KT, con = DL.con09(), moi = DL.so09(DL.lan09() + 1); 
+  K.viec("<b>Đã đóng lệnh, tồn kho sản xuất đã tăng</b>" + (con ? `Còn ${con} keg chờ nhập ở phiếu ${moi}.` : "Đã nhập đủ số lượng của lệnh sản xuất."), [...(con ? [["Nhập tiếp phiếu " + moi, () => { DL.tiep09(); K.go("MU-INV-047"); }]] : []), ["Gửi mẫu Kho QC", "MU-INV-050"], ["Làm lại từ đầu", () => { DL.xoa("inv09"); K.go("MU-INV-047"); }]]); });
 </script>
 
 </body>

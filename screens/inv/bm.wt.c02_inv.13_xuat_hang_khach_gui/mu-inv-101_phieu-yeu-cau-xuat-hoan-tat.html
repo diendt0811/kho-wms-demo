@@ -40,7 +40,7 @@
         </o-col>
       </o-group>
       <o-notebook tabs="Phí dịch vụ|active,Ghi chú">
-        <o-raw><p class="kt-chu">Số thực xuất từ phiếu xuất kho KHY/OUT/00032</p><div class="kt-so"></div><p class="kt-chu">Phí dịch vụ</p></o-raw>
+        <o-raw><p class="kt-chu">Số thực xuất, cộng các phiếu xuất kho đã đóng lệnh</p><div class="kt-so"></div><p class="kt-chu">Phí dịch vụ</p></o-raw>
         <o-lines model="Dòng phí dịch vụ" readonly>{"columns": ["Mã phí", "Số lượng|num", "Đơn vị", "Đơn giá (đ)|num", "Lấy đơn giá ở", "Thành tiền (đ)|num"], "rows": [["XK02 – Xuất hàng dưới 0,5 tấn", "1", "đơn", "50.000", "Hợp đồng", "50.000"], ["XK03 – Phụ thu gấp, xuất dưới 0,5 tấn", "1", "đơn", "10.000", "Hợp đồng", "10.000"], ["XK04 – Phụ thu ngoài giờ, xuất dưới 0,5 tấn", "1", "đơn", "10.000", "Hợp đồng", "10.000"]]}</o-lines>
       </o-notebook>
     </o-sheet>
@@ -49,7 +49,7 @@
 </o-screen>
 <o-ghi-chu>{"buoc": [["INV.13.18", "Giảm tồn của khách, cập nhật phiếu yêu cầu"], ["INV.13.19", "Kiểm lại phí, hoàn tất phiếu yêu cầu xuất"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-08", "Phiếu yêu cầu xuất hàng", "Kho cho thuê > Vận hành > Yêu cầu xuất hàng", "Warehouse Rental > Operations > Outbound Requests"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Xem bảng so sánh yêu cầu và thực xuất.", "Sửa số lượng phí theo số thực xuất nếu phí tính theo tấn.", "Thêm phí phát sinh: bốc xếp, quấn màng, phụ thu ngoài giờ.", "Bấm Hoàn tất."], "luu_y": ["Phiếu Hoàn tất thì không sửa được phí. Các dòng phí chờ lên bảng kê ở quy trình INV.14."], "loi": []}</o-ghi-chu>
 <script>
-OU.ready(() => KT.chotPhi("t13", { thuc: n => n.lay.map(l => ({ sp: l.sp, lo: l.lo, sl: l.da })), cot: "Thực xuất (thùng)", ma: ["XK01", "XK02", "XK03", "XK04", "XK05", "QM01", "DT01"], luc: "30/12/2026 17:55", luc0: "30/12/2026 17:40", log: "Phiếu xuất kho KHY/OUT/00032 Hoàn tất, ghi số thực xuất về phiếu yêu cầu." }));
+OU.ready(() => KT.chotPhi("t13", { thuc: n => n.tat.map(l => ({ sp: l.sp, lo: l.lo, sl: l.da })), cot: "Thực xuất (thùng)", ma: ["XK01", "XK02", "XK03", "XK04", "XK05", "QM01", "DT01"], luc: "30/12/2026 17:55", luc0: "30/12/2026 17:40", log: "Phiếu xuất kho KHY/OUT/00032 Hoàn tất, ghi số thực xuất về phiếu yêu cầu." }));
 </script>
 
 </body>
