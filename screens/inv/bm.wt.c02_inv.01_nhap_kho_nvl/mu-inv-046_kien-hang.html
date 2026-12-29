@@ -15,13 +15,13 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.01 Nhập kho" active="10" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận hàng|go=MU-INV-039,Quét xếp pallet|go=MU-INV-040,Tem pallet|go=MU-INV-041,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Phiếu hoàn tất|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<o-luong ten="INV.01 Nhập kho" active="8" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận và xếp pallet|go=MU-INV-039,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Đóng lệnh|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
 <o-screen id="MU-INV-046" view="Form" model="Kiện hàng"
-          version="v3" date="29/12/2026" status="draft">
-  <o-navbar that="ton-kho" user="KH"></o-navbar>
+          version="v4" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Kiện hàng,P04149" pager="1 / 4" primary="Mới"></o-control-panel>
   <o-form model="Kiện hàng">
-    <o-statusbar buttons="In tem pallet|primary|go=MU-INV-041,Dỡ kiện" steps=""></o-statusbar>
+    <o-statusbar buttons="Dỡ kiện" steps=""></o-statusbar>
     <o-sheet>
       <o-smart>[{"icon":"⇄","count":"1","label":"Lịch sử dịch chuyển","go":"MU-INV-044"}]</o-smart>
       <o-title value="P04149" sub="Kiện hàng"></o-title>
@@ -39,13 +39,14 @@
         <o-lines model="Hàng trong kiện" readonly>{"columns": ["#", "Sản phẩm", "Số lô", "HSD", "Số lượng|num", "Đơn vị"], "rows": [["1", "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", "30/11/2027", "1.000", "kg"]]}</o-lines>
       </o-notebook>
     </o-sheet>
-    <o-chatter>{"followers": 1, "messages": [{"avatar": "K1", "who": "Nhân viên kho 1", "when": "29/12/2026 11:05", "body": "Tạo kiện từ phiếu KHY/IN/00012.", "log": true}]}</o-chatter>
+    <o-chatter>{"followers": 1, "messages": [{"avatar": "TK", "who": "Thủ kho", "when": "29/12/2026 11:05", "body": "Xếp hàng lên pallet, phiếu KHY/IN/00012.", "log": true}]}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.01.05", "Xếp pallet, tạo mã kiện, in và dán tem pallet"], ["INV.01.07", "Cất hàng vào ô kệ"]], "cn": [["CN-04", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Tra một pallet: hàng bên trong, vị trí hiện tại, lịch sử dịch chuyển.", "Bấm In tem pallet khi tem bị hỏng."], "luu_y": [], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.01.05", "Quét hàng, quét pallet, chọn lô, nhập số lượng"], ["INV.01.07", "Cất hàng vào vị trí"]], "cn": [["CN-04", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"]], "ai": "Admin kho; Thủ kho", "tb": "Máy tính", "lam": ["Tra một pallet: hàng bên trong, vị trí hiện tại, lịch sử dịch chuyển."], "luu_y": ["Mã pallet gắn sẵn trên pallet, dùng lại nhiều lần. Pallet hết hàng thì thành pallet trống."], "loi": []}</o-ghi-chu>
 
 <script>
-(() => { const d = DL.n01(), i = Math.max(0, d.kien.findIndex(p => p.ma === d.xem)), p = d.kien[i], o = d.cat[p.ma], c = document.querySelector("o-control-panel");
+DL.doiSo();
+(() => { const d = DL.n01(); DL.cu01().forEach(x => { if (!d.kien.some(p => p.ma === x.p.ma)) { d.kien.push(x.p); d.cat[x.p.ma] = x.vt; } }); const i = Math.max(0, d.kien.findIndex(p => p.ma === d.xem)), p = d.kien[i], o = d.cat[p.ma], c = document.querySelector("o-control-panel");
   c.setAttribute("breadcrumb", "Kiện hàng," + p.ma); c.setAttribute("pager", `${i + 1} / ${d.kien.length}`); document.querySelector("o-title").setAttribute("value", p.ma);
   document.querySelector('o-field[label="Vị trí"]').textContent = o === "KHY04" ? o : "KHY01/" + o;
   DL.bang("o-lines", null, p.h.map((x, k) => [String(k + 1), `[${x.sp}] ${x.ten}`, x.lo, x.hsd, DL.so(x.sl), "kg"])); })();

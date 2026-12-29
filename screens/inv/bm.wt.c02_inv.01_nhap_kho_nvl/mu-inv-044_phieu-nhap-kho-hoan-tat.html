@@ -5,23 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MU-INV-044 — Phiếu nhập kho – Hoàn tất</title>
+<title>MU-INV-044 — Phiếu nhập kho – admin kho đóng lệnh</title>
 <link rel="stylesheet" href="../../../assets/odoo19.css">
 <link rel="stylesheet" href="../../../assets/components.css">
 <link rel="stylesheet" href="../../../assets/may-quet.css">
 <link rel="stylesheet" href="../../../assets/dev.css">
 <link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
 <script src="../../../components/registry.js"></script>
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.01 Nhập kho" active="9" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận hàng|go=MU-INV-039,Quét xếp pallet|go=MU-INV-040,Tem pallet|go=MU-INV-041,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Phiếu hoàn tất|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<o-luong ten="INV.01 Nhập kho" active="7" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận và xếp pallet|go=MU-INV-039,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Đóng lệnh|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<div class="kt-viec"></div>
 <o-screen id="MU-INV-044" view="Form" model="Phiếu nhập kho"
-          version="v4" date="29/12/2026" status="draft">
-  <o-navbar that="ton-kho" user="KH"></o-navbar>
+          version="v5" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Phiếu nhập kho,KHY/IN/00012" pager="1 / 8" primary="Mới"></o-control-panel>
+  <o-raw><div class="in-chon"></div></o-raw>
   <o-form model="Phiếu nhập kho">
-    <o-statusbar buttons="In phiếu nhập kho|go=MU-INV-098,In tem pallet|go=MU-INV-041,Trả hàng" steps="Nháp|done,Sẵn sàng|done,Hoàn tất|active"></o-statusbar>
+    <o-statusbar buttons="In phiếu nhập kho|go=MU-INV-098,Trả hàng" steps="Nháp|done,Sẵn sàng|done,Chờ đóng lệnh|done,Hoàn tất|active"></o-statusbar>
     <o-sheet>
       <o-smart>[{"icon":"🛒","count":"1","label":"Đơn mua hàng","go":"MU-PUR-013"},{"icon":"✔","count":"3","label":"Kiểm tra QC","go":"MU-INV-042"},{"icon":"▣","count":"4","label":"Kiện hàng","go":"MU-INV-046"},{"icon":"₫","count":"1","label":"Bút toán"}]</o-smart>
       <o-title value="KHY/IN/00012" sub="Phiếu nhập kho"></o-title>
@@ -34,23 +37,35 @@
         <o-col>
           <o-field label="Ngày hiệu lực" widget="datetime">29/12/2026 14:32</o-field>
           <o-field label="Chứng từ gốc" widget="char">PO/26/12/00231</o-field>
-          <o-field label="Người phụ trách" widget="many2one">Nhân viên kho 1</o-field>
+          <o-field label="Người phụ trách" widget="many2one">Admin kho</o-field>
         </o-col>
       </o-group>
       <o-notebook tabs="Hoạt động chi tiết|active,Thông tin bổ sung,Ghi chú">
-        <o-lines model="Hoạt động chi tiết" readonly>{"columns": ["Kiện", "Sản phẩm", "Số lô", "HSD", "QC", "Vị trí đích", "SL (kg)|num"], "rows": [["P04149", "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", "30/11/2027", "Đạt", "A07-51-2", "1.000"], ["P04150", "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", "30/11/2027", "Đạt", "A07-51-2", "1.000"], ["P04151", "[33100000901] Malt Pilsner bao 25 kg", "ML2611B", "15/12/2027", "Đạt", "A07-52-2", "1.000"], ["P04151", "[33200000902] Hoa bia viên Cascade 5 kg", "HB2610C", "31/10/2028", "Đạt", "A07-52-2", "180"]], "footer": ["Tổng", "", "", "", "", "", "3.180"]}</o-lines>
+        <o-lines model="Hoạt động chi tiết" readonly>{"columns": ["Kiện", "Sản phẩm", "Số lô", "HSD", "QC", "Vị trí đích", "SL (kg)|num"], "rows": [["P04149", "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", "30/11/2027", "Đạt", "A07-51-2", "1.000"], ["P04150", "[33100000901] Malt Pilsner bao 25 kg", "ML2611A", "30/11/2027", "Đạt", "A07-52-2", "1.000"], ["P04151", "[33100000901] Malt Pilsner bao 25 kg", "ML2611B", "15/12/2027", "Đạt", "A07-53-2", "1.000"], ["P04151", "[33200000902] Hoa bia viên Cascade 5 kg", "HB2610C", "31/10/2028", "Đạt", "A07-53-2", "180"]], "footer": ["Tổng", "", "", "", "", "", "3.180"]}</o-lines>
       </o-notebook>
     </o-sheet>
-    <o-chatter>{"followers": 2, "messages": [{"avatar": "K1", "who": "Nhân viên kho 1", "when": "29/12/2026 14:32", "body": "Sẵn sàng → Hoàn tất (từ máy quét). Tạo phiếu KHY/IN/00013 cho 20 kg còn thiếu.", "log": true}]}</o-chatter>
+    <o-chatter>{"followers": 2, "messages": [{"avatar": "K1", "who": "Admin kho", "when": "29/12/2026 14:32", "body": "Sẵn sàng → Hoàn tất (từ máy quét). Tạo phiếu KHY/IN/00013 cho 20 kg còn thiếu.", "log": true}]}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.01.09", "Phiếu nhập kho Hoàn tất"]], "cn": [["CN-02", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"]], "ai": "Bộ phận kho", "tb": "Hệ thống tự chạy, xem trên máy tính", "lam": ["Phiếu tự chuyển sang Hoàn tất sau khi xác nhận trên máy quét.", "Bấm In phiếu nhập kho để in bản lưu chứng từ."], "luu_y": ["Hệ thống tăng tồn theo ô kệ, lô, HSD và ghi bút toán nhập kho.", "Nhận thiếu thì phần còn lại nằm ở phiếu mới KHY/IN/00013.", "Phiếu QC Không đạt: toàn bộ hàng ở KHY04, Phòng Mua hàng lập yêu cầu xuất trả nhà cung cấp theo quy trình INV.06."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.01.09", "Admin kho đóng lệnh nhập kho"], ["INV.01.10", "Phiếu nhập kho Hoàn tất"]], "cn": [["CN-02", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Mở phiếu đang ở Chờ đóng lệnh. Kiểm tra số lượng, số lô, vị trí thủ kho đã xác nhận.", "Bấm Đóng lệnh. Không cần chờ phần còn lại.", "Bấm In phiếu nhập kho để in bản lưu chứng từ."], "luu_y": ["Phần còn lại nằm ở phiếu mới, hệ thống đã tạo lúc thủ kho xác nhận. Hàng về thì làm phiếu mới như phiếu đầu. Nhà cung cấp không giao nữa thì hủy phiếu mới.", "Đóng lệnh xong phiếu mới Hoàn tất, hệ thống mới tăng tồn theo vị trí, lô, HSD và ghi bút toán nhập kho.", "Sai số lượng hoặc vị trí thì báo thủ kho kiểm lại trước khi đóng lệnh.", "Phiếu QC Không đạt: toàn bộ hàng ở KHY04, Phòng Mua hàng lập yêu cầu xuất trả nhà cung cấp theo quy trình INV.06."], "loi": []}</o-ghi-chu>
 
 <script>
-(() => { const d = DL.n01(), h = d.kien.flatMap(p => p.h.map(x => [p.ma, `[${x.sp}] ${x.ten}`, x.lo, x.hsd, DL.dat(x.lo) ? "Đạt" : "Không đạt", d.cat[p.ma], DL.so(x.sl)]));
-  DL.bang("o-lines", null, h, ["Tổng", "", "", "", "", "", DL.so(d.nhan.reduce((a, n) => a + n.sl, 0))]); DL.dem("Kiểm tra QC", d.nhan.length); DL.dem("Kiện hàng", d.kien.length);
-  const con = d.thieu.length && d.moi; document.querySelector('o-field[label="Phiếu cho phần còn lại"]').textContent = con ? "KHY/IN/00013" : "Không có";
-  DL.kyLuc(0, "Sẵn sàng → Hoàn tất (từ máy quét)." + (con ? " Tạo phiếu KHY/IN/00013 cho phần còn thiếu: " + d.thieu.map(t => `${t.ten} ${DL.so(t.thieu)} kg`).join(", ") + "." : "")); })();
+DL.doiSo();
+(() => { const d = DL.n01(), h = d.kien.flatMap(p => p.h.map(x => [p.ma, `[${x.sp}] ${x.ten}`, x.lo, x.hsd, DL.dat() ? "Đạt" : "Không đạt", d.cat[p.ma], DL.so(x.sl)]));
+  DL.bang("o-lines", null, h, ["Tổng", "", "", "", "", "", DL.so(d.nhan.reduce((a, n) => a + n.sl, 0))]); DL.dem("Kiểm tra QC", d.nhan.length); DL.dem("Kiện hàng", d.kien.length); })();
+const G = JSON.parse(document.querySelector("o-smart").textContent);
+OU.ready(() => {
+  const K = KT, s = K.s("inv01"), B = ["Nháp", "Sẵn sàng", "Chờ đóng lệnh", "Hoàn tất"], thieu = DL.n01().thieu, sau = DL.so01(DL.lan01() + 1);
+  const xem = i => K.xemO(B.slice(2), i, k => {
+    const con = thieu.length, chu = thieu.map(t => `${DL.so(t.thieu)} kg ${t.ten}`).join(", ");
+    K.tt(B, B[k + 2], k ? "In phiếu nhập kho|go=MU-INV-098,Trả hàng" : "Đóng lệnh|primary,In phiếu nhập kho|go=MU-INV-098"); K.dat("Phiếu cho phần còn lại", con ? sau : "Không có");
+    K.dat("Ngày hiệu lực", k ? "29/12/2026 14:45" : ""); K.lai(document.querySelector("o-smart"), {}, JSON.stringify(k ? G : G.filter(b => b.label !== "Bút toán")));
+    K.ky([...(k ? [["Admin kho", "29/12/2026 14:45", "Đóng lệnh: Chờ đóng lệnh → Hoàn tất. Tăng tồn, ghi bút toán."]] : []), ["Thủ kho", "29/12/2026 14:32", "Xác nhận từ máy quét: Sẵn sàng → Chờ đóng lệnh. Chưa tăng tồn." + (con ? ` Tạo phiếu ${sau} cho phần còn lại: ${chu}.` : "")]]);
+    if (k) K.viec("<b>Đã đóng lệnh, tồn kho đã tăng</b>In phiếu lưu chứng từ hoặc xem tồn theo vị trí." + (con ? ` Còn ${chu} chờ nhập ở phiếu ${sau}.` : ""), [["Xem tồn theo vị trí", "MU-INV-045"], ...(con ? [[`Nhập tiếp phiếu ${sau}`, () => { DL.tiep01(); K.go("MU-INV-038"); }]] : []), ["In phiếu nhập kho", "MU-INV-098"]]); else K.viec("<b>Admin kho đóng lệnh</b>Thủ kho đã xác nhận, tồn chưa tăng. Kiểm tra số lượng, vị trí rồi bấm Đóng lệnh trên phiếu." + (thieu.length ? ` Còn ${chu} nằm ở phiếu ${sau}.` : ""));
+  });
+  K.nut({ "Đóng lệnh": () => { DL.ghi("inv01", { cho: 1, xong: 1 }); xem(1); } });
+  xem(s.cho && !s.xong ? 0 : 1);
+});
 </script>
 
 </body>

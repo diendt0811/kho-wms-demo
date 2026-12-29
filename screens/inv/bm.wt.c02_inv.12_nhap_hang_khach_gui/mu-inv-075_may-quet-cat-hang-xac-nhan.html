@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-075 — Máy quét – cất hàng, thủ kho xác nhận</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="7" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Nhận và xếp pallet|go=MU-INV-074,Cất và xác nhận|go=MU-INV-075,Đóng lệnh|go=MU-INV-073,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-075" view="Mobile" model="Phiếu nhập kho trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.12.12", "Cất hàng vào vị trí đã cấp cho khách"], ["INV.12.13", "Thủ kho xác nhận phiếu nhập kho"]], "cn": [["CN-02", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-03", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"], ["CN-01", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"]], "ai": "Thủ kho", "tb": "Máy quét", "lam": ["Quét mã pallet hoặc tích chọn trên máy, rồi quét mã vị trí.", "Khu giá kệ: cất từng pallet, mỗi vị trí một pallet.", "Khu mặt sàn: chọn được nhiều pallet rồi quét vị trí một lần.", "Thủ kho kiểm lại lô, số lượng, vị trí rồi bấm Thủ kho xác nhận."], "luu_y": ["Chỉ cất vào vị trí đã cấp cho khách.", "Hàng hỏng cất vào ô của khách, được để chung pallet với hàng Good.", "Nhận chưa đủ thì khi xác nhận, hệ thống tạo phiếu mới cho phần còn lại để nhập tiếp.", "Thủ kho xác nhận thì tồn chưa tăng. Admin kho đóng lệnh trên máy tính mới cộng tồn."], "loi": [["Vị trí đã có pallet", "Giá kệ mỗi vị trí chỉ để một pallet. Chọn vị trí trống khác hoặc mặt sàn."], ["Giá kệ chỉ cất từng pallet", "Bỏ chọn bớt, cất từng pallet, hoặc quét vị trí mặt sàn."], ["Vị trí thuộc khách B", "Cất vào vị trí đã cấp cho khách A trên hợp đồng."], ["Hàng của khách không để ở khu hàng lỗi", "Hàng hỏng của khách vẫn cất vào ô của khách."]]}</o-ghi-chu>
+<script>
+const so = KT.so, SP = KT.SP, CU = KT.ton0(), O = ["A05-13-1", "A05-13-2", "A05-13-3", "H01", "A05-11-1", "A06-11-1", "KHY04"];
+const chon = s => s.k.filter(k => k.chon), co = s => { const d = {}; CU.forEach(p => { d[p.vt] = [p.ma]; }); s.k.forEach(k => { if (k.o && !(d[k.o] ||= []).includes(k.ma)) d[k.o].push(k.ma); }); return d; };
+const goiY = s => { const c = chon(s), d = co(s); if (!c.length) return ""; if (c.length > 1) return "H01"; const p = c[0].cu && CU.find(q => q.ma === c[0].ma); return p ? p.vt : O.slice(0, 3).find(o => !d[o]) || "H01"; };
+const dong = q => `${SP[q.sp].ten}, lô ${KT.e(q.lo)}: <b>${so(q.sl)}</b> thùng`;
+MayQuet({
+  dau: () => { const n = KT.n12(); return { man: "cat", con: KT.con12(n), k: n.kien.map(k => ({ ...k, o: "", chon: 0 })) }; },
+  ten: s => ({ cat: "Cất hàng", soat: "Thủ kho kiểm lại", xong: "KHY/IN/00018" })[s.man],
+  buoc: s => [["Pallet", "Vị trí", "Thủ kho xác nhận"], s.man === "cat" ? chon(s).length ? 1 : 0 : 2],
+  oquet: s => s.man !== "cat" ? null : chon(s).length ? { nhan: "Quét vị trí cất", goi: goiY(s) } : { nhan: "Quét mã pallet, hoặc tích chọn ở dưới", goi: "P0..." },
+  man(s) {
+    if (s.man === "xong") return `<div class="mq-cho"><b>Thủ kho đã xác nhận</b><span>Phiếu chuyển sang Chờ đóng lệnh.${s.con.length ? `<br>Đã tạo phiếu KHY/IN/00019 để nhập tiếp ${so(KT.tong(s.con))} thùng còn lại.` : ""}<br>Tồn của khách A chưa tăng. Admin kho đóng lệnh mới cộng tồn.</span></div>`;
+    if (s.man === "soat") return (s.con.length ? `<div class="mq-the hong"><h4>Chưa nhận đủ, còn ${so(KT.tong(s.con))} thùng</h4>${s.con.map(d => `<p>${SP[d.sp].ten}, lô ${KT.e(d.lo)}: còn <b>${so(d.sl)}</b> thùng</p>`).join("")}<p>Xác nhận thì hệ thống tạo phiếu KHY/IN/00019 cho phần còn lại.</p></div>` : "") + s.k.map((p, i) => `<div class="mq-the du"><h4>${p.ma}</h4>${p.h.map(q => `<p>${dong(q)}</p>`).join("")}<div class="sl">Vị trí<b>${p.o}</b></div><button class="nho" data-bam="doi:${i}">Đổi vị trí</button></div>`).join("");
+    const c = chon(s);
+    return (c.length ? `<div class="mq-dich">${c.length} pallet, đưa tới<b>${goiY(s)}</b>${goiY(s) === "H01" ? "Mặt sàn, để được nhiều pallet" : "Giá kệ, mỗi vị trí một pallet"}</div>` : "") + `<p style="margin:0 0 10px;font-size:14px">Đã cất <b>${s.k.filter(k => k.o).length} / ${s.k.length}</b> pallet của khách A</p>` + s.k.map((k, i) => k.o ? `<div class="mq-the du"><h4>${k.ma}</h4><div class="sl">Vị trí<b>${k.o}</b></div></div>`
+      : `<div class="mq-the ${k.chon ? "dang" : ""}"><button class="mq-chon ${k.chon ? "co" : ""}" data-bam="chon:${i}" role="checkbox" aria-checked="${!!k.chon}"><i>${k.chon ? "✓" : ""}</i><span><h4>${k.ma}</h4>${k.h.map(q => `<p>${dong(q)}</p>`).join("")}</span></button></div>`).join("");
+  },
+  chan: s => ({ cat: chon(s).length ? `<button data-bam="bo">Bỏ chọn</button>` : "", soat: `<button class="chinh" data-bam="kt">Thủ kho xác nhận</button>`, xong: `<button data-go="MU-INV-068">Xem tồn</button><button class="chinh" data-go="MU-INV-073">Mở phiếu nhập kho</button>` })[s.man],
+  viec: s => s.man === "cat" ? chon(s).length ? "<b>Quét mã vị trí</b>Thử quét A05-11-1 là ô kệ đã có pallet, hoặc A06-11-1 của khách B để xem máy báo." : "<b>Quét mã pallet</b>Lên giá kệ thì cất từng pallet. Để mặt sàn thì chọn được nhiều pallet." : ({ soat: "<b>Thủ kho kiểm lại lô, số lượng, vị trí</b>Đúng rồi thì bấm Thủ kho xác nhận.", xong: "<b>Chuyển cho admin kho đóng lệnh</b>Mở phiếu nhập kho trên máy tính, bấm Đóng lệnh." })[s.man],
+  nhom: s => s.man === "cat" ? chon(s).length ? ["vitri"] : ["pallet"] : [], them: s => s.man === "cat" ? ["pallet", "vitri"] : [],
+  ma: s => ({ phieu: [{ ma: "KHY/IN/00018", ten: "Phiếu nhập kho", mo: "Đã mở, khách A" }], pallet: s.k.map(k => ({ ma: k.ma, ten: "Mã gắn trên pallet", mo: k.o ? "Đã cất ở " + k.o : k.h.map(q => `${q.lo}, ${so(q.sl)}`).join("; "), nghi: !!k.o })), hang: "Bước này không quét hàng.", vitri: KT.vt([...new Set([...O.slice(0, 4), ...s.k.filter(k => k.cu).map(k => CU.find(c => c.ma === k.ma).vt), ...O.slice(4)])], co(s), goiY(s)) }),
+  quet(s, ma, m) {
+    const j = s.k.findIndex(k => k.ma === ma);
+    if (j >= 0) { if (s.k[j].o) return m.loi("Pallet này đã cất ở " + s.k[j].o); s.k[j].chon = 1; return m.ok("Đã chọn " + ma); }
+    if (/^P\d/.test(ma)) return m.loi("Pallet " + ma + " không thuộc phiếu này");
+    const c = chon(s), l = KT.loiVt(ma, co(s), c.map(k => k.ma)); if (l) return m.loi(l); if (!c.length) return m.loi("Quét hoặc tích chọn pallet trước, rồi mới quét vị trí");
+    c.forEach(k => { k.o = ma; k.chon = 0; }); if (s.k.every(k => k.o)) s.man = "soat"; m.ok(`Đã cất ${c.map(k => k.ma).join(", ")} vào ${ma}`);
+  },
+  bam(s, v, g, m) {
+    if (v === "chon") s.k[g].chon = s.k[g].chon ? 0 : 1; if (v === "bo") s.k.forEach(k => { k.chon = 0; }); if (v === "doi") { s.k[g].o = ""; s.k[g].chon = 1; s.man = "cat"; }
+    if (v === "kt") { s.man = "xong"; m.ok("Phiếu ở trạng thái Chờ đóng lệnh"); const n = KT.n12(); KT.ghi("t12", { dong: n.dong, nhan: n.nhan, phi: n.phi, gui: 1, duyet: 1, cho: 1, xong: 0, kien: s.k.map(({ ma, cu, h }) => ({ ma, cu, h })), cat: Object.fromEntries(s.k.map(k => [k.ma, k.o])) }); }
+  }
+});
+OU.ready(() => KT.viec("<b>Cất pallet vào vị trí của khách A, thủ kho xác nhận</b>Khu giá kệ mỗi vị trí một pallet. Khu mặt sàn một vị trí để nhiều pallet."));
+</script>
+
+</body>
+</html>

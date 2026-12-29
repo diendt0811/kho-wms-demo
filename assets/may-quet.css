@@ -28,7 +28,9 @@ o-may-quet button:focus-visible,o-may-quet input:focus-visible{outline:3px solid
 .mq-the h4{margin:0 0 3px;font-size:16px}.mq-the p{margin:2px 0;font-size:14px;color:#4b5563}
 .mq-the .sl{display:flex;justify-content:space-between;align-items:baseline;margin-top:5px;font-size:14px}.mq-the .sl b{font-size:20px;font-variant-numeric:tabular-nums}
 .mq-the .lo{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e5e7eb;padding-top:6px;margin-top:6px;font-size:14px}
-.mq-the button.nho{border:0;background:none;color:#01646a;font-weight:600;padding:6px 0;min-height:36px}
+.mq-the button.nho{border:1px solid #017e84;border-radius:6px;background:#fff;color:#01646a;font-weight:600;padding:6px 14px;min-height:38px;margin-top:8px}
+.mq-the button.nho:is([data-bam^="phieu"],[data-bam^="pl:"],[data-bam^="lo:"],[data-bam^="vt:"]){display:block;width:100%;min-height:46px;background:#017e84;color:#fff;font-size:16px}
+.mq-the button.nho:is([data-bam^="phieu"],[data-bam^="pl:"],[data-bam^="lo:"],[data-bam^="vt:"]):active{background:#01565a}
 .mq-o{display:block;margin-bottom:11px;font-size:14px;font-weight:600}.mq-o input,.go input{display:block;width:100%;min-height:50px;margin-top:4px;padding:0 12px;font:600 19px "Segoe UI",Roboto,sans-serif;border:1px solid #858b95;border-radius:6px;background:#fff;color:#1f2937}
 .mq-o input.dang{border:2px solid #017e84}
 .go{display:flex;gap:8px;margin-bottom:12px}.go input{margin:0;min-width:0;font-size:16px}.go button{padding:0 16px;border:0;border-radius:6px;background:#017e84;color:#fff;font-weight:600}

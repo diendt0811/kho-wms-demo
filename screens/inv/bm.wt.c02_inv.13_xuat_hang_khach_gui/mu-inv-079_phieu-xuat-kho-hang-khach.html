@@ -16,15 +16,15 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.13 Xuất hàng khách gửi" active="4" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,Lấy tròn pallet|go=MU-INV-080,Lấy lẻ|go=MU-INV-081,Phiếu giao hàng|go=MU-INV-083,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="4" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,In phiếu soạn hàng|go=MU-INV-083,Soạn hàng|go=MU-INV-080,In biên bản|go=MU-INV-083,Giao hàng|go=MU-INV-081,Đóng lệnh|go=MU-INV-079,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-079" view="Form" model="Phiếu xuất kho"
           version="v1" date="29/12/2026" status="draft">
-  <o-navbar that="ton-kho" user="K1"></o-navbar>
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Phiếu xuất kho,KHY/OUT/00032" pager="1 / 12" primary="Mới"></o-control-panel>
   <o-raw><div class="in-chon"></div></o-raw>
   <o-form model="Phiếu xuất kho">
-    <o-statusbar buttons="Xác nhận|primary,In phiếu soạn hàng|go=MU-INV-083,Hủy" steps="Nháp|done,Sẵn sàng|active,Hoàn tất"></o-statusbar>
+    <o-statusbar buttons="In phiếu soạn hàng|go=MU-INV-083,Hủy" steps="Nháp|done,Sẵn sàng|active,Chờ xuất,Chờ đóng lệnh,Hoàn tất"></o-statusbar>
     <o-sheet>
       <o-smart>[{"icon": "📄", "count": "1", "label": "Yêu cầu xuất", "go": "MU-INV-077"}]</o-smart>
       <o-title value="KHY/OUT/00032" sub="Phiếu xuất kho"></o-title>
@@ -37,32 +37,35 @@
         <o-col>
           <o-field label="Ngày đã lên lịch" widget="datetime">30/12/2026 17:30</o-field>
           <o-field label="Chứng từ gốc" widget="char">YCX/2026/00021</o-field>
-          <o-field label="Phiếu cho phần còn thiếu" widget="many2one">Không có</o-field>
+          <o-field label="Phiếu cho phần còn lại" widget="many2one">Không có</o-field>
         </o-col>
       </o-group>
       <o-notebook tabs="Hoạt động chi tiết|active,Thông tin bổ sung,Ghi chú">
         <o-raw><div class="kt-bao" hidden></div></o-raw>
-        <o-lines model="Hoạt động chi tiết" readonly>{"columns": ["Vị trí", "Kiện", "Sản phẩm", "Số lô", "Trạng thái", "Cách lấy", "Giữ (thùng)|num", "Đã lấy|num"], "rows": [["A05-12-1", "P04138", "[KA-BQ200] Bánh quy bơ hộp 200 g, thùng 20", "BQ2610A", "Good", "Tròn pallet", "40", "0"], ["A05-11-1", "P04135", "[KA-NC500] Nước cam chai 500 ml, thùng 24", "NC2610A", "Good", "Lấy lẻ", "20", "0"]]}</o-lines>
+        <o-lines model="Hoạt động chi tiết" readonly>{"columns": ["Vị trí", "Kiện", "Sản phẩm", "Số lô", "Trạng thái", "Cách lấy", "Giữ (thùng)|num", "Đã lấy|num"], "rows": [["A05-12-2", "P04138", "[KA-BQ200] Bánh quy bơ hộp 200 g, thùng 20", "BQ2610A", "Good", "Pallet lẻ, lấy hết", "25", "0"], ["A05-11-2", "P04135", "[KA-NC500] Nước cam chai 500 ml, thùng 24", "NC2610A", "Good", "Pallet lẻ, lấy một phần", "20", "0"], ["A05-12-3", "P04139", "[KA-BQ200] Bánh quy bơ hộp 200 g, thùng 20", "BQ2610A", "Good", "Pallet tròn, mở lấy lẻ", "15", "0"]]}</o-lines>
       </o-notebook>
     </o-sheet>
     <o-chatter>{"followers": 2, "messages": []}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.13.08", "Tạo phiếu xuất kho, giữ hàng"], ["INV.13.15", "Xác nhận phiếu xuất kho"], ["INV.13.16", "Giảm tồn của khách, cập nhật phiếu yêu cầu"]], "cn": [["CN-17", "Phiếu xuất kho", "Tồn kho > Xuất kho", "Inventory > Deliveries"]], "ai": "Hệ thống; Bộ phận kho", "tb": "Máy tính", "lam": ["Hệ thống tạo phiếu từ phiếu yêu cầu và giữ hàng theo lô khách chỉ định, không chỉ định thì theo FIFO.", "Bấm In phiếu soạn hàng, mang ra kho.", "Soạn hàng bằng máy quét. Giao hàng, ký phiếu giao hàng rồi mới xác nhận."], "luu_y": ["Chỉ giữ hàng Good và NearExp. Hàng On Hold không giữ trong mọi trường hợp.", "Dòng phí nằm ở phiếu yêu cầu. Không ghi giá vốn, không ghi bút toán."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.13.08", "Tạo phiếu xuất kho, giữ hàng"], ["INV.13.17", "Admin kho xác nhận, đóng lệnh xuất kho"], ["INV.13.18", "Giảm tồn của khách, cập nhật phiếu yêu cầu"]], "cn": [["CN-17", "Phiếu xuất kho", "Tồn kho > Xuất kho", "Inventory > Deliveries"]], "ai": "Hệ thống; Admin kho", "tb": "Máy tính", "lam": ["Hệ thống tạo phiếu từ phiếu yêu cầu và giữ hàng theo lô khách chỉ định, không chỉ định thì theo FIFO.", "Admin kho in phiếu soạn hàng. Thủ kho lấy hàng theo phiếu bằng máy quét. Quét xong phiếu sang Chờ xuất.", "Admin kho in biên bản giao hàng. Thủ kho giao hàng cho khách, bấm Đã giao. Phiếu sang Chờ đóng lệnh.", "Admin kho kiểm tra số đã lấy, xác nhận và bấm Đóng lệnh. Lúc này mới trừ tồn."], "luu_y": ["Trong cùng một lô, giữ pallet lẻ trước, pallet tròn sau. Xuất theo FIFO thì mỗi mặt hàng chỉ còn một pallet lẻ.", "Pallet lấy xong còn hàng thì cất về vị trí cũ hoặc vị trí trống mới, xem cột Cất lại ở.", "Lấy chưa đủ: hệ thống tạo phiếu mới cho phần còn lại khi thủ kho xác nhận số thực có. Khách không lấy nữa thì hủy phiếu mới.", "Tồn chỉ giảm khi admin kho đóng lệnh.", "Chỉ giữ hàng Good và NearExp. Hàng On Hold không giữ trong mọi trường hợp.", "Dòng phí nằm ở phiếu yêu cầu. Không ghi giá vốn, không ghi bút toán."], "loi": []}</o-ghi-chu>
 <script>
 OU.ready(() => {
-  const K = KT, n = K.n13(), x = document.querySelector("o-lines"), B = ["Nháp", "Sẵn sàng", "Hoàn tất"], bo = K.ton(1).flatMap(p => p.h.filter(h => h.hold && n.dong.some(d => d.sp === h.sp && !d.lo)).map(h => `${h.lo} ở pallet ${p.ma}`));
-  K.xemO(["Sẵn sàng", "Hoàn tất"], n.xong ? 1 : 0, k => {
-    const da = l => k ? (n.lay.find(z => z.ma === l.ma && z.lo === l.lo) || {}).da || 0 : 0, thieu = n.giu.reduce((a, l) => a + l.sl - da(l), 0), con = k && thieu > 0 && n.moi;
-    K.tt(B, B[k + 1], k ? "In phiếu giao hàng|go=MU-INV-083,Trả hàng" : "Xác nhận|primary,In phiếu soạn hàng|go=MU-INV-083,Hủy"); K.dat("Phiếu cho phần còn thiếu", con ? "KHY/OUT/00033" : "Không có");
-    K.lai(document.querySelector("o-smart"), {}, JSON.stringify([{ icon: "📄", count: "1", label: "Yêu cầu xuất", go: k ? "MU-INV-101" : "MU-INV-077" }]));
+  const K = KT, n = K.n13(), x = document.querySelector("o-lines"), B = ["Nháp", "Sẵn sàng", "Chờ xuất", "Chờ đóng lệnh", "Hoàn tất"], bo = K.ton(1).flatMap(p => p.h.filter(h => h.hold && n.dong.some(d => d.sp === h.sp && !d.lo)).map(h => `${h.lo} ở pallet ${p.ma}`));
+  const xem = d => K.xemO(B.slice(1), d, k => {
+    const da = l => k ? (n.lay.find(z => z.ma === l.ma && z.lo === l.lo) || {}).da || 0 : 0, thieu = n.giu.reduce((a, l) => a + l.sl - da(l), 0), con = k && thieu > 0;
+    K.tt(B, B[k + 1], ["In phiếu soạn hàng|go=MU-INV-083,Hủy", "In biên bản giao hàng|primary|go=MU-INV-083,Hủy", "Đóng lệnh|primary,In biên bản giao hàng|go=MU-INV-083", "In biên bản giao hàng|go=MU-INV-083,Trả hàng"][k]); K.lai(document.querySelector("o-luong"), { active: k > 1 ? 9 : 4 }); K.dat("Phiếu cho phần còn lại", con ? "KHY/OUT/00033" : "Không có");
+    K.lai(document.querySelector("o-smart"), {}, JSON.stringify([{ icon: "📄", count: "1", label: "Yêu cầu xuất", go: k > 2 ? "MU-INV-101" : "MU-INV-077" }]));
     K.bao(!k && bo.length ? `Theo FIFO thì đến lượt lô ${bo.map(K.e).join(", ")}, nhưng lô này đang On Hold nên hệ thống giữ lô tiếp theo.` : "", "xanh");
-    K.bang(x, ["Vị trí", "Kiện", "Sản phẩm", "Số lô", "Trạng thái", "Cách lấy", "Giữ (thùng)|num", "Đã lấy|num"], n.giu.map(l => [l.vt, l.ma, K.ten(l.sp), l.lo, K.nhan(l.tt, K.ban(l.tt)), l.tron ? "Tròn pallet" : "Lấy lẻ", K.so(l.sl), K.so(da(l))]), ["Tổng", "", "", "", "", "", K.so(K.tong(n.giu)), K.so(n.giu.reduce((a, l) => a + da(l), 0))]);
-    K.ky([...(k ? [["Nhân viên kho 1", "30/12/2026 17:40", "Sẵn sàng → Hoàn tất (từ máy quét). Giảm tồn của khách A, không ghi bút toán." + (con ? ` Tạo phiếu KHY/OUT/00033 cho ${K.so(thieu)} thùng còn thiếu.` : "")]] : []), ["Hệ thống", "30/12/2026 16:50", "Tạo từ phiếu yêu cầu YCX/2026/00021. Đã giữ hàng, trạng thái: Sẵn sàng."]]);
-    if (k) K.viec("<b>Phiếu xuất kho đã Hoàn tất</b>Số thực xuất đã ghi về phiếu yêu cầu.", [["Kiểm lại phí", "MU-INV-101"], ["Xem tồn của khách", "MU-INV-068"]]);
-    else K.viec("<b>Soạn hàng theo pallet, lô đã giữ</b>In phiếu soạn hàng rồi mở máy quét. Khách hủy ở bước này thì xem nhánh hủy.", [["Quét soạn hàng", n.giu.some(l => l.tron) ? "MU-INV-080" : "MU-INV-081"], ["In phiếu soạn hàng", "MU-INV-083"], ["Khách hủy yêu cầu", "MU-INV-082"]]);
+    K.bang(x, ["Vị trí", "Kiện", "Sản phẩm", "Số lô", "Trạng thái", "Cách lấy", "Giữ (thùng)|num", "Đã lấy|num", ...(k ? ["Cất lại ở"] : [])], n.giu.map(l => [l.vt, l.ma, K.ten(l.sp), l.lo, K.nhan(l.tt, K.ban(l.tt)), K.cach(l), K.so(l.sl), K.so(da(l)), ...(k ? [l.tron ? "Hết pallet" : (n.doi[l.ma] || l.vt) === l.vt ? l.vt + " (vị trí cũ)" : n.doi[l.ma] + " (vị trí mới)"] : [])]), ["Tổng", "", "", "", "", "", K.so(K.tong(n.giu)), K.so(n.giu.reduce((a, l) => a + da(l), 0)), ...(k ? [""] : [])]);
+    K.ky([...(k > 2 ? [["Admin kho", "30/12/2026 17:50", "Xác nhận, đóng lệnh: Chờ đóng lệnh → Hoàn tất. Giảm tồn của khách A, không ghi bút toán."]] : []), ...(k > 1 ? [["Thủ kho", "30/12/2026 17:40", "Đã giao hàng, xác nhận từ máy quét: Chờ xuất → Chờ đóng lệnh. Chưa giảm tồn."]] : []), ...(k ? [["Thủ kho", "30/12/2026 17:20", "Quét xong: Sẵn sàng → Chờ xuất." + (con ? ` Tạo phiếu KHY/OUT/00033 cho ${K.so(thieu)} thùng còn lại.` : "")]] : []), ["Hệ thống", "30/12/2026 16:50", "Tạo từ phiếu yêu cầu YCX/2026/00021. Đã giữ hàng, trạng thái: Sẵn sàng."]]);
+    if (k > 2) K.viec("<b>Đã đóng lệnh, tồn của khách A đã giảm</b>Số thực xuất đã ghi về phiếu yêu cầu." + (con ? ` Còn ${K.so(thieu)} thùng chờ xuất ở phiếu KHY/OUT/00033.` : ""), [["Xem tồn của khách", "MU-INV-068"], ["Kiểm lại phí", "MU-INV-101"], ...(con ? [["Xem phiếu KHY/OUT/00033", () => K.xemCon("KHY/OUT/00033", K.con13(n))]] : [])]);
+    else if (k > 1) K.viec("<b>Admin kho đóng lệnh</b>Thủ kho đã xác nhận giao hàng, tồn chưa giảm. Kiểm tra cột Đã lấy rồi bấm Đóng lệnh trên phiếu.");
+    else if (k) K.viec("<b>Hàng đã soạn xong, chờ xuất</b>In biên bản giao hàng rồi giao cho khách.", [["In biên bản giao hàng", "MU-INV-083"], ["Giao hàng", "MU-INV-081"]]);
+    else K.viec("<b>Admin kho in phiếu soạn hàng, giao cho thủ kho</b>Phiếu ghi vị trí, pallet, lô, số lượng cần lấy. Khách hủy ở bước này thì xem nhánh hủy.", [["In phiếu soạn hàng", "MU-INV-083"], ["Quét soạn hàng", "MU-INV-080"], ["Khách hủy yêu cầu", "MU-INV-082"]]);
   });
-  K.nut({ "Xác nhận": () => K.hoi("Chưa soạn hàng", "Soạn hàng trên máy quét, giao hàng và ký phiếu giao hàng trước khi xác nhận.", [["Mở máy quét", () => K.go("MU-INV-080")], ["Đóng"]]), "Hủy": () => K.go("MU-INV-082") });
+  xem(n.xong ? 3 : n.xn ? 2 : n.cx ? 1 : 0);
+  K.nut({ "Đóng lệnh": () => { K.ghi("t13", { dong: n.dong, lay: n.lay, phi: n.phi, doi: n.doi, gui: 1, duyet: 1, cx: 1, in: 1, xn: 1, xong: 1 }); xem(3); }, "Hủy": () => K.go("MU-INV-082") });
 });
 </script>
 

@@ -5,23 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MU-INV-096 — Phiếu nhập thành phẩm – đủ pallet, chờ xác nhận</title>
+<title>MU-INV-096 — Phiếu nhập thành phẩm – xác nhận, đóng lệnh</title>
 <link rel="stylesheet" href="../../../assets/odoo19.css">
 <link rel="stylesheet" href="../../../assets/components.css">
 <link rel="stylesheet" href="../../../assets/may-quet.css">
 <link rel="stylesheet" href="../../../assets/dev.css">
 <link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
 <script src="../../../components/registry.js"></script>
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.09 Nhập kho thành phẩm" active="5" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="5" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Thủ kho xác nhận|go=MU-INV-096,Đóng lệnh|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<div class="kt-viec"></div>
 <o-screen id="MU-INV-096" view="Form" model="Phiếu nhập thành phẩm"
-          version="v5" date="29/12/2026" status="draft">
-  <o-navbar that="san-xuat" user="SX"></o-navbar>
+          version="v6" date="29/12/2026" status="draft">
+  <o-navbar that="san-xuat" user="TK"></o-navbar>
   <o-control-panel breadcrumb="Phiếu nhập TP/BTP|go=MU-INV-047,KSX/IN/00041" pager="1 / 3" primary="Mới"></o-control-panel>
+  <o-raw><div class="in-chon"></div></o-raw>
   <o-form model="Phiếu nhập thành phẩm">
-    <o-statusbar buttons="Xác nhận|primary|go=MU-INV-097,In phiếu nhập kho|go=MU-INV-099,Hủy" steps="Nháp|done,Sẵn sàng|active,Hoàn tất"></o-statusbar>
+    <o-statusbar buttons="Thủ kho xác nhận|primary,In phiếu nhập kho|go=MU-INV-099,Hủy" steps="Nháp|done,Sẵn sàng|active,Chờ đóng lệnh,Hoàn tất"></o-statusbar>
     <o-sheet>
       <o-smart>[{"icon": "⚙", "count": "1", "label": "Lệnh sản xuất"}, {"icon": "▣", "count": "2", "label": "Kiện hàng"}]</o-smart>
       <o-title value="KSX/IN/00041" sub="Phiếu nhập thành phẩm"></o-title>
@@ -47,12 +50,21 @@
     <o-chatter>{"followers": 2, "messages": [{"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:42", "body": "Xếp 2 pallet P04153, P04148. Quét đủ 14 serial vỏ keg (từ máy quét).", "log": true}, {"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:10", "body": "Tạo từ lệnh KSX/CKEG/00018. Chia 14 keg cho 3 lô.", "log": true}]}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.09.04", "Xác nhận phiếu nhập vào kho sản xuất – Thành phẩm"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất", "tb": "Máy tính", "lam": ["Kiểm tra số lượng 3 lô, mã pallet, số serial vỏ keg.", "Bấm Xác nhận."], "luu_y": ["Xác nhận được khi chưa có kết quả FQC.", "Bia keg thiếu serial thì chưa xác nhận được."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.09.04", "Thủ kho xác nhận phiếu nhập thành phẩm"], ["INV.09.05", "Admin kho đóng lệnh nhập kho"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Thủ kho; Admin kho", "tb": "Máy tính hoặc máy quét", "lam": ["Thủ kho kiểm tra số lượng 3 lô, mã pallet, vị trí, số serial vỏ keg rồi bấm Thủ kho xác nhận.", "Admin kho kiểm tra lại, bấm Đóng lệnh."], "luu_y": ["Thủ kho xác nhận thì tồn chưa tăng. Đóng lệnh mới tăng tồn.", "Đóng lệnh được khi chưa có kết quả FQC.", "Mới nhập một phần thì khi thủ kho xác nhận, hệ thống tạo phiếu mới cho phần còn lại.", "Bia keg thiếu serial thì chưa xác nhận được."], "loi": []}</o-ghi-chu>
 
 <script>
 (() => { const d = DL.n09().kien, L = DL.L9, r = (loai, lo, kien, sl, vt = "KSX-H01") => { const s = String(sl); return [loai, L + lo, "27/06/2027", kien, vt, s, "keg", s]; };
   DL.bang("o-lines", null, [...d.map(p => r("Sản xuất", "-SX", p.ma, DL.cua(p), p.vt)), r("QC", "-QC", "Để riêng", 1), r("Lưu mẫu", "-LK", "Để riêng", 1)]); DL.dem("Kiện hàng", d.length);
   DL.kyLuc(0, `Xếp ${d.length} pallet ${d.map(p => p.ma).join(", ")}. Quét đủ 14 serial vỏ keg (từ máy quét).`); })();
+OU.ready(() => {
+  const K = KT, s = K.s("inv09"), B = ["Nháp", "Sẵn sàng", "Chờ đóng lệnh", "Hoàn tất"], n = DL.n09().kien;
+  const xem = i => K.xemO(B.slice(1, 3), i, k => {
+    K.tt(B, B[k + 1], (k ? "Đóng lệnh|primary" : "Thủ kho xác nhận|primary") + ",In phiếu nhập kho|go=MU-INV-099,Hủy"); K.lai(document.querySelector("o-luong"), { active: 5 + k }); K.lai(document.querySelector("o-navbar"), { user: k ? "AD" : "TK" });
+    K.ky([...(k ? [["Thủ kho", "29/12/2026 15:46", "Xác nhận: Sẵn sàng → Chờ đóng lệnh. Chưa tăng tồn."]] : []), ["Tổ Sản xuất", "29/12/2026 15:42", `Xếp ${n.length} pallet ${n.map(p => p.ma).join(", ")}. Quét đủ 14 serial vỏ keg (từ máy quét).`], ["Tổ Sản xuất", "29/12/2026 15:10", "Tạo từ lệnh KSX/CKEG/00018. Chia 14 keg cho 3 lô."]]);
+    K.viec(k ? "<b>Admin kho đóng lệnh</b>Thủ kho đã xác nhận, tồn chưa tăng. Kiểm tra rồi bấm Đóng lệnh trên phiếu." : "<b>Thủ kho kiểm lại hàng, xác nhận phiếu</b>Đối chiếu số lượng 3 lô, pallet, vị trí, serial rồi bấm Thủ kho xác nhận.");
+  });
+  K.nut({ "Thủ kho xác nhận": () => { DL.ghi("inv09", { xn: 1, xong: 0 }); xem(1); }, "Đóng lệnh": () => { DL.ghi("inv09", { xn: 1, xong: 1 }); K.go("MU-INV-097"); } }); xem(s.xn && !s.xong ? 1 : 0);
+});
 </script>
 
 </body>

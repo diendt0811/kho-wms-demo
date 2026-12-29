@@ -16,11 +16,11 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.12 Nhập hàng khách gửi" active="3" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="3" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Nhận và xếp pallet|go=MU-INV-074,Cất và xác nhận|go=MU-INV-075,Đóng lệnh|go=MU-INV-073,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-071" view="Form" model="Phiếu yêu cầu nhập hàng"
           version="v1" date="29/12/2026" status="draft">
-  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-navbar that="kho-cho-thue" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Yêu cầu nhập hàng|go=MU-INV-069,YCN/2026/00015" pager="1 / 12" primary="Mới"></o-control-panel>
   <o-form model="Phiếu yêu cầu nhập hàng">
     <o-statusbar buttons="Xác nhận|primary,Hủy phiếu" steps="Nháp|active,Chờ duyệt,Đang thực hiện,Hoàn tất"></o-statusbar>
@@ -47,14 +47,14 @@
     <o-chatter>{"followers": 2, "messages": []}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.12.04", "Thêm phí dịch vụ vào phiếu yêu cầu nhập"], ["INV.12.05", "Kiểm tra hạn mức hợp đồng"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"], ["CN-05", "Hợp đồng thuê kho", "Kho cho thuê > Hợp đồng", "Warehouse Rental > Contracts"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Bấm Thêm dòng phí, chọn mã phí, nhập số lượng theo tấn, lô, pallet hoặc nhãn.", "Xem dải nhắc: báo trước dưới 2 giờ là gấp, ngoài 8h – 16h là ngoài giờ. Có nhắc thì thêm dòng phụ thu.", "Bấm Xác nhận. Hệ thống so hàng sắp nhập với hạn mức hợp đồng."], "luu_y": ["Đơn giá lấy trên hợp đồng của khách, hợp đồng không có thì lấy ở danh mục Mã phí.", "Vừa gấp vừa ngoài giờ thì thêm cả hai dòng phụ thu.", "Hệ thống chỉ nhắc, không tự thêm phí.", "Mã phí trong bản demo là mã ví dụ."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.12.04", "Thêm phí dịch vụ vào phiếu yêu cầu nhập"], ["INV.12.05", "Kiểm tra hạn mức hợp đồng"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"], ["CN-05", "Hợp đồng thuê kho", "Kho cho thuê > Hợp đồng", "Warehouse Rental > Contracts"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Bấm Thêm dòng phí, chọn mã phí, nhập số lượng theo tấn, lô, pallet hoặc nhãn.", "Xem dải nhắc: báo trước dưới 2 giờ là gấp, ngoài 8h – 16h là ngoài giờ. Có nhắc thì thêm dòng phụ thu.", "Bấm Xác nhận. Hệ thống so hàng sắp nhập với hạn mức hợp đồng."], "luu_y": ["Đơn giá lấy trên hợp đồng của khách, hợp đồng không có thì lấy ở danh mục Mã phí.", "Vừa gấp vừa ngoài giờ thì thêm cả hai dòng phụ thu.", "Hệ thống chỉ nhắc, không tự thêm phí.", "Mã phí trong bản demo là mã ví dụ."], "loi": []}</o-ghi-chu>
 <script>
 const gui = () => { const n = KT.n12(), m = KT.hanMuc(n.dong), v = m.pl.vuot || m.kg.vuot; KT.ghi("t12", { dong: n.dong, gui: 1, tao: v ? 0 : 1 }); KT.go(v ? "MU-INV-072" : "MU-INV-073"); };
 const huy = () => KT.hoi("Hủy phiếu yêu cầu nhập", "Hủy phiếu này? Phiếu Đã hủy không tạo phiếu nhập kho.", [["Hủy phiếu", () => { KT.ghi("t12", { huy: 1 }); location.reload(); }], ["Đóng"]]);
 OU.ready(() => {
   KT.tabPhi("t12", { gio: ["2026-12-29T08:15", "2026-12-29T14:00"], nhanGio: "Giờ giao hàng", dau: n => KT.phi12(n.dong), ma: ["NK01", "NK02", "NK03", "NK04", "BX01", "QM01", "DT01"] });
   KT.nut({ "Xác nhận": gui, "Hủy phiếu": huy });
-  KT.ky([["Nhân viên kho 1", "29/12/2026 08:20", "Tạo phiếu yêu cầu nhập hàng."]]);
+  KT.ky([["Admin kho", "29/12/2026 08:20", "Tạo phiếu yêu cầu nhập hàng."]]);
 });
 </script>
 

@@ -16,16 +16,16 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.12 Nhập hàng khách gửi" active="2" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="2" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Nhận và xếp pallet|go=MU-INV-074,Cất và xác nhận|go=MU-INV-075,Đóng lệnh|go=MU-INV-073,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-070" view="Wizard" model="Import dòng sản phẩm yêu cầu nhập"
           version="v1" date="29/12/2026" status="draft">
-  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-navbar that="kho-cho-thue" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Yêu cầu nhập hàng|go=MU-INV-069,YCN/2026/00015|go=MU-INV-069,Import từ Excel" primary="Nhập vào phiếu"></o-control-panel>
   <o-raw><div class="in-chon"></div><div style="padding:14px 16px"><div class="kt-bao" hidden></div></div></o-raw>
   <o-list model="Dòng import">{"columns": ["Dòng", "Mã hàng", "Tên hàng", "Số lượng|num", "Đơn vị", "Số lô", "HSD", "Kết quả"], "rows": [["2", "KA-NC500", "Nước cam chai 500 ml", {"v": "200", "w": "num"}, "thùng", "NC2611A", "26/11/2027", {"v": "Hợp lệ", "w": "badge:success"}]]}</o-list>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.12.02", "Lập phiếu yêu cầu nhập hàng"], ["INV.12.03", "Báo khách kiểm tra, gửi lại yêu cầu"]], "cn": [["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Chọn tệp Excel khách gửi. Hệ thống kiểm từng dòng.", "Có dòng lỗi thì gửi danh sách lỗi cho khách sửa. Mặt hàng mới thì khai danh mục hàng trước.", "Chọn tệp khách gửi lại. Hết lỗi thì bấm Nhập vào phiếu."], "luu_y": ["Chỉ import dòng sản phẩm. Phí dịch vụ thêm tay trên phiếu.", "Tệp còn dòng lỗi thì không nhập được dòng nào."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.12.02", "Lập phiếu yêu cầu nhập hàng"], ["INV.12.03", "Báo khách kiểm tra, gửi lại yêu cầu"]], "cn": [["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Chọn tệp Excel khách gửi. Hệ thống kiểm từng dòng.", "Có dòng lỗi thì gửi danh sách lỗi cho khách sửa. Mặt hàng mới thì khai danh mục hàng trước.", "Chọn tệp khách gửi lại. Hết lỗi thì bấm Nhập vào phiếu."], "luu_y": ["Chỉ import dòng sản phẩm. Phí dịch vụ thêm tay trên phiếu.", "Tệp còn dòng lỗi thì không nhập được dòng nào."], "loi": []}</o-ghi-chu>
 <script>
 OU.ready(() => {
   const K = KT, x = document.querySelector("o-list"), C = document.querySelector(".in-chon");

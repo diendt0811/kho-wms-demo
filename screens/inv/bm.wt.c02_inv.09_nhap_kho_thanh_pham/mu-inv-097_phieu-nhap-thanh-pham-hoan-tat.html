@@ -15,13 +15,13 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.09 Nhập kho thành phẩm" active="6" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="7" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Thủ kho xác nhận|go=MU-INV-096,Đóng lệnh|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
 <o-screen id="MU-INV-097" view="Form" model="Phiếu nhập thành phẩm"
-          version="v5" date="29/12/2026" status="draft">
-  <o-navbar that="san-xuat" user="SX"></o-navbar>
+          version="v6" date="29/12/2026" status="draft">
+  <o-navbar that="san-xuat" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Phiếu nhập TP/BTP|go=MU-INV-047,KSX/IN/00041" pager="1 / 3" primary="Mới"></o-control-panel>
   <o-form model="Phiếu nhập thành phẩm">
-    <o-statusbar buttons="In phiếu nhập kho|primary|go=MU-INV-099" steps="Nháp|done,Sẵn sàng|done,Hoàn tất|active"></o-statusbar>
+    <o-statusbar buttons="In phiếu nhập kho|primary|go=MU-INV-099" steps="Nháp|done,Sẵn sàng|done,Chờ đóng lệnh|done,Hoàn tất|active"></o-statusbar>
     <o-sheet>
       <o-smart>[{"icon": "⚙", "count": "1", "label": "Lệnh sản xuất"}, {"icon": "▣", "count": "2", "label": "Kiện hàng"}, {"icon": "✔", "count": "1", "label": "Phiếu FQC"}, {"icon": "₫", "count": "1", "label": "Bút toán"}]</o-smart>
       <o-title value="KSX/IN/00041" sub="Phiếu nhập thành phẩm"></o-title>
@@ -45,15 +45,15 @@
         <o-lines model="Hoạt động chi tiết" readonly>{"columns": ["Loại lô", "Số lô", "HSD", "Kiện", "Vị trí", "Số lượng|num", "Đơn vị", "Trạng thái lô"], "rows": [["Sản xuất", "11100000901-291226-270627-SX", "27/06/2027", "P04153", "KSX-G02", "8", "keg", "Pending"], ["Sản xuất", "11100000901-291226-270627-SX", "27/06/2027", "P04148", "KSX-G01", "4", "keg", "Pending"], ["QC", "11100000901-291226-270627-QC", "27/06/2027", "Để riêng", "KSX-H01", "1", "keg", "Pending"], ["Lưu mẫu", "11100000901-291226-270627-LK", "27/06/2027", "Để riêng", "KSX-H01", "1", "keg", "Pending"]], "footer": ["Tổng", "", "", "", "", "14", "keg", ""]}</o-lines>
       </o-notebook>
     </o-sheet>
-    <o-chatter>{"followers": 2, "messages": [{"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:50", "body": "Sẵn sàng → Hoàn tất. Tạo phiếu FQC-0001. Ba lô chuyển trạng thái Pending.", "log": true}, {"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:42", "body": "Xếp 2 pallet P04153, P04148. Quét đủ 14 serial vỏ keg (từ máy quét).", "log": true}, {"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:10", "body": "Tạo từ lệnh KSX/CKEG/00018. Chia 14 keg cho 3 lô.", "log": true}]}</o-chatter>
+    <o-chatter>{"followers": 2, "messages": [{"avatar": "AD", "who": "Admin kho", "when": "29/12/2026 15:50", "body": "Đóng lệnh: Chờ đóng lệnh → Hoàn tất. Tăng tồn, ghi bút toán, tạo phiếu FQC-0001. Ba lô chuyển trạng thái Pending.", "log": true}, {"avatar": "TK", "who": "Thủ kho", "when": "29/12/2026 15:46", "body": "Xác nhận: Sẵn sàng → Chờ đóng lệnh. Chưa tăng tồn.", "log": true}, {"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:42", "body": "Xếp 2 pallet P04153, P04148. Quét đủ 14 serial vỏ keg (từ máy quét).", "log": true}, {"avatar": "SX", "who": "Tổ Sản xuất", "when": "29/12/2026 15:10", "body": "Tạo từ lệnh KSX/CKEG/00018. Chia 14 keg cho 3 lô.", "log": true}]}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.09.05", "Tăng tồn, ghi bút toán, tạo phiếu FQC"]], "cn": [["CN-06", "Phiếu kiểm tra QC", "Chất lượng > Kiểm soát chất lượng > Phiếu kiểm tra QC", "Quality > Quality Control > QC Checks"], ["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất", "tb": "Hệ thống tự chạy, xem trên máy tính", "lam": ["Hệ thống tăng tồn tại kho sản xuất, ghi bút toán, tạo phiếu FQC.", "Chuyển tiếp sang bước gửi mẫu cho Kho QC."], "luu_y": ["Lô ở trạng thái Pending bị khóa xuất bán và chuyển kho. Riêng lô QC, lô lưu mẫu được gửi sang Kho QC.", "Kết quả FQC của lô QC áp dụng cho lô sản xuất."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.09.06", "Tăng tồn, ghi bút toán, tạo phiếu FQC"]], "cn": [["CN-06", "Phiếu kiểm tra QC", "Chất lượng > Kiểm soát chất lượng > Phiếu kiểm tra QC", "Quality > Quality Control > QC Checks"], ["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Hệ thống; Admin kho xem", "tb": "Hệ thống tự chạy, xem trên máy tính", "lam": ["Đóng lệnh xong, hệ thống tăng tồn tại kho sản xuất, ghi bút toán, tạo phiếu FQC.", "Tổ Sản xuất làm tiếp bước gửi mẫu cho Kho QC."], "luu_y": ["Lô ở trạng thái Pending bị khóa xuất bán và chuyển kho. Riêng lô QC, lô lưu mẫu được gửi sang Kho QC.", "Kết quả FQC của lô QC áp dụng cho lô sản xuất."], "loi": []}</o-ghi-chu>
 
 <script>
 (() => { const d = DL.n09().kien, L = DL.L9, r = (loai, lo, kien, sl, vt = "KSX-H01") => { const s = String(sl); return [loai, L + lo, "27/06/2027", kien, vt, s, "keg", "Pending"]; };
   DL.bang("o-lines", null, [...d.map(p => r("Sản xuất", "-SX", p.ma, DL.cua(p), p.vt)), r("QC", "-QC", "Để riêng", 1), r("Lưu mẫu", "-LK", "Để riêng", 1)]); DL.dem("Kiện hàng", d.length);
-  DL.kyLuc(1, `Xếp ${d.length} pallet ${d.map(p => p.ma).join(", ")}. Quét đủ 14 serial vỏ keg (từ máy quét).`); })();
+  DL.kyLuc(2, `Xếp ${d.length} pallet ${d.map(p => p.ma).join(", ")}. Quét đủ 14 serial vỏ keg (từ máy quét).`); })();
 </script>
 
 </body>

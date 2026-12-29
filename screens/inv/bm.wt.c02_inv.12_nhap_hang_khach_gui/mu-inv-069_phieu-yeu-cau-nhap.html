@@ -16,11 +16,11 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.12 Nhập hàng khách gửi" active="1" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="1" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Nhận và xếp pallet|go=MU-INV-074,Cất và xác nhận|go=MU-INV-075,Đóng lệnh|go=MU-INV-073,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-069" view="Form" model="Phiếu yêu cầu nhập hàng"
           version="v1" date="29/12/2026" status="draft">
-  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-navbar that="kho-cho-thue" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Yêu cầu nhập hàng,YCN/2026/00015" pager="1 / 12" primary="Mới"></o-control-panel>
   <o-form model="Phiếu yêu cầu nhập hàng">
     <o-statusbar buttons="Xác nhận|primary,Import từ Excel|go=MU-INV-070,Hủy phiếu" steps="Nháp|active,Chờ duyệt,Đang thực hiện,Hoàn tất"></o-statusbar>
@@ -46,13 +46,13 @@
     <o-chatter>{"followers": 2, "messages": []}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.12.02", "Lập phiếu yêu cầu nhập hàng"]], "cn": [["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Tạo phiếu, chọn khách thuê kho, hợp đồng đang Hiệu lực, giờ nhận yêu cầu, giờ giao hàng.", "Nhập dòng sản phẩm bằng nút Thêm dòng, hoặc bấm Import từ Excel để lấy từ tệp khách gửi.", "Sửa số lượng, số lô, HSD ngay trên dòng.", "Sang tab Phí dịch vụ để thêm phí, rồi bấm Xác nhận."], "luu_y": ["Chỉ chọn được mặt hàng của khách A.", "Phiếu trong hạn mức hợp đồng không cần duyệt."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.12.02", "Lập phiếu yêu cầu nhập hàng"]], "cn": [["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Tạo phiếu, chọn khách thuê kho, hợp đồng đang Hiệu lực, giờ nhận yêu cầu, giờ giao hàng.", "Nhập dòng sản phẩm bằng nút Thêm dòng, hoặc bấm Import từ Excel để lấy từ tệp khách gửi.", "Sửa số lượng, số lô, HSD ngay trên dòng.", "Sang tab Phí dịch vụ để thêm phí, rồi bấm Xác nhận."], "luu_y": ["Chỉ chọn được mặt hàng của khách A.", "Mỗi dòng phải có số lô, HSD. Máy quét chỉ chọn lại lô trên phiếu, không gõ số lô.", "Phiếu trong hạn mức hợp đồng không cần duyệt."], "loi": []}</o-ghi-chu>
 <script>
 const gui = () => { const n = KT.n12(), m = KT.hanMuc(n.dong), v = m.pl.vuot || m.kg.vuot; KT.ghi("t12", { dong: n.dong, gui: 1, tao: v ? 0 : 1 }); KT.go(v ? "MU-INV-072" : "MU-INV-073"); };
 const huy = () => KT.hoi("Hủy phiếu yêu cầu nhập", "Hủy phiếu này? Phiếu Đã hủy không tạo phiếu nhập kho.", [["Hủy phiếu", () => { KT.ghi("t12", { huy: 1 }); location.reload(); }], ["Đóng"]]);
 OU.ready(() => {
   const K = KT, x = document.querySelector("o-lines"), t = K.trang12(), sua = t === "Nháp", d = (sua ? K.s("t12").dong || [] : K.n12().dong).map(q => ({ ...q }));
-  const loi = q => !(q.sl > 0) ? "Nhập số lượng" : q.hsd && !/^\d{2}\/\d{2}\/\d{4}$/.test(q.hsd) ? "HSD dạng 26/11/2027" : "";
+  const loi = q => !(q.sl > 0) ? "Nhập số lượng" : !q.lo ? "Nhập số lô" : !q.hsd ? "Nhập HSD" : !/^\d{2}\/\d{2}\/\d{4}$/.test(q.hsd) ? "HSD dạng 26/11/2027" : "";
   const ve = () => {
     const kg = q => q.sl * K.SP[q.sp].kg || 0, sai = d.filter(loi);
     K.bang(x, ["Sản phẩm", "Số lượng (thùng)|num", "Số lô", "HSD", "Trọng lượng (kg)|num", "Pallet dự kiến|num", "Kiểm tra", ...(sua ? [""] : [])], d.map((q, i) => ({ c: loi(q) ? "kt-sai" : "", o: [
@@ -70,7 +70,7 @@ OU.ready(() => {
   x.onclick = q => { const b = q.target.closest("[data-xoa]"); if (b) { d.splice(b.dataset.xoa, 1); ve(); } if (q.target.closest(".kt-them")) { d.push({ sp: "KA-NC500", sl: 0, lo: "", hsd: "" }); ve(); } };
   K.ttYc(t, sua ? "Xác nhận|primary,Import từ Excel|go=MU-INV-070,Hủy phiếu" : ""); ve();
   K.nut({ "Hủy phiếu": huy, "Xác nhận": () => !d.length || d.some(loi) ? OPROTO.toast("Nhập đủ dòng sản phẩm trước khi xác nhận") : K.s("t12").phi ? gui() : K.hoi("Phiếu chưa có dòng phí", "Phí dịch vụ được thêm tay ở tab Phí dịch vụ. Có thể bổ sung sau khi nhận hàng.", [["Thêm phí", () => K.go("MU-INV-071")], ["Xác nhận, thêm phí sau", gui]]) });
-  K.ky([["Nhân viên kho 1", "29/12/2026 08:20", "Tạo phiếu yêu cầu nhập hàng."]]);
+  K.ky([["Admin kho", "29/12/2026 08:20", "Tạo phiếu yêu cầu nhập hàng."]]);
 });
 </script>
 

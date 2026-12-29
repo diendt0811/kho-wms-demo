@@ -15,9 +15,9 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.01 Nhập kho" active="1" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận hàng|go=MU-INV-039,Quét xếp pallet|go=MU-INV-040,Tem pallet|go=MU-INV-041,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Phiếu hoàn tất|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<o-luong ten="INV.01 Nhập kho" active="1" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận và xếp pallet|go=MU-INV-039,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Đóng lệnh|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
 <o-screen id="MU-PUR-013" view="Form" model="Đơn mua hàng"
-          version="v2" date="29/12/2026" status="draft">
+          version="v3" date="29/12/2026" status="draft">
   <o-navbar that="mua-hang" user="MH"></o-navbar>
   <o-control-panel breadcrumb="Đơn mua hàng,PO/26/12/00231" pager="1 / 12" primary="Mới"></o-control-panel>
   <o-form model="Đơn mua hàng">

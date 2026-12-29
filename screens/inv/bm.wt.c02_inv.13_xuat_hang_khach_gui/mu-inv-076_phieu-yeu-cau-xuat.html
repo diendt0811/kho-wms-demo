@@ -16,11 +16,11 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.13 Xuất hàng khách gửi" active="1" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,Lấy tròn pallet|go=MU-INV-080,Lấy lẻ|go=MU-INV-081,Phiếu giao hàng|go=MU-INV-083,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="1" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,In phiếu soạn hàng|go=MU-INV-083,Soạn hàng|go=MU-INV-080,In biên bản|go=MU-INV-083,Giao hàng|go=MU-INV-081,Đóng lệnh|go=MU-INV-079,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-076" view="Form" model="Phiếu yêu cầu xuất hàng"
           version="v1" date="29/12/2026" status="draft">
-  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-navbar that="kho-cho-thue" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Yêu cầu xuất hàng,YCX/2026/00021" pager="1 / 12" primary="Mới"></o-control-panel>
   <o-form model="Phiếu yêu cầu xuất hàng">
     <o-statusbar buttons="Xác nhận|primary,Import từ Excel,Hủy phiếu" steps="Nháp|active,Chờ duyệt,Đang thực hiện,Hoàn tất"></o-statusbar>
@@ -46,7 +46,7 @@
     <o-chatter>{"followers": 2, "messages": []}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.13.02", "Lập phiếu yêu cầu xuất hàng"], ["INV.13.03", "Hỏi khách đổi lô hoặc giảm số lượng"]], "cn": [["CN-08", "Phiếu yêu cầu xuất hàng", "Kho cho thuê > Vận hành > Yêu cầu xuất hàng", "Warehouse Rental > Operations > Outbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Tạo phiếu, chọn khách, hợp đồng, người nhận, giờ nhận yêu cầu, giờ lấy hàng.", "Nhập dòng sản phẩm hoặc import từ Excel. Khách chỉ định lô thì chọn lô, không thì để Theo FIFO.", "Khách lấy hàng Damage, Expired, Pending thì chọn trạng thái đó trên dòng.", "Dòng thiếu tồn hoặc sai lô: báo khách tồn và lô hiện có, sửa theo khách trả lời.", "Sang tab Phí dịch vụ."], "luu_y": ["Chỉ lấy được tồn của khách A, không tính hàng On Hold.", "Kho không tự đổi lô khách đã chỉ định."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.13.02", "Lập phiếu yêu cầu xuất hàng"], ["INV.13.03", "Hỏi khách đổi lô hoặc giảm số lượng"]], "cn": [["CN-08", "Phiếu yêu cầu xuất hàng", "Kho cho thuê > Vận hành > Yêu cầu xuất hàng", "Warehouse Rental > Operations > Outbound Requests"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Tạo phiếu, chọn khách, hợp đồng, người nhận, giờ nhận yêu cầu, giờ lấy hàng.", "Nhập dòng sản phẩm hoặc import từ Excel. Khách chỉ định lô thì chọn lô, không thì để Theo FIFO.", "Khách lấy hàng Damage, Expired, Pending thì chọn trạng thái đó trên dòng.", "Dòng thiếu tồn hoặc sai lô: báo khách tồn và lô hiện có, sửa theo khách trả lời.", "Sang tab Phí dịch vụ."], "luu_y": ["Chỉ lấy được tồn của khách A, không tính hàng On Hold.", "Kho không tự đổi lô khách đã chỉ định."], "loi": []}</o-ghi-chu>
 <script>
 const gui = () => { KT.ghi("t13", { dong: KT.n13().dong, gui: 1 }); KT.go("MU-INV-078"); };
 const huy = () => KT.hoi("Hủy phiếu yêu cầu xuất", "Kho chưa soạn hàng nên không phát sinh phí nhập lại hàng. Hủy phiếu này?", [["Hủy phiếu", () => { KT.ghi("t13", { huy: 1 }); location.reload(); }], ["Đóng"]]);
@@ -73,7 +73,7 @@ OU.ready(() => {
   K.ttYc(t, sua ? "Xác nhận|primary,Import từ Excel,Hủy phiếu" : ""); ve();
   K.nut({ "Hủy phiếu": huy, "Import từ Excel": () => { d.splice(0, d.length, ...DAU()); ve(); OPROTO.toast("Đã lấy 2 dòng từ tệp khách gửi. Màn import giống phiếu yêu cầu nhập"); },
     "Xác nhận": () => !d.length || d.some(kt) ? OPROTO.toast("Còn dòng thiếu tồn hoặc sai lô") : K.s("t13").phi ? gui() : K.hoi("Phiếu chưa có dòng phí", "Phí dịch vụ được thêm tay ở tab Phí dịch vụ. Có thể bổ sung sau khi xuất hàng.", [["Thêm phí", () => K.go("MU-INV-077")], ["Xác nhận, thêm phí sau", gui]]) });
-  K.ky([["Nhân viên kho 1", "30/12/2026 16:35", "Tạo phiếu yêu cầu xuất hàng từ tệp khách gửi."]]);
+  K.ky([["Admin kho", "30/12/2026 16:35", "Tạo phiếu yêu cầu xuất hàng từ tệp khách gửi."]]);
 });
 </script>
 

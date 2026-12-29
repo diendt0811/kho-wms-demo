@@ -16,11 +16,11 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.13 Xuất hàng khách gửi" active="10" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,Lấy tròn pallet|go=MU-INV-080,Lấy lẻ|go=MU-INV-081,Phiếu giao hàng|go=MU-INV-083,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="12" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,In phiếu soạn hàng|go=MU-INV-083,Soạn hàng|go=MU-INV-080,In biên bản|go=MU-INV-083,Giao hàng|go=MU-INV-081,Đóng lệnh|go=MU-INV-079,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-082" view="Form" model="Phiếu yêu cầu xuất hàng"
           version="v1" date="29/12/2026" status="draft">
-  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-navbar that="kho-cho-thue" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Yêu cầu xuất hàng|go=MU-INV-076,YCX/2026/00021" pager="1 / 12" primary="Mới"></o-control-panel>
   <o-raw><div class="in-chon"></div></o-raw>
   <o-form model="Phiếu yêu cầu xuất hàng">
@@ -47,7 +47,7 @@
     <o-chatter>{"followers": 2, "messages": []}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.13.12", "Hủy phiếu yêu cầu xuất, chọn phí nhập lại hàng"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-08", "Phiếu yêu cầu xuất hàng", "Kho cho thuê > Vận hành > Yêu cầu xuất hàng", "Warehouse Rental > Operations > Outbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Khách báo hủy sau khi kho đã soạn hàng: bấm Hủy phiếu.", "Hệ thống hỏi có thêm phí nhập lại hàng không. Chọn Có hoặc Không.", "Mở máy quét để cất lại hàng về vị trí cũ."], "luu_y": ["Hủy trước khi soạn hàng thì không phát sinh phí nhập lại.", "Phí đã thêm trên phiếu bị hủy vẫn lên bảng kê."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.13.14", "Hủy phiếu yêu cầu xuất, chọn phí nhập lại hàng"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-08", "Phiếu yêu cầu xuất hàng", "Kho cho thuê > Vận hành > Yêu cầu xuất hàng", "Warehouse Rental > Operations > Outbound Requests"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Khách báo hủy sau khi kho đã soạn hàng: bấm Hủy phiếu.", "Hệ thống hỏi có thêm phí nhập lại hàng không. Chọn Có hoặc Không.", "Thủ kho cất lại hàng bằng máy quét, về vị trí cũ hoặc vị trí trống."], "luu_y": ["Hủy trước khi soạn hàng thì không phát sinh phí nhập lại.", "Phí đã thêm trên phiếu bị hủy vẫn lên bảng kê."], "loi": []}</o-ghi-chu>
 <script>
 OU.ready(() => {
   const K = KT, C = document.querySelector(".in-chon"), T = ["Đã soạn hàng", "Chưa soạn hàng"], n = K.n13(); let soan = 0, huy = 0, them = 0;
@@ -55,10 +55,10 @@ OU.ready(() => {
   const ve = () => {
     C.innerHTML = "<span>Khách báo hủy khi kho:</span>" + T.map((t, i) => `<button class="${i === soan ? "on" : ""}" data-i="${i}">${t}</button>`).join("");
     K.ttYc(huy ? "Đã hủy" : "Đang thực hiện", huy ? "" : "Hủy phiếu|primary"); K.phi(document.querySelector("o-lines"), [...n.phi, ...(them ? [{ ma: "NL01", sl: 1 }] : [])], { sua: false });
-    K.ky([...(huy ? [["Nhân viên kho 1", "30/12/2026 17:15", `Đang thực hiện → Đã hủy. ${soan ? "Hủy trước khi soạn hàng." : them ? "Có thêm phí nhập lại hàng." : "Không thêm phí nhập lại hàng."}`]] : []), ...LOG]);
+    K.ky([...(huy ? [["Admin kho", "30/12/2026 17:15", `Đang thực hiện → Đã hủy. ${soan ? "Hủy trước khi soạn hàng." : them ? "Có thêm phí nhập lại hàng." : "Không thêm phí nhập lại hàng."}`]] : []), ...LOG]);
     if (!huy) K.viec(`<b>Khách A báo hủy yêu cầu</b>${soan ? "Kho chưa soạn hàng." : "Kho đã soạn xong hàng."} Bấm Hủy phiếu trên phiếu.`);
     else if (soan) K.viec("<b>Phiếu Đã hủy</b>Phiếu xuất kho hủy theo, hàng hết bị giữ. Không phát sinh phí nhập lại.", [["Xem lại từ đầu", () => { huy = them = 0; ve(); }]]);
-    else K.viec("<b>Cất lại hàng về vị trí cũ</b>Các dòng phí trên phiếu này vẫn lên bảng kê.", [["Quét cất lại hàng", "MU-INV-102"], ["Xem lại từ đầu", () => { huy = them = 0; ve(); }]]);
+    else K.viec("<b>Thủ kho cất lại hàng</b>Các dòng phí trên phiếu này vẫn lên bảng kê.", [["Quét cất lại hàng", "MU-INV-102"], ["Xem lại từ đầu", () => { huy = them = 0; ve(); }]]);
   };
   C.onclick = q => { if (q.target.dataset.i) { soan = +q.target.dataset.i; huy = them = 0; ve(); } };
   const xong = p => { huy = 1; them = p; ve(); };

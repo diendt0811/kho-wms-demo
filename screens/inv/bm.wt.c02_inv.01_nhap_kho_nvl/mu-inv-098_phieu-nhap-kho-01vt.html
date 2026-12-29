@@ -15,24 +15,22 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.01 Nhập kho" active="3" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận hàng|go=MU-INV-039,Quét xếp pallet|go=MU-INV-040,Tem pallet|go=MU-INV-041,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Phiếu hoàn tất|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
+<o-luong ten="INV.01 Nhập kho" active="3" steps="Đơn mua hàng|go=MU-PUR-013,Phiếu nhập kho|go=MU-INV-038,In phiếu|go=MU-INV-098,Quét nhận và xếp pallet|go=MU-INV-039,Kết quả QC|go=MU-INV-042,Quét cất hàng|go=MU-INV-043,Đóng lệnh|go=MU-INV-044,Tồn theo vị trí|go=MU-INV-045"></o-luong>
 <o-screen id="MU-INV-098" view="Report" model="Mẫu in phiếu nhập kho"
-          version="v2" date="29/12/2026" status="draft">
-  <o-navbar that="ton-kho" user="KH"></o-navbar>
+          version="v3" date="29/12/2026" status="draft">
+  <o-navbar that="ton-kho" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Phiếu nhập kho|go=MU-INV-038,KHY/IN/00012|go=MU-INV-038,Phiếu nhập kho (01-VT)" primary="In"></o-control-panel>
   <o-raw><div class="in-chon"></div><div class="to-in"></div></o-raw>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.01.03", "Quét mã hàng, nhập số lượng thực nhận, số lô, HSD"], ["INV.01.09", "Phiếu nhập kho Hoàn tất"]], "cn": [["CN-02", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"]], "ai": "Bộ phận kho", "tb": "Máy tính, máy in A4", "lam": ["Trước khi nhận hàng: in bản Sẵn sàng. Bản này có mã vạch số phiếu và mã vạch từng mặt hàng để quét.", "Sau khi phiếu Hoàn tất: in bản có số thực nhập, số lô, HSD để ký và lưu.", "Bấm In để in thử ngay trên trang này."], "luu_y": ["Bố cục theo mẫu 01-VT của Thông tư 99/2025/TT-BTC. Bản của kho chỉ có số lượng, không có đơn giá, thành tiền."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.01.02", "Nhận chứng từ, khai số lô, HSD, in phiếu nhập kho"], ["INV.01.10", "Phiếu nhập kho Hoàn tất"]], "cn": [["CN-02", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"]], "ai": "Admin kho", "tb": "Máy tính, máy in A4", "lam": ["Trước khi nhận hàng: in bản Sẵn sàng, giao cho thủ kho. Bản này có mã vạch số phiếu, mã hàng, số lô, HSD đã khai.", "Sau khi phiếu Hoàn tất: in bản có số thực nhập để ký và lưu.", "Bấm In để in thử ngay trên trang này."], "luu_y": ["Bố cục theo mẫu 01-VT của Thông tư 99/2025/TT-BTC. Bản của kho chỉ có số lượng, không có đơn giá, thành tiền."], "loi": []}</o-ghi-chu>
 <script>
+DL.doiSo();
 const M = "Malt Pilsner bao 25 kg", H = "Hoa bia viên Cascade 5 kg";
-const CHUNG = { so: "KHY/IN/00012", ngay: ["29", "12", "2026"], giao: "Nhà cung cấp A", theo: "đơn mua hàng số PO/26/12/00231 ngày 26 tháng 12 năm 2026 của Phòng Mua hàng", kho: "Kho Hưng Yên", lap: "Nhân viên kho 1" };
-const BAN = [["Sẵn sàng (mang đi nhận hàng)", { ...CHUNG, dd: "Khu nhận hàng", dong: [
-    { ten: M, phu: "Số lô: ....................  HSD: ....................", ma: "33100000901", dv: "kg", ct: "3.000", tn: "" },
-    { ten: H, phu: "Số lô: ....................  HSD: ....................", ma: "33200000902", dv: "kg", ct: "200", tn: "" }],
-    cong: ["3.200", ""], kem: "", maHang: [["1101020901", M], ["1101030902", H]] }],
-  ["Hoàn tất (lưu chứng từ)", (() => { const d = DL.n01(), dong = DL.SP.flatMap((p, i) => { const l = d.nhan.filter(n => n.sp === i); let con = p.dat;
-      return (l.length ? l : [{ sl: 0 }]).map((n, k, m) => { const ct = k === m.length - 1 ? con : n.sl; con -= n.sl; return { ten: p.ten, phu: n.lo ? `Lô ${n.lo}, HSD ${n.hsd}${DL.dat(n.lo) ? "" : ", QC Không đạt"}` : "Chưa giao", ma: p.ma, dv: "kg", ct: DL.so(ct), tn: DL.so(n.sl) }; }); });
-    return { ...CHUNG, dd: [...new Set(Object.values(d.cat).map(o => o === "KHY04" ? o : "KHY01"))].sort().join(", "), dong, cong: ["3.200", DL.so(d.nhan.reduce((a, n) => a + n.sl, 0))], kem: "Phiếu giao hàng của nhà cung cấp, đơn mua hàng" }; })()]];
+const CHUNG = { so: DL.so01(), ngay: ["29", "12", "2026"], giao: "Nhà cung cấp A", theo: "đơn mua hàng số PO/26/12/00231 ngày 26 tháng 12 năm 2026 của Phòng Mua hàng", kho: "Kho Hưng Yên", lap: "Admin kho" };
+const BAN = [["Sẵn sàng (mang đi nhận hàng)", { ...CHUNG, dd: "Khu nhận hàng", dong: DL.lo01().map(q => ({ ten: DL.SP[q.sp].ten, phu: `Lô ${q.lo}, HSD ${q.hsd}`, ma: DL.SP[q.sp].ma, dv: "kg", ct: DL.so(q.ct), tn: "" })),
+    cong: [DL.so(DL.lo01().reduce((a, q) => a + q.ct, 0)), ""], kem: "", maHang: [["1101020901", M], ["1101030902", H]] }],
+  ["Hoàn tất (lưu chứng từ)", (() => { const d = DL.n01(), dong = DL.lo01().map(q => { const n = d.nhan.find(z => z.sp === q.sp && z.lo === q.lo); return { ten: DL.SP[q.sp].ten, phu: `Lô ${q.lo}, HSD ${q.hsd}${DL.dat() ? "" : ", QC Không đạt"}`, ma: DL.SP[q.sp].ma, dv: "kg", ct: DL.so(q.ct), tn: DL.so(n ? n.sl : 0) }; });
+    return { ...CHUNG, dd: [...new Set(Object.values(d.cat).map(o => o === "KHY04" ? o : "KHY01"))].sort().join(", "), dong, cong: [DL.so(DL.lo01().reduce((a, q) => a + q.ct, 0)), DL.so(d.nhan.reduce((a, n) => a + n.sl, 0))], kem: "Phiếu giao hàng của nhà cung cấp, đơn mua hàng" }; })()]];
 OU.ready(() => {
   const c = document.querySelector(".in-chon"), t = document.querySelector(".to-in"), xong = ["MU-INV-044"].some(x => document.referrer.toUpperCase().includes(x));
   const ve = i => { t.innerHTML = Phieu01VT(BAN[i][1]); c.innerHTML = "<span>Bản in khi phiếu ở trạng thái:</span>" + BAN.map((b, k) => `<button class="${k === i ? "on" : ""}" data-i="${k}">${b[0]}</button>`).join(""); };

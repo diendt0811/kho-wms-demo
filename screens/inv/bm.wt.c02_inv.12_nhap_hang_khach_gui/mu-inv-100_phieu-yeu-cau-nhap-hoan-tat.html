@@ -16,11 +16,11 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.12 Nhập hàng khách gửi" active="9" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="10" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Nhận và xếp pallet|go=MU-INV-074,Cất và xác nhận|go=MU-INV-075,Đóng lệnh|go=MU-INV-073,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-100" view="Form" model="Phiếu yêu cầu nhập hàng"
           version="v1" date="29/12/2026" status="draft">
-  <o-navbar that="kho-cho-thue" user="K1"></o-navbar>
+  <o-navbar that="kho-cho-thue" user="AD"></o-navbar>
   <o-control-panel breadcrumb="Yêu cầu nhập hàng|go=MU-INV-069,YCN/2026/00015" pager="1 / 12" primary="Mới"></o-control-panel>
   <o-form model="Phiếu yêu cầu nhập hàng">
     <o-statusbar buttons="Hoàn tất|primary" steps="Nháp|done,Chờ duyệt|done,Đang thực hiện|active,Hoàn tất"></o-statusbar>
@@ -48,7 +48,7 @@
     <o-chatter>{"followers": 2, "messages": []}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.12.14", "Tăng tồn của khách, cập nhật phiếu yêu cầu"], ["INV.12.15", "Kiểm lại phí, hoàn tất phiếu yêu cầu nhập"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Bộ phận kho", "tb": "Máy tính", "lam": ["Xem bảng so sánh yêu cầu và thực nhận.", "Sửa số lượng ở dòng phí tô vàng theo số tấn thực nhận.", "Thêm phí phát sinh: quấn màng, dán tem, phụ thu ngoài giờ.", "Bấm Hoàn tất."], "luu_y": ["Hàng hỏng vẫn tính vào số thực nhận.", "Phiếu Hoàn tất thì không sửa được phí. Các dòng phí chờ lên bảng kê ở quy trình INV.14."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.12.15", "Tăng tồn của khách, cập nhật phiếu yêu cầu"], ["INV.12.16", "Kiểm lại phí, hoàn tất phiếu yêu cầu nhập"]], "cn": [["CN-06", "Mã phí dịch vụ", "Tồn kho > Danh mục > Sản phẩm > Sản phẩm, loại Dịch vụ", "Inventory > Master Data > Products > Products, type Service"], ["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Admin kho", "tb": "Máy tính", "lam": ["Xem bảng so sánh yêu cầu và thực nhận.", "Sửa số lượng ở dòng phí tô vàng theo số tấn thực nhận.", "Thêm phí phát sinh: quấn màng, dán tem, phụ thu ngoài giờ.", "Bấm Hoàn tất."], "luu_y": ["Còn phiếu nhập chưa đóng lệnh thì làm xong hoặc hủy phiếu đó rồi mới Hoàn tất.", "Hàng hỏng vẫn tính vào số thực nhận.", "Phiếu Hoàn tất thì không sửa được phí. Các dòng phí chờ lên bảng kê ở quy trình INV.14."], "loi": []}</o-ghi-chu>
 <script>
 OU.ready(() => KT.chotPhi("t12", { thuc: n => n.nhan, cot: "Thực nhận (thùng)", ma: ["NK01", "NK02", "NK03", "NK04", "BX01", "QM01", "DT01"], luc: "29/12/2026 15:30", luc0: "29/12/2026 15:10", log: "Phiếu nhập kho KHY/IN/00018 Hoàn tất, ghi số thực nhận về phiếu yêu cầu." }));
 </script>

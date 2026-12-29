@@ -15,14 +15,14 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.09 Nhập kho thành phẩm" active="7" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="8" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Thủ kho xác nhận|go=MU-INV-096,Đóng lệnh|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
 <o-screen id="MU-INV-050" view="Mobile" model="Phiếu gửi mẫu trên máy quét"
-          version="v3" date="29/12/2026" status="draft">
+          version="v4" date="29/12/2026" status="draft">
   <o-raw>
     <o-may-quet></o-may-quet>
   </o-raw>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.09.06", "Gửi lô QC và lô lưu mẫu sang kho QC"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-10", "Phiếu chuyển kho nội bộ", "Tồn kho > Nội bộ & sản xuất > Nội bộ", "Inventory > Internal & Manufacturing > Internal"]], "ai": "Tổ Sản xuất", "tb": "Máy quét", "lam": ["Bấm Tạo phiếu Gửi mẫu.", "Quét mã sản phẩm.", "Quét tem lô QC, bia keg thì quét thêm QR vỏ keg.", "Làm tương tự với lô lưu mẫu, rồi bấm Gửi sang Kho QC.", "Giao mẫu cho Bộ phận QC/QA."], "luu_y": ["Hai lô gửi cùng một lần.", "FQC Đạt hoặc Chấp nhận thì Tổ Sản xuất lập phiếu chuyển lô sản xuất sang Kho Hưng Yên."], "loi": [["Lô sản xuất đang Pending", "Quét nhầm lô. Chỉ gửi lô có đuôi -QC và -LK."], ["Vỏ không thuộc lô này", "Kiểm tra lại vỏ keg đang cầm thuộc lô nào."]]}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.09.07", "Gửi lô QC và lô lưu mẫu sang Kho QC"]], "cn": [["CN-03", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-10", "Phiếu chuyển kho nội bộ", "Tồn kho > Nội bộ & sản xuất > Nội bộ", "Inventory > Internal & Manufacturing > Internal"]], "ai": "Tổ Sản xuất", "tb": "Máy quét", "lam": ["Bấm Tạo phiếu Gửi mẫu.", "Quét mã sản phẩm.", "Quét tem lô QC, bia keg thì quét thêm QR vỏ keg.", "Làm tương tự với lô lưu mẫu, rồi bấm Gửi sang Kho QC.", "Giao mẫu cho Bộ phận QC/QA."], "luu_y": ["Hai lô gửi cùng một lần.", "FQC Đạt hoặc Chấp nhận thì Tổ Sản xuất lập phiếu chuyển lô sản xuất sang Kho Hưng Yên."], "loi": [["Lô sản xuất đang Pending", "Quét nhầm lô. Chỉ gửi lô có đuôi -QC và -LK."], ["Vỏ không thuộc lô này", "Kiểm tra lại vỏ keg đang cầm thuộc lô nào."]]}</o-ghi-chu>
 <script>
 const LO = "11100000901-291226-270627", SP = "1113030901";
 MayQuet({
@@ -41,7 +41,7 @@ MayQuet({
     if (s.man === "quet") return `<button class="chinh" data-bam="gui" ${s.l.every(x => x.vo) ? "" : "disabled"}>Gửi sang Kho QC</button>`;
     return `<button class="chinh" data-go="MU-INV-097">Về phiếu nhập</button>`;
   },
-  viec: s => s.man === "cho" ? "<b>Tạo phiếu Gửi mẫu</b>Làm sau khi phiếu nhập thành phẩm đã Hoàn tất."
+  viec: s => s.man === "cho" ? "<b>Tạo phiếu Gửi mẫu</b>Làm sau khi admin kho đã đóng lệnh phiếu nhập thành phẩm."
     : s.man === "xong" ? "<b>Giao mẫu cho QC</b>QC quét số phiếu để nhận, cất lô lưu mẫu, rồi làm FQC trên lô QC. FQC Đạt hoặc Chấp nhận thì lô sản xuất được chuyển sang Kho Hưng Yên."
     : !s.sp ? "<b>Quét mã sản phẩm</b>Mã vạch trên nhãn keg."
     : s.i >= 0 && !s.l[s.i].vo ? "<b>Quét serial vỏ keg</b>Quét QR trên vỏ của " + s.l[s.i].ten.replace("Lô", "lô") + ". Thùng, lon không có bước này."

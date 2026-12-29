@@ -15,14 +15,14 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.09 Nhập kho thành phẩm" active="2" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Xác nhận phiếu|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
+<o-luong ten="INV.09 Nhập kho thành phẩm" active="2" steps="Phiếu nhập thành phẩm|go=MU-INV-047,In phiếu|go=MU-INV-099,Quét xếp pallet|go=MU-INV-048,Quét serial vỏ keg|go=MU-INV-049,Thủ kho xác nhận|go=MU-INV-096,Đóng lệnh|go=MU-INV-096,Phiếu hoàn tất|go=MU-INV-097,Quét gửi mẫu Kho QC|go=MU-INV-050"></o-luong>
 <o-screen id="MU-INV-099" view="Report" model="Mẫu in phiếu nhập kho"
-          version="v2" date="29/12/2026" status="draft">
+          version="v3" date="29/12/2026" status="draft">
   <o-navbar that="san-xuat" user="SX"></o-navbar>
   <o-control-panel breadcrumb="Phiếu nhập TP/BTP|go=MU-INV-047,KSX/IN/00041|go=MU-INV-047,Phiếu nhập kho (01-VT)" primary="In"></o-control-panel>
   <o-raw><div class="in-chon"></div><div class="to-in"></div></o-raw>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.09.01", "Lập phiếu nhập thành phẩm trên lệnh sản xuất"], ["INV.09.04", "Xác nhận phiếu nhập vào kho sản xuất – Thành phẩm"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất", "tb": "Máy tính, máy in A4", "lam": ["In bản Sẵn sàng để có mã vạch số phiếu khi xếp pallet.", "Sau khi phiếu Hoàn tất thì in bản lưu chứng từ."], "luu_y": ["Dùng chung mẫu 01-VT với phiếu nhập nguyên vật liệu, chỉ có số lượng."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.09.01", "Lập phiếu nhập thành phẩm trên lệnh sản xuất"], ["INV.09.06", "Tăng tồn, ghi bút toán, tạo phiếu FQC"]], "cn": [["CN-08", "Lệnh sản xuất, Nhập kho TP", "Sản xuất > Phiếu kho sản xuất > Phiếu nhập TP/BTP", "Manufacturing > Production Transfers > Production Receipts"]], "ai": "Tổ Sản xuất; Admin kho", "tb": "Máy tính, máy in A4", "lam": ["In bản Sẵn sàng để có mã vạch số phiếu khi xếp pallet.", "Sau khi phiếu Hoàn tất thì in bản lưu chứng từ."], "luu_y": ["Dùng chung mẫu 01-VT với phiếu nhập nguyên vật liệu, chỉ có số lượng."], "loi": []}</o-ghi-chu>
 <script>
 const K = "Bia lager mẫu keg 30L", L = "11100000901-291226-270627";
 const CHUNG = { so: "KSX/IN/00041", ngay: ["29", "12", "2026"], giao: "Tổ Sản xuất", theo: "lệnh sản xuất số KSX/CKEG/00018 ngày 29 tháng 12 năm 2026 của Tổ Sản xuất", kho: "Kho sản xuất", dd: "Thành phẩm", lap: "Tổ Sản xuất" };

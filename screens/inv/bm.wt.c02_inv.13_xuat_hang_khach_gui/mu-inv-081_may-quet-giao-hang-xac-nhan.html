@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-081 — Máy quét – giao hàng, thủ kho xác nhận</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.13 Xuất hàng khách gửi" active="8" steps="Yêu cầu xuất|go=MU-INV-076,Phí dịch vụ|go=MU-INV-077,Duyệt nợ quá hạn|go=MU-INV-078,Phiếu xuất kho|go=MU-INV-079,In phiếu soạn hàng|go=MU-INV-083,Soạn hàng|go=MU-INV-080,In biên bản|go=MU-INV-083,Giao hàng|go=MU-INV-081,Đóng lệnh|go=MU-INV-079,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-101,Hủy yêu cầu|go=MU-INV-082,Cất lại hàng|go=MU-INV-102"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-081" view="Mobile" model="Phiếu xuất kho trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.13.16", "In biên bản giao hàng, giao hàng cho khách"]], "cn": [["CN-02", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-17", "Phiếu xuất kho", "Tồn kho > Xuất kho", "Inventory > Deliveries"]], "ai": "Thủ kho", "tb": "Máy quét", "lam": ["Quét số phiếu trên biên bản giao hàng.", "Kiểm đếm cùng người nhận, tích từng dòng.", "Hai bên ký biên bản giao hàng, hàng rời kho.", "Thủ kho bấm Đã giao, xác nhận phiếu."], "luu_y": ["Phiếu phải ở Chờ xuất và đã in biên bản giao hàng.", "Thủ kho xác nhận thì tồn chưa trừ. Admin kho đóng lệnh trên máy tính mới trừ tồn."], "loi": [["Phiếu chưa ở Chờ xuất", "Quét đủ hàng ở bước Soạn hàng rồi bấm Chuyển chờ xuất."], ["Chưa in biên bản giao hàng", "Mở mẫu in, in biên bản rồi quét lại số phiếu."]]}</o-ghi-chu>
+<script>
+const so = KT.so, SP = KT.SP;
+MayQuet({
+  dau: () => ({ man: "cho", t: KT.n13().lay.filter(l => l.da > 0).map(l => ({ ...l, ok: 0 })) }),
+  ten: s => ({ cho: "Phiếu chờ xuất", giao: "Giao hàng", xong: "KHY/OUT/00032" })[s.man],
+  buoc: s => [["Phiếu", "Kiểm đếm, giao", "Thủ kho xác nhận"], s.man === "cho" ? 0 : s.man === "giao" && s.t.some(l => !l.ok) ? 1 : 2],
+  oquet: s => s.man === "cho" ? { nhan: "Quét số phiếu trên biên bản giao hàng", goi: "KHY/OUT/..." } : null,
+  man(s) {
+    if (s.man === "cho") return `<div class="mq-the"><h4>KHY/OUT/00032</h4><p>Khách A · YCX/2026/00021</p><p><span class="mq-nhan">Chờ xuất</span></p><div class="sl">Đã soạn<b>${so(s.t.reduce((a, l) => a + l.da, 0))} thùng</b></div><button class="nho" data-bam="phieu">Chọn phiếu này</button></div>`;
+    if (s.man === "xong") return `<div class="mq-cho"><b>Thủ kho đã xác nhận</b><span>Phiếu chuyển sang Chờ đóng lệnh.<br>Tồn của khách A chưa trừ. Admin kho đóng lệnh mới trừ tồn.</span></div>`;
+    return `<div class="mq-the"><h4>Người nhận: Cửa hàng 1 của khách A</h4><p>Đếm xong dòng nào thì tích dòng đó.</p></div>` + s.t.map((l, i) => `<div class="mq-the ${l.ok ? "du" : ""}"><button class="mq-chon ${l.ok ? "co" : ""}" data-bam="ok:${i}" role="checkbox" aria-checked="${!!l.ok}"><i>${l.ok ? "✓" : ""}</i><span><h4>${SP[l.sp].ten}</h4><p>Lô ${KT.e(l.lo)}, từ pallet ${l.ma}: <b>${so(l.da)}</b> thùng</p></span></button></div>`).join("");
+  },
+  chan: s => ({ giao: `<button class="chinh" data-bam="xn" ${s.t.some(l => !l.ok) ? "disabled" : ""}>Đã giao, xác nhận phiếu</button>`, xong: `<button data-go="MU-INV-068">Xem tồn</button><button class="chinh" data-go="MU-INV-079">Mở phiếu xuất kho</button>` })[s.man] || "",
+  viec: s => ({ cho: "<b>Chọn phiếu đang Chờ xuất</b>Phiếu phải in biên bản giao hàng trước.", giao: s.t.some(l => !l.ok) ? "<b>Cùng người nhận kiểm đếm</b>Tích từng dòng trên máy." : "<b>Hai bên ký biên bản, giao hàng</b>Thủ kho bấm Đã giao, xác nhận phiếu.", xong: "<b>Chuyển cho admin kho đóng lệnh</b>Mở phiếu xuất kho trên máy tính, bấm Đóng lệnh." })[s.man],
+  nhom: s => s.man === "cho" ? ["phieu"] : [],
+  ma: s => ({ phieu: [{ ma: "KHY/OUT/00032", ten: "Phiếu xuất kho", mo: "Khách A, Chờ xuất" }], pallet: "Bước này không quét pallet.", hang: "Bước này không quét hàng.", vitri: "Hàng đang ở khu chờ xuất." }),
+  quet(s, ma, m) {
+    if (ma !== "KHY/OUT/00032") return m.loi("Không tìm thấy phiếu " + ma);
+    const c = KT.s("t13"); if (c.duyet === 1 && !c.cx) return m.loi("Phiếu chưa soạn xong, chưa ở Chờ xuất"); if (c.cx && !c.in) return m.loi("Chưa in biên bản giao hàng. In trước rồi mới giao");
+    s.man = "giao"; m.ok("Đã mở phiếu của khách A");
+  },
+  bam(s, v, g, m) {
+    if (v === "lui" && s.man === "giao") s.man = "cho"; if (v === "phieu") this.quet(s, "KHY/OUT/00032", m); if (v === "ok") s.t[g].ok = s.t[g].ok ? 0 : 1;
+    if (v === "xn") { s.man = "xong"; const n = KT.n13(); KT.ghi("t13", { dong: n.dong, phi: n.phi, lay: n.lay, gui: 1, duyet: 1, cx: 1, in: 1, xn: 1, xong: 0 }); m.ok("Phiếu ở trạng thái Chờ đóng lệnh"); }
+  }
+});
+OU.ready(() => KT.viec("<b>Giao hàng cho khách, thủ kho xác nhận</b>Làm sau khi đã in biên bản giao hàng."));
+</script>
+
+</body>
+</html>

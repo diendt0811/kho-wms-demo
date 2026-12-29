@@ -16,7 +16,7 @@
 </head>
 <body>
 <o-thanh-demo></o-thanh-demo>
-<o-luong ten="INV.12 Nhập hàng khách gửi" active="4" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Quét nhận hàng|go=MU-INV-074,Quét xếp và cất|go=MU-INV-075,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="4" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Nhận và xếp pallet|go=MU-INV-074,Cất và xác nhận|go=MU-INV-075,Đóng lệnh|go=MU-INV-073,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
 <div class="kt-viec"></div>
 <o-screen id="MU-INV-072" view="Form" model="Phiếu yêu cầu nhập hàng"
           version="v1" date="29/12/2026" status="draft">
@@ -42,26 +42,26 @@
       </o-group>
       <o-notebook tabs="Hạn mức hợp đồng|active,Sản phẩm|go=MU-INV-069,Phí dịch vụ|go=MU-INV-071">
         <o-raw><div class="kt-bao" hidden></div></o-raw>
-        <o-lines model="So với hạn mức" readonly>{"columns": ["Khu", "Hạn mức theo", "Hạn mức|num", "Đang có|num", "Sắp nhập|num", "Sau khi nhập|num", "Vượt|num"], "rows": [["Kệ", "Pallet", "10", "7", "4", "11", "1"], ["Kệ", "kg", "12.000", "5.475", "4.350", "9.825", "0"]]}</o-lines>
+        <o-lines model="So với hạn mức" readonly>{"columns": ["Khu", "Hạn mức theo", "Hạn mức|num", "Đang có|num", "Sắp nhập|num", "Sau khi nhập|num", "Vượt|num"], "rows": [["Kệ", "Pallet", "10", "7", "4", "11", "1"], ["Kệ", "kg", "12.000", "5.500", "4.350", "9.850", "0"]]}</o-lines>
       </o-notebook>
     </o-sheet>
     <o-chatter>{"followers": 2, "messages": []}</o-chatter>
   </o-form>
 </o-screen>
-<o-ghi-chu>{"buoc": [["INV.12.05", "Kiểm tra hạn mức hợp đồng"], ["INV.12.06", "Duyệt nhập hàng vượt hợp đồng"], ["INV.12.07", "Báo khách, hủy phiếu yêu cầu nhập"], ["INV.12.08", "Tạo phiếu nhập kho từ phiếu yêu cầu"]], "cn": [["CN-05", "Hợp đồng thuê kho", "Kho cho thuê > Hợp đồng", "Warehouse Rental > Contracts"], ["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Giám sát kinh doanh; Bộ phận kho", "tb": "Máy tính", "lam": ["Giám sát kinh doanh mở phiếu Chờ duyệt, xem mức vượt và chỗ trống thực tế.", "Bấm Duyệt: hệ thống tạo phiếu nhập kho Sẵn sàng.", "Bấm Không duyệt: ghi lý do. Bộ phận kho báo khách rồi bấm Hủy phiếu."], "luu_y": ["Phần vượt được tính phí nếu hợp đồng có đơn giá vượt.", "Dòng phí nằm ở phiếu yêu cầu, không chuyển sang phiếu nhập kho."], "loi": []}</o-ghi-chu>
+<o-ghi-chu>{"buoc": [["INV.12.05", "Kiểm tra hạn mức hợp đồng"], ["INV.12.06", "Duyệt nhập hàng vượt hợp đồng"], ["INV.12.07", "Báo khách, hủy phiếu yêu cầu nhập"], ["INV.12.08", "Tạo phiếu nhập kho từ phiếu yêu cầu"]], "cn": [["CN-05", "Hợp đồng thuê kho", "Kho cho thuê > Hợp đồng", "Warehouse Rental > Contracts"], ["CN-07", "Phiếu yêu cầu nhập hàng", "Kho cho thuê > Vận hành > Yêu cầu nhập hàng", "Warehouse Rental > Operations > Inbound Requests"]], "ai": "Giám sát kinh doanh; Admin kho", "tb": "Máy tính", "lam": ["Giám sát kinh doanh mở phiếu Chờ duyệt, xem mức vượt và chỗ trống thực tế.", "Bấm Duyệt: hệ thống tạo phiếu nhập kho Sẵn sàng.", "Bấm Không duyệt: ghi lý do. Admin kho báo khách rồi bấm Hủy phiếu."], "luu_y": ["Phần vượt được tính phí nếu hợp đồng có đơn giá vượt.", "Dòng phí nằm ở phiếu yêu cầu, không chuyển sang phiếu nhập kho."], "loi": []}</o-ghi-chu>
 <script>
 OU.ready(() => {
   const K = KT, n = K.n12(), m = K.hanMuc(n.dong), v = m.pl.vuot || m.kg.vuot, x = document.querySelector("o-lines");
-  const LOG = [["Nhân viên kho 1", "29/12/2026 08:32", "Nháp → Chờ duyệt. Vượt hạn mức hợp đồng C260001."]];
+  const LOG = [["Admin kho", "29/12/2026 08:32", "Nháp → Chờ duyệt. Vượt hạn mức hợp đồng C260001."]];
   K.bang(x, ["Khu", "Hạn mức theo", "Hạn mức|num", "Đang có|num", "Sắp nhập|num", "Sau khi nhập|num", "Vượt|num"], [["Pallet", m.pl], ["kg", m.kg]].map(([t, q]) => ({ c: q.vuot ? "kt-lech" : "", o: ["Kệ", t, ...[q.hm, q.co, q.them, q.sau, q.vuot].map(K.so)] })));
   const ve = () => {
     const s = K.s("t12"), t = s.huy ? "Đã hủy" : s.duyet === 1 || (s.gui && !v) ? "Đang thực hiện" : s.chot ? "Hoàn tất" : "Chờ duyệt", kd = s.duyet === 0;
     K.ttYc(t, t !== "Chờ duyệt" ? "" : kd ? "Hủy phiếu|primary" : "Duyệt|primary,Không duyệt");
     K.dat("Kết quả duyệt", s.duyet === 1 ? "Đã duyệt" : kd ? "Không duyệt" : v ? "Chờ duyệt" : "Không cần duyệt", s.duyet === 1 || !v ? "success" : kd ? "danger" : "warning"); K.dat("Tổng trọng lượng", K.so(K.tan(n.dong)) + " tấn");
-    K.bao(v ? `Vượt hạn mức khu Kệ: ${[m.pl.vuot && K.so(m.pl.vuot) + " pallet", m.kg.vuot && K.so(m.kg.vuot) + " kg"].filter(Boolean).join(", ")}. Khu còn 2 ô trống và 1 vị trí sàn đã cấp cho khách A.` : "Phiếu trong hạn mức, không cần duyệt.", v ? "vang" : "xanh");
-    if (t === "Đã hủy") { K.ky([["Nhân viên kho 1", "29/12/2026 09:05", "Đã báo khách. Chờ duyệt → Đã hủy."], ["Giám sát kinh doanh", "29/12/2026 08:50", "Không duyệt. Lý do: " + (s.lyDo || "không ghi")], ...LOG]); return K.viec("<b>Phiếu Đã hủy, quy trình kết thúc</b>Không tạo phiếu nhập kho.", [K.lamLai("t12")]); }
-    if (kd) { K.ky([["Giám sát kinh doanh", "29/12/2026 08:50", "Không duyệt. Lý do: " + (s.lyDo || "không ghi")], ...LOG]); return K.viec("<b>Bộ phận kho báo khách, rồi hủy phiếu</b>Bấm Hủy phiếu trên phiếu.", [["Duyệt lại", () => { K.ghi("t12", { duyet: null }); ve(); }]], 1); }
-    if (t === "Đang thực hiện") { K.ky([["Hệ thống", "29/12/2026 08:50", "Tạo phiếu nhập kho KHY/IN/00018, trạng thái Sẵn sàng."], ...(v ? [["Giám sát kinh doanh", "29/12/2026 08:50", "Duyệt nhập vượt hạn mức."], ...LOG] : [])]); return K.viec("<b>Đã tạo phiếu nhập kho KHY/IN/00018</b>Bộ phận kho nhận hàng theo phiếu này.", [["Mở phiếu nhập kho", "MU-INV-073"]]); }
+    K.bao(v ? `Vượt hạn mức khu Kệ: ${[m.pl.vuot && K.so(m.pl.vuot) + " pallet", m.kg.vuot && K.so(m.kg.vuot) + " kg"].filter(Boolean).join(", ")}. Khu còn 5 vị trí giá kệ trống và 1 vị trí mặt sàn đã cấp cho khách A.` : "Phiếu trong hạn mức, không cần duyệt.", v ? "vang" : "xanh");
+    if (t === "Đã hủy") { K.ky([["Admin kho", "29/12/2026 09:05", "Đã báo khách. Chờ duyệt → Đã hủy."], ["Giám sát kinh doanh", "29/12/2026 08:50", "Không duyệt. Lý do: " + (s.lyDo || "không ghi")], ...LOG]); return K.viec("<b>Phiếu Đã hủy, quy trình kết thúc</b>Không tạo phiếu nhập kho.", [K.lamLai("t12")]); }
+    if (kd) { K.ky([["Giám sát kinh doanh", "29/12/2026 08:50", "Không duyệt. Lý do: " + (s.lyDo || "không ghi")], ...LOG]); return K.viec("<b>Admin kho báo khách, rồi hủy phiếu</b>Bấm Hủy phiếu trên phiếu.", [["Duyệt lại", () => { K.ghi("t12", { duyet: null }); ve(); }]], 1); }
+    if (t === "Đang thực hiện") { K.ky([["Hệ thống", "29/12/2026 08:50", "Tạo phiếu nhập kho KHY/IN/00018, trạng thái Sẵn sàng."], ...(v ? [["Giám sát kinh doanh", "29/12/2026 08:50", "Duyệt nhập vượt hạn mức."], ...LOG] : [])]); return K.viec("<b>Đã tạo phiếu nhập kho KHY/IN/00018</b>Thủ kho nhận hàng theo phiếu này.", [["Mở phiếu nhập kho", "MU-INV-073"]]); }
     K.ky(LOG); K.viec("<b>Giám sát kinh doanh quyết định</b>Bấm Duyệt hoặc Không duyệt trên phiếu.");
   };
   K.nut({ "Duyệt": () => { K.ghi("t12", { dong: n.dong, gui: 1, duyet: 1 }); ve(); }, "Hủy phiếu": () => { K.ghi("t12", { huy: 1 }); ve(); },

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MU-INV-074 — Máy quét – nhận hàng, xếp pallet</title>
+<link rel="stylesheet" href="../../../assets/odoo19.css">
+<link rel="stylesheet" href="../../../assets/components.css">
+<link rel="stylesheet" href="../../../assets/may-quet.css">
+<link rel="stylesheet" href="../../../assets/dev.css">
+<link rel="stylesheet" href="../../../assets/ghi-chu.css">
+<link rel="stylesheet" href="../../../assets/kho-thue.css">
+<script src="../../../components/registry.js"></script>
+</head>
+<body>
+<o-thanh-demo></o-thanh-demo>
+<o-luong ten="INV.12 Nhập hàng khách gửi" active="6" steps="Yêu cầu nhập|go=MU-INV-069,Import Excel|go=MU-INV-070,Phí dịch vụ|go=MU-INV-071,Duyệt vượt hạn mức|go=MU-INV-072,Phiếu nhập kho|go=MU-INV-073,Nhận và xếp pallet|go=MU-INV-074,Cất và xác nhận|go=MU-INV-075,Đóng lệnh|go=MU-INV-073,Tồn của khách|go=MU-INV-068,Kiểm lại phí|go=MU-INV-100"></o-luong>
+<div class="kt-viec"></div>
+<o-screen id="MU-INV-074" view="Mobile" model="Phiếu nhập kho trên máy quét"
+          version="v1" date="29/12/2026" status="draft">
+  <o-raw>
+    <o-may-quet></o-may-quet>
+  </o-raw>
+</o-screen>
+<o-ghi-chu>{"buoc": [["INV.12.09", "Nhận hàng, kiểm đếm"], ["INV.12.10", "Để riêng hàng hỏng, báo khách phần thiếu, hỏng"], ["INV.12.11", "Quét hàng, quét pallet, chọn lô, nhập số lượng"]], "cn": [["CN-01", "Phiếu nhập kho", "Tồn kho > Nhập kho > Phiếu nhập kho", "Inventory > Receipts > Receipts"], ["CN-02", "Ứng dụng Mã vạch", "Mã vạch", "Barcode"], ["CN-03", "Kiện hàng", "Tồn kho > Danh mục > Sản phẩm > Kiện hàng", "Inventory > Master Data > Products > Packages"]], "ai": "Thủ kho", "tb": "Máy quét", "lam": ["Quét số phiếu nhập kho.", "Quét mã hàng trên bao bì.", "Quét mã gắn sẵn trên pallet.", "Chọn lô đang xếp: quét số lô trên nhãn hoặc bấm chọn. Mặt hàng chỉ còn một lô thì máy tự chọn.", "Nhập số thùng nguyên vẹn, số thùng hỏng, bấm Ghi số lượng.", "Còn hàng thì quét pallet tiếp. Đợt này chỉ nhận đến đây thì bấm Hết hàng.", "Xong các mặt hàng thì bấm Nhận xong."], "luu_y": ["Số lô, HSD đã có trên phiếu yêu cầu nên không phải gõ lại.", "Pallet dùng mã gắn sẵn. Không in tem giấy để dán.", "Một pallet chỉ chứa hàng của một khách, được nhiều mã hàng, nhiều lô.", "Số thùng hỏng tự thành dòng riêng, số lô thêm đuôi -HONG, trạng thái Damage.", "Nhập được nhiều lần. Ví dụ yêu cầu 100, mới nhận 40 thì ghi 40, phần 60 còn lại nhập tiếp ở phiếu sau."], "loi": [["Không tìm thấy phiếu", "Kiểm tra số phiếu. Phiếu phải ở trạng thái Sẵn sàng."], ["Mã không có trên phiếu này", "Hàng không có trong yêu cầu của khách. Để riêng, báo admin kho."], ["Pallet đang có hàng của khách B", "Dùng pallet khác. Một pallet chỉ chứa hàng của một khách."], ["Lô không có trên phiếu của mặt hàng này", "Để riêng, báo admin kho hỏi khách. Khách xác nhận thì admin kho sửa lô trên phiếu."]]}</o-ghi-chu>
+<script>
+OU.ready(() => {
+  const K = KT;
+  NhanHang({
+    phieu: [{ ma: "KHY/IN/00018", ten: "Phiếu nhập kho", mo: "Khách A", dong: ["Khách A, YCN/2026/00015", "Giờ giao 29/12/2026 14:00"] }], phieuSai: { ma: "KHY/IN/00999", mo: "Không có trên hệ thống" },
+    dong: () => K.n12().dong.map(q => ({ sp: q.sp, ten: K.SP[q.sp].ten, mv: K.SP[q.sp].mv, lo: q.lo, hsd: q.hsd, dat: q.sl, dv: "thùng", pl: K.SP[q.sp].pl })),
+    hangSai: { ma: "2900009900015", mo: "Không có trên phiếu" }, trong: [1, 2, 3, 4, 5, 6].map(i => "P0416" + i), hong: 1, bao: "Báo khách phần chênh lệch", viecCuoi: "Báo admin kho phần chênh lệch, rồi cất hàng. Chưa nhận đủ thì phần còn lại nhập tiếp ở phiếu sau.",
+    cu: [{ ma: "P04138", mo: "Khách A, đang có 25 thùng bánh quy", h: K.ton0().find(p => p.ma === "P04138").h.map(h => ({ ten: K.SP[h.sp].ten, lo: h.lo, sl: h.sl, dv: "thùng" })) }],
+    palletSai: { ma: "P04120", mo: "Hàng của khách B", loi: "Pallet P04120 đang có hàng của khách B. Một pallet chỉ chứa hàng của một khách" },
+    thuc: q => q.dat > 4 ? { NC2611A: { sl: q.dat - 4, hg: 4 }, BQ2611C: { sl: q.dat - 4 } }[q.lo] : null,
+    xong: s => { const { kien, cat, xong, cho, moi, chot, nhan, ...c } = K.s("t12"); K.xoa("t12"); K.ghi("t12", { ...c, nhan: s.d.flatMap(q => [q.ng && { sp: q.sp, lo: q.lo, hsd: q.hsd, sl: q.ng, tt: "Good" }, q.hg && { sp: q.sp, lo: q.lo + "-HONG", hsd: q.hsd, sl: q.hg, tt: "Damage" }].filter(Boolean)), kien: s.k.map(k => ({ ma: k.ma, cu: k.cu, h: k.h.map(({ sp, lo, hsd, sl, tt }) => ({ sp, lo, hsd, sl, tt })) })) }); },
+    sau: () => ["MU-INV-075", "Cất hàng"]
+  });
+  K.viec("<b>Quét hàng, quét pallet, chọn lô, nhập số lượng</b>Còn hàng thì quét pallet tiếp. Bấm vào barcode bên phải để thay cho việc bóp cò quét.");
+});
+</script>
+
+</body>
+</html>

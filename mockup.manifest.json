@@ -10,8 +10,6 @@
      "MU-INV-038",
      "MU-INV-098",
      "MU-INV-039",
-     "MU-INV-040",
-     "MU-INV-041",
      "MU-INV-046",
      "MU-INV-042",
      "MU-INV-043",
@@ -53,8 +51,8 @@
      "MU-INV-078",
      "MU-INV-079",
      "MU-INV-080",
-     "MU-INV-081",
      "MU-INV-083",
+     "MU-INV-081",
      "MU-INV-101",
      "MU-INV-082",
      "MU-INV-102"
@@ -71,7 +69,7 @@
   },
   {
    "id": "MU-INV-038",
-   "name": "Phiếu nhập kho – Sẵn sàng",
+   "name": "Phiếu nhập kho – khai số lô, HSD",
    "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-038_phieu-nhap-kho-san-sang.html",
    "view": "Form"
   },
@@ -83,21 +81,9 @@
   },
   {
    "id": "MU-INV-039",
-   "name": "Máy quét – nhận hàng: mã hàng, số lượng, lô, HSD",
+   "name": "Máy quét – nhận hàng, xếp pallet",
    "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-039_may-quet-nhan-hang.html",
    "view": "Mobile"
-  },
-  {
-   "id": "MU-INV-040",
-   "name": "Máy quét – xếp pallet, tạo mã kiện",
-   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-040_may-quet-xep-pallet.html",
-   "view": "Mobile"
-  },
-  {
-   "id": "MU-INV-041",
-   "name": "Tem pallet (mẫu in)",
-   "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-041_tem-pallet.html",
-   "view": "Report"
   },
   {
    "id": "MU-INV-046",
@@ -113,13 +99,13 @@
   },
   {
    "id": "MU-INV-043",
-   "name": "Máy quét – cất hàng vào ô kệ, khu hàng lỗi, xác nhận",
+   "name": "Máy quét – cất hàng, thủ kho xác nhận",
    "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-043_may-quet-cat-hang.html",
    "view": "Mobile"
   },
   {
    "id": "MU-INV-044",
-   "name": "Phiếu nhập kho – Hoàn tất",
+   "name": "Phiếu nhập kho – admin kho đóng lệnh",
    "file": "screens/inv/bm.wt.c02_inv.01_nhap_kho_nvl/mu-inv-044_phieu-nhap-kho-hoan-tat.html",
    "view": "Form"
   },
@@ -143,7 +129,7 @@
   },
   {
    "id": "MU-INV-048",
-   "name": "Máy quét – xếp pallet thành phẩm: pallet mới, pallet cũ",
+   "name": "Máy quét – xếp pallet thành phẩm, để vào mặt sàn",
    "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-048_may-quet-xep-pallet-thanh-pham.html",
    "view": "Mobile"
   },
@@ -155,7 +141,7 @@
   },
   {
    "id": "MU-INV-096",
-   "name": "Phiếu nhập thành phẩm – đủ pallet, chờ xác nhận",
+   "name": "Phiếu nhập thành phẩm – xác nhận, đóng lệnh",
    "file": "screens/inv/bm.wt.c02_inv.09_nhap_kho_thanh_pham/mu-inv-096_phieu-nhap-thanh-pham-cho-xac-nhan.html",
    "view": "Form"
   },
@@ -203,14 +189,14 @@
   },
   {
    "id": "MU-INV-074",
-   "name": "Máy quét – nhận hàng khách gửi, ghi hàng hỏng",
-   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-074_may-quet-nhan-hang-khach.html",
+   "name": "Máy quét – nhận hàng, xếp pallet",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-074_may-quet-nhan-xep-pallet.html",
    "view": "Mobile"
   },
   {
    "id": "MU-INV-075",
-   "name": "Máy quét – xếp pallet, cất vào vị trí của khách, xác nhận",
-   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-075_may-quet-xep-cat-hang-khach.html",
+   "name": "Máy quét – cất hàng, thủ kho xác nhận",
+   "file": "screens/inv/bm.wt.c02_inv.12_nhap_hang_khach_gui/mu-inv-075_may-quet-cat-hang-xac-nhan.html",
    "view": "Mobile"
   },
   {
@@ -251,21 +237,21 @@
   },
   {
    "id": "MU-INV-080",
-   "name": "Máy quét – lấy tròn pallet hàng khách gửi",
-   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-080_may-quet-lay-tron-pallet.html",
-   "view": "Mobile"
-  },
-  {
-   "id": "MU-INV-081",
-   "name": "Máy quét – lấy lẻ, xuất thiếu, xác nhận xuất",
-   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-081_may-quet-lay-le-xac-nhan.html",
+   "name": "Máy quét – soạn hàng, cất lại pallet còn hàng",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-080_may-quet-soan-hang.html",
    "view": "Mobile"
   },
   {
    "id": "MU-INV-083",
-   "name": "Phiếu soạn hàng, phiếu giao hàng (mẫu in)",
-   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-083_phieu-giao-hang.html",
+   "name": "Phiếu soạn hàng, biên bản giao hàng (mẫu in)",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-083_bien-ban-giao-hang.html",
    "view": "Report"
+  },
+  {
+   "id": "MU-INV-081",
+   "name": "Máy quét – giao hàng, thủ kho xác nhận",
+   "file": "screens/inv/bm.wt.c02_inv.13_xuat_hang_khach_gui/mu-inv-081_may-quet-giao-hang-xac-nhan.html",
+   "view": "Mobile"
   },
   {
    "id": "MU-INV-101",
