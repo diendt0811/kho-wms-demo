@@ -10,7 +10,7 @@ Giao diện quản lý kho theo vị trí, pallet, lô trên web và máy quét,
 
 1. Mở link demo, chọn chức năng ở trang chủ.
 2. Trong màn hình, nút và menu có thể bấm để sang màn khác. Nút bị gạch là màn chưa có trong bản demo.
-3. Khi góp ý, ghi kèm mã màn hình (ví dụ MU-INV-018).
+3. Lần đầu mở link, nhập họ tên và bộ phận. Muốn góp ý: bấm nút **Góp ý** ở góc dưới bên phải, bấm vào chỗ cần sửa rồi nhập nội dung. Xem lại ở **Danh sách**.
 
 ## Danh sách màn hình
 

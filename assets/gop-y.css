@@ -1,0 +1,25 @@
+/* góp ý trên bản demo */
+.gy,.gy *{box-sizing:border-box}.gy{font:14px/1.5 system-ui,"Segoe UI",sans-serif;color:#1f2937;text-align:left}.gy [hidden]{display:none}
+.gy button{font:inherit;cursor:pointer;border-radius:5px;padding:6px 12px;border:1px solid #b9c0ca;background:#fff;color:#1f2937}.gy button:hover{border-color:#714b67}.gy button:focus-visible,.gy textarea:focus,.gy input:focus,.gy select:focus{outline:2px solid #01646a;outline-offset:1px}
+.gy button.gy-chinh{background:#714b67;border-color:#714b67;color:#fff}.gy p{margin:4px 0}
+.gy-thanh{position:fixed;right:16px;bottom:16px;z-index:8500;display:flex;gap:6px;background:#fff;border:1px solid #b9c0ca;border-radius:8px;padding:6px;box-shadow:0 3px 14px rgba(0,0,0,.2)}
+.gy .gy-bat{background:#b4430a;border-color:#b4430a;color:#fff;font-weight:600}.gy .gy-bat[aria-pressed=true]{background:#1f2937;border-color:#1f2937}
+.gy-so{display:inline-block;background:#b4430a;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;margin-left:6px}
+.gy-dang body,.gy-dang body *:not(.gy):not(.gy *){cursor:crosshair!important}.gy-dang body{box-shadow:inset 0 0 0 3px #b4430a}
+.gy-lop{position:absolute;left:0;top:0;width:0;height:0;z-index:8000}
+.gy .gy-ghim{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;padding:0;border:2px solid #fff;border-radius:50% 50% 50% 3px;background:#b4430a;color:#fff;font-size:12.5px;font-weight:700;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.35)}.gy .gy-ghim.xong{background:#1b7a3d}
+.gy-hop{position:fixed;z-index:9002;width:320px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;background:#fff;border:1px solid #8f98a5;border-radius:8px;padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.gy-hop textarea,.gy-hop input,.gy-hop select{font:inherit;color:inherit;background:#fff;border:1px solid #b9c0ca;border-radius:5px;padding:7px 8px}.gy-hop textarea{display:block;width:100%;min-height:84px;resize:vertical}.gy-hop input{display:block;width:100%;margin-top:8px}
+.gy-ten{width:360px;max-width:calc(100vw - 24px);border:1px solid #8f98a5;border-radius:8px;padding:18px;background:#fff}.gy-ten::backdrop{background:rgba(31,41,55,.6)}.gy-ten b{font-size:17px}.gy-ten label{display:block;margin:12px 0 4px;font-weight:600}.gy-ten input{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #b9c0ca;border-radius:5px;padding:8px}
+.gy button.gy-doi{border:0;padding:4px;color:#01646a;text-decoration:underline;background:none}
+.gy-hang{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-items:center;margin-top:8px}.gy-hang:empty{display:none}.gy-hang select{margin-right:auto}
+.gy .gy-thieu{color:#b42318}.gy-thieu:empty{display:none}.gy .gy-nho{color:#4b5563;font-size:13px;overflow-wrap:anywhere}
+.gy-ai{display:flex;flex-wrap:wrap;gap:3px 8px;align-items:baseline}.gy-ai span{color:#4b5563;font-size:13px}.gy-ai i{font-style:normal;font-size:12.5px;border:1px solid #b9c0ca;border-radius:4px;padding:0 6px}.gy-ai .gy-change,.gy-ai .gy-cho{border-color:#b4430a;color:#9a3908}.gy-ai .gy-xong,.gy-ai .gy-approve{border-color:#1b7a3d;color:#166332}
+.gy .gy-nd{white-space:pre-wrap;overflow-wrap:anywhere}.gy .gy-tl{background:#eef5fb;border-radius:5px;padding:6px 9px;white-space:pre-wrap}
+.gy-bang{position:fixed;right:0;top:0;bottom:0;z-index:9000;width:360px;max-width:100vw;background:#fff;border-left:1px solid #8f98a5;box-shadow:-4px 0 22px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.gy-dau{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #d8dce2;font-size:16px}.gy-loc{display:flex;gap:6px;padding:10px 14px 4px}.gy .gy-loc .on{background:#1f2937;border-color:#1f2937;color:#fff}
+.gy-ds{flex:1;overflow:auto;padding:4px 14px 14px}.gy-muc{border-bottom:1px solid #d8dce2;padding:10px 0}.gy-man{display:block;margin-top:14px;font-weight:600;color:#01646a}
+.gy-chan{border-top:1px solid #d8dce2;padding:10px 14px 14px}.gy-chan:empty{display:none}.gy-chan button{margin:4px 6px 0 0}
+.gy-bao{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);z-index:9100;background:#1f2937;color:#fff!important;border-radius:6px;padding:9px 16px;max-width:calc(100vw - 24px);opacity:0;pointer-events:none;transition:opacity .15s}.gy-bao.on{opacity:1}
+@media(max-width:700px){.gy-thanh{right:8px;bottom:8px;padding:4px}.gy-thanh button{padding:8px 10px}html:has(.gy-thanh) body{padding-bottom:64px}}
+@media print{.gy{display:none!important}}
